@@ -57,9 +57,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Workspace
 
-- [ ] **WORK-01**: Focus mode displays split-pane: issue detail panel + terminal panel
-- [ ] **WORK-02**: Panels are resizable
-- [ ] **WORK-03**: Action bar provides: create branch, open in editor, create PR, comment
+- [x] **WORK-01**: Focus mode displays split-pane: issue detail panel + terminal panel
+- [x] **WORK-02**: Panels are resizable
+- [x] **WORK-03**: Action bar provides: create branch, open in editor, create PR, comment
 - [ ] **WORK-04**: Create branch wraps `gh issue develop {number}`
 - [ ] **WORK-05**: Create PR wraps `gh pr create`
 - [x] **WORK-06**: Open in editor launches configured editor at repo path
@@ -77,7 +77,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **NOTF-01**: App polls GitHub for new comments on tracked issues
 - [ ] **NOTF-02**: App polls for @mentions and review requests
 - [x] **NOTF-03**: OS-level notifications via Tauri notification API
-- [ ] **NOTF-04**: Notification center view showing recent activity across all projects
+- [x] **NOTF-04**: Notification center view showing recent activity across all projects
 
 ### Polish
 
@@ -165,16 +165,16 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SESS-08 | Phase 4 | Complete |
 | SESS-09 | Phase 4 | Complete |
 | SESS-10 | Phase 4 | Complete |
-| WORK-01 | Phase 5 | Pending |
-| WORK-02 | Phase 5 | Pending |
-| WORK-03 | Phase 5 | Pending |
+| WORK-01 | Phase 5 | Complete |
+| WORK-02 | Phase 5 | Complete |
+| WORK-03 | Phase 5 | Complete |
 | WORK-04 | Phase 5 | Pending |
 | WORK-05 | Phase 5 | Pending |
 | WORK-06 | Phase 5 | Complete |
 | NOTF-01 | Phase 5 | Pending |
 | NOTF-02 | Phase 5 | Pending |
 | NOTF-03 | Phase 5 | Complete |
-| NOTF-04 | Phase 5 | Pending |
+| NOTF-04 | Phase 5 | Complete |
 | ANAL-01 | Phase 6 | Pending |
 | ANAL-02 | Phase 6 | Pending |
 | ANAL-03 | Phase 6 | Pending |
