@@ -11,9 +11,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **FOUND-01**: App detects `gh` CLI on system PATH and reports auth status on launch
 - [x] **FOUND-02**: App detects `claude` CLI on system PATH (optional, not blocking)
-- [ ] **FOUND-03**: App guides user through installation if `gh` or `claude` is missing
+- [x] **FOUND-03**: App guides user through installation if `gh` or `claude` is missing
 - [x] **FOUND-04**: SQLite database initialized with versioned schema migrations on first launch
-- [ ] **FOUND-05**: App shell renders with sidebar navigation, routing between views
+- [x] **FOUND-05**: App shell renders with sidebar navigation, routing between views
 
 ### Projects
 
@@ -81,8 +81,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Polish
 
-- [ ] **POLI-01**: Light and dark theme with persisted preference
-- [ ] **POLI-02**: Keyboard shortcuts throughout the app with discoverable help overlay (`?` key)
+- [x] **POLI-01**: Light and dark theme with persisted preference
+- [x] **POLI-02**: Keyboard shortcuts throughout the app with discoverable help overlay (`?` key)
 - [ ] **POLI-03**: Installer builds for macOS (.dmg), Windows (.msi), Linux (.AppImage/.deb)
 - [ ] **POLI-04**: Auto-update support via Tauri updater plugin
 
@@ -132,11 +132,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 |-------------|-------|--------|
 | FOUND-01 | Phase 1 | Complete |
 | FOUND-02 | Phase 1 | Complete |
-| FOUND-03 | Phase 1 | Pending |
+| FOUND-03 | Phase 1 | Complete |
 | FOUND-04 | Phase 1 | Complete |
-| FOUND-05 | Phase 1 | Pending |
-| POLI-01 | Phase 1 | Pending |
-| POLI-02 | Phase 1 | Pending |
+| FOUND-05 | Phase 1 | Complete |
+| POLI-01 | Phase 1 | Complete |
+| POLI-02 | Phase 1 | Complete |
 | PROJ-01 | Phase 2 | Pending |
 | PROJ-02 | Phase 2 | Pending |
 | PROJ-03 | Phase 2 | Pending |
