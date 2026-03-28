@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Tauri scaffold, SQLite migrations, CLI detection, app shell, theming, keyboard shortcuts (completed 2026-03-28)
 - [x] **Phase 2: GitHub Data Layer** - Project management, issue fetch/cache via GraphQL, issue list and detail views (completed 2026-03-28)
-- [ ] **Phase 3: PTY Terminal** - Embedded xterm.js terminal with multiple tabs, all PTY pitfalls addressed
+- [x] **Phase 3: PTY Terminal** - Embedded xterm.js terminal with multiple tabs, all PTY pitfalls addressed (completed 2026-03-28)
 - [ ] **Phase 4: Session Logging** - PTY I/O capture, heuristic summaries, session history view
 - [ ] **Phase 5: Focus Workspace** - Split-pane focus mode composing issues + terminal, action bar, OS notifications
 - [ ] **Phase 6: Analytics & Distribution** - Per-project analytics, contribution tracking, claude CLI summaries, installers
@@ -84,7 +84,7 @@ Plans:
 - [x] 03-02-PLAN.md — Rust lib.rs plugin registration (tauri-plugin-pty, tauri-plugin-os), capability permissions
 - [x] 03-03-PLAN.md — terminal.store.ts (Zustand tab state) + unit tests
 - [x] 03-04-PLAN.md — TerminalPane (xterm.js + PTY lifecycle), TerminalTab, TerminalPanel + component tests
-- [ ] 03-05-PLAN.md — /terminal route, Sidebar nav item, JetBrains Mono font, visual checkpoint
+- [x] 03-05-PLAN.md — /terminal route, Sidebar nav item, JetBrains Mono font, visual checkpoint
 
 ### Phase 4: Session Logging
 **Goal**: Every terminal session is automatically captured, associated with an issue, summarized via heuristics, and browsable in session history
@@ -132,7 +132,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
 | 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
-| 3. PTY Terminal | 4/5 | In Progress|  |
+| 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
 | 4. Session Logging | 0/TBD | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |
 | 6. Analytics & Distribution | 0/TBD | Not started | - |

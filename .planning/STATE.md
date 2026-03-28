@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to execute
-stopped_at: Completed 03-04-PLAN.md — Terminal UI components (TerminalPane, TerminalTab, TerminalPanel)
-last_updated: "2026-03-28T20:12:56.819Z"
+status: Phase complete — ready for verification
+stopped_at: Completed 03-05-PLAN.md — Terminal app integration (route, sidebar, font)
+last_updated: "2026-03-28T20:15:45.732Z"
 progress:
   total_phases: 6
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 20
-  completed_plans: 19
+  completed_plans: 20
 ---
 
 # Project State
@@ -65,6 +65,7 @@ Plan: 5 of 5
 | Phase 03-pty-terminal P02 | 5 | 2 tasks | 2 files |
 | Phase 03-pty-terminal P03 | 2 | 1 tasks | 2 files |
 | Phase 03-pty-terminal P04 | 25 | 2 tasks | 7 files |
+| Phase 03-pty-terminal P05 | 5 | 1 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -114,6 +115,8 @@ Recent decisions affecting current work:
 - [Phase 03-pty-terminal]: All TerminalPanes mounted simultaneously; isActive=false uses display:none to preserve PTY connections across tab switches
 - [Phase 03-pty-terminal]: tauri-pty requires vitest resolve alias — Vite 7 cannot resolve module field on its own
 - [Phase 03-pty-terminal]: vi.fn() constructor mocks require function keyword in vitest (not arrow functions)
+- [Phase 03-pty-terminal]: JetBrains Mono loaded via Google Fonts CDN — acceptable for Phase 3; offline fallback is system monospace
+- [Phase 03-pty-terminal]: TerminalPage uses -mx-8 -my-8 negative margins to cancel layout padding so terminal fills full main area
 
 ### Pending Todos
 
@@ -127,6 +130,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T20:12:56.816Z
-Stopped at: Completed 03-04-PLAN.md — Terminal UI components (TerminalPane, TerminalTab, TerminalPanel)
+Last session: 2026-03-28T20:15:45.730Z
+Stopped at: Completed 03-05-PLAN.md — Terminal app integration (route, sidebar, font)
 Resume file: None
