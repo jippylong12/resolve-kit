@@ -5,15 +5,12 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_shell::ShellExt;
 use uuid::Uuid;
 
-/// Open a SQLite pool to the app's resolvekit.db in app_config_dir.
-async fn get_pool(app: &AppHandle) -> Result<SqlitePool, String> {
-    let mut db_path = app
-        .path()
-        .app_config_dir()
-        .map_err(|e| e.to_string())?;
-    db_path.push("resolvekit.db");
-    let url = format!("sqlite:{}", db_path.to_string_lossy());
-    SqlitePool::connect(&url).await.map_err(|e| e.to_string())
+/// Get the managed SQLite pool from Tauri app state.
+/// The pool is initialized in lib.rs setup() and managed via app.manage().
+fn get_pool(app: &AppHandle) -> Result<SqlitePool, String> {
+    app.try_state::<SqlitePool>()
+        .map(|s| s.inner().clone())
+        .ok_or_else(|| "SQLite pool not initialized".to_string())
 }
 
 /// Validate a GitHub repo URL using `gh repo view --json`.
@@ -71,7 +68,7 @@ pub async fn add_project(
     repo_info: RepoInfo,
     mode: SyncMode,
 ) -> Result<String, String> {
-    let pool = get_pool(&app).await?;
+    let pool = get_pool(&app)?;
     let id = Uuid::new_v4().to_string();
     let now = chrono::Utc::now().timestamp();
 
@@ -113,7 +110,7 @@ pub async fn add_project(
 #[tauri::command]
 #[specta::specta]
 pub async fn remove_project(app: AppHandle, project_id: String) -> Result<(), String> {
-    let pool = get_pool(&app).await?;
+    let pool = get_pool(&app)?;
     sqlx::query("DELETE FROM projects WHERE id = ?1")
         .bind(&project_id)
         .execute(&pool)
@@ -126,7 +123,7 @@ pub async fn remove_project(app: AppHandle, project_id: String) -> Result<(), St
 #[tauri::command]
 #[specta::specta]
 pub async fn list_projects(app: AppHandle) -> Result<Vec<ProjectRow>, String> {
-    let pool = get_pool(&app).await?;
+    let pool = get_pool(&app)?;
     sqlx::query_as::<_, ProjectRow>(
         "SELECT id, github_url, name, owner, description, mode, local_path,
                 open_issue_count, pr_count, last_activity, synced_at, created_at
@@ -141,7 +138,7 @@ pub async fn list_projects(app: AppHandle) -> Result<Vec<ProjectRow>, String> {
 #[tauri::command]
 #[specta::specta]
 pub async fn sync_issues(app: AppHandle, project_id: String) -> Result<(), String> {
-    let pool = get_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
     let url: Option<String> = sqlx::query_scalar(
         "SELECT github_url FROM projects WHERE id = ?1",
@@ -262,7 +259,7 @@ async fn do_sync_issues(
             .map(String::from);
     }
 
-    let pool = get_pool(app).await?;
+    let pool = get_pool(app)?;
 
     // Parse ISO timestamp helper
     let parse_ts = |s: &str| -> i64 {

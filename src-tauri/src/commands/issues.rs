@@ -4,19 +4,14 @@ use sqlx::sqlite::SqlitePool;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_shell::ShellExt;
 
-// ── DB helpers ─────────────────────────────────────────────────────────────
+// ── DB helper ──────────────────────────────────────────────────────────────
 
-/// Open a SQLite pool to the app's resolvekit.db in app_config_dir.
-/// The file is created and migrated by tauri-plugin-sql at startup — we just
-/// open a second connection to the same file for direct sqlx queries.
-async fn open_pool(app: &AppHandle) -> Result<SqlitePool, String> {
-    let mut db_path = app
-        .path()
-        .app_config_dir()
-        .map_err(|e| e.to_string())?;
-    db_path.push("resolvekit.db");
-    let url = format!("sqlite:{}", db_path.to_string_lossy());
-    SqlitePool::connect(&url).await.map_err(|e| e.to_string())
+/// Get the managed SQLite pool from Tauri app state.
+/// The pool is initialized in lib.rs setup() and managed via app.manage().
+fn get_pool(app: &AppHandle) -> Result<SqlitePool, String> {
+    app.try_state::<SqlitePool>()
+        .map(|s| s.inner().clone())
+        .ok_or_else(|| "SQLite pool not initialized".to_string())
 }
 
 // ── commands ───────────────────────────────────────────────────────────────
@@ -31,7 +26,7 @@ pub async fn list_issues(
     project_id: String,
     filters: IssueFilters,
 ) -> Result<Vec<IssueRow>, String> {
-    let pool = open_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
     let sort_col = match filters.sort_by.as_deref() {
         Some("created_at") => "i.created_at",
@@ -43,10 +38,10 @@ pub async fn list_issues(
         _ => "DESC",
     };
 
-    // Build WHERE clauses; collect filter values as strings for binding
+    // Build WHERE clauses; collect filter string values for binding
     let mut where_clauses = vec!["i.project_id = ?".to_string()];
     let mut string_params: Vec<String> = vec![project_id];
-    let mut keyword_param: Option<String> = None;
+    let keyword_param: Option<String>;
 
     if let Some(state) = &filters.state {
         where_clauses.push("i.state = ?".to_string());
@@ -56,6 +51,8 @@ pub async fn list_issues(
     if let Some(keyword) = &filters.keyword {
         where_clauses.push("(i.title LIKE ? OR i.body LIKE ?)".to_string());
         keyword_param = Some(format!("%{}%", keyword));
+    } else {
+        keyword_param = None;
     }
 
     if let Some(milestone) = &filters.milestone {
@@ -103,17 +100,18 @@ pub async fn list_issues(
         "#
     );
 
-    // Build query manually — sqlx doesn't support dynamic bind count at compile time
-    let mut q = sqlx::query_as::<_, IssueRow>(&sql);
-    // Bind positional params in the order clauses were added
+    // Bind parameters in the order WHERE clauses were added.
+    // We build the query manually because sqlx doesn't support runtime-variable bind counts.
     let mut param_iter = string_params.iter();
+
     // project_id (always first)
-    q = q.bind(param_iter.next().unwrap());
+    let mut q = sqlx::query_as::<_, IssueRow>(&sql).bind(param_iter.next().unwrap());
+
     // state (if present)
     if filters.state.is_some() {
         q = q.bind(param_iter.next().unwrap());
     }
-    // keyword x2 (if present)
+    // keyword x2 (LIKE ? OR ... LIKE ?) — same value twice
     if let Some(ref kw) = keyword_param {
         q = q.bind(kw).bind(kw);
     }
@@ -130,8 +128,7 @@ pub async fn list_issues(
         q = q.bind(param_iter.next().unwrap());
     }
 
-    let rows = q.fetch_all(&pool).await.map_err(|e| e.to_string())?;
-    Ok(rows)
+    q.fetch_all(&pool).await.map_err(|e| e.to_string())
 }
 
 /// Return full issue detail by project_id + issue number.
@@ -143,7 +140,7 @@ pub async fn get_issue(
     project_id: String,
     issue_number: i64,
 ) -> Result<IssueDetail, String> {
-    let pool = open_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
     let row = sqlx::query_as::<_, IssueDetail>(
         r#"
@@ -177,17 +174,15 @@ pub async fn get_issue(
 #[tauri::command]
 #[specta::specta]
 pub async fn get_labels(app: AppHandle, project_id: String) -> Result<Vec<LabelRow>, String> {
-    let pool = open_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
-    let rows = sqlx::query_as::<_, LabelRow>(
+    sqlx::query_as::<_, LabelRow>(
         "SELECT id, name, color FROM labels WHERE project_id = ? ORDER BY name ASC",
     )
     .bind(&project_id)
     .fetch_all(&pool)
     .await
-    .map_err(|e| e.to_string())?;
-
-    Ok(rows)
+    .map_err(|e| e.to_string())
 }
 
 /// Return all milestones for a project (used to populate filter dropdowns).
@@ -197,17 +192,15 @@ pub async fn get_milestones(
     app: AppHandle,
     project_id: String,
 ) -> Result<Vec<MilestoneRow>, String> {
-    let pool = open_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
-    let rows = sqlx::query_as::<_, MilestoneRow>(
+    sqlx::query_as::<_, MilestoneRow>(
         "SELECT id, title, due_on FROM milestones WHERE project_id = ? ORDER BY title ASC",
     )
     .bind(&project_id)
     .fetch_all(&pool)
     .await
-    .map_err(|e| e.to_string())?;
-
-    Ok(rows)
+    .map_err(|e| e.to_string())
 }
 
 /// Fetch comments for an issue from GitHub via gh CLI and cache in SQLite.
@@ -219,17 +212,16 @@ pub async fn get_comments(
     project_id: String,
     issue_number: i64,
 ) -> Result<Vec<CommentRow>, String> {
-    let pool = open_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
     // Get issue id
-    let issue_id: Option<String> = sqlx::query_scalar(
-        "SELECT id FROM issues WHERE project_id = ? AND number = ?",
-    )
-    .bind(&project_id)
-    .bind(issue_number)
-    .fetch_optional(&pool)
-    .await
-    .map_err(|e| e.to_string())?;
+    let issue_id: Option<String> =
+        sqlx::query_scalar("SELECT id FROM issues WHERE project_id = ? AND number = ?")
+            .bind(&project_id)
+            .bind(issue_number)
+            .fetch_optional(&pool)
+            .await
+            .map_err(|e| e.to_string())?;
 
     let issue_id = issue_id.ok_or("Issue not found")?;
 
@@ -335,7 +327,7 @@ pub async fn post_comment(
     issue_number: i64,
     body: String,
 ) -> Result<(), String> {
-    let pool = open_pool(&app).await?;
+    let pool = get_pool(&app)?;
 
     // Get issue id and project URL in one query
     let row: Option<(String, String)> = sqlx::query_as(
