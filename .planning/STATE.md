@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 03-03-PLAN.md — Zustand terminal tab store with TDD
-last_updated: "2026-03-28T20:05:36.211Z"
+stopped_at: Completed 03-04-PLAN.md — Terminal UI components (TerminalPane, TerminalTab, TerminalPanel)
+last_updated: "2026-03-28T20:12:56.819Z"
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 20
-  completed_plans: 18
+  completed_plans: 19
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 03 (pty-terminal) — EXECUTING
-Plan: 4 of 5
+Plan: 5 of 5
 
 ## Performance Metrics
 
@@ -64,6 +64,7 @@ Plan: 4 of 5
 | Phase 03-pty-terminal P01 | 5 | 2 tasks | 5 files |
 | Phase 03-pty-terminal P02 | 5 | 2 tasks | 2 files |
 | Phase 03-pty-terminal P03 | 2 | 1 tasks | 2 files |
+| Phase 03-pty-terminal P04 | 25 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -110,6 +111,9 @@ Recent decisions affecting current work:
 - [Phase 03-pty-terminal]: crypto.randomUUID() for tab IDs — not nanoid (not in project per research anti-patterns)
 - [Phase 03-pty-terminal]: detectShellName() reads window.process.env.SHELL — actual shell resolved at PTY spawn time, not store creation
 - [Phase 03-pty-terminal]: closeTab selects remaining.at(-1) as new active tab — last tab in array, not first
+- [Phase 03-pty-terminal]: All TerminalPanes mounted simultaneously; isActive=false uses display:none to preserve PTY connections across tab switches
+- [Phase 03-pty-terminal]: tauri-pty requires vitest resolve alias — Vite 7 cannot resolve module field on its own
+- [Phase 03-pty-terminal]: vi.fn() constructor mocks require function keyword in vitest (not arrow functions)
 
 ### Pending Todos
 
@@ -123,6 +127,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T20:05:36.209Z
-Stopped at: Completed 03-03-PLAN.md — Zustand terminal tab store with TDD
+Last session: 2026-03-28T20:12:56.816Z
+Stopped at: Completed 03-04-PLAN.md — Terminal UI components (TerminalPane, TerminalTab, TerminalPanel)
 Resume file: None
