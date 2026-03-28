@@ -2,6 +2,7 @@ use fix_path_env;
 use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
 
 pub mod commands;
+pub mod models;
 use commands::cli_detect::{detect_claude, detect_gh};
 
 pub fn run() {
