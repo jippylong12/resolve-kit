@@ -33,7 +33,7 @@ export default function IssueDetailPage() {
     : "";
 
   // Session state
-  const { isSessionActive, startTime, endSession } = useSessionStore();
+  const { isSessionActive, startTime, startSession, endSession } = useSessionStore();
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
@@ -49,6 +49,17 @@ export default function IssueDetailPage() {
     const s = secs % 60;
     return `${m}m ${s.toString().padStart(2, "0")}s`;
   }
+
+  // SESS-01 / SESS-03: auto-start a session when the issue loads, end it on unmount.
+  // Focus mode (Phase 5) will own this trigger; for now, issue detail page is the trigger.
+  useEffect(() => {
+    if (!issue?.id || !issue?.project_id || isSessionActive) return;
+    startSession(issue.id, issue.project_id).catch(console.error);
+    return () => {
+      endSession("").catch(console.error);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [issue?.id, issue?.project_id]);
 
   // Tab state
   const [activeTab, setActiveTab] = useState<"detail" | "sessions">("detail");
