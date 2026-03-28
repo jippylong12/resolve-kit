@@ -1,7 +1,8 @@
 ---
 phase: 2
 slug: github-data-layer
-status: draft
+status: approved
+reviewed_at: 2026-03-28
 shadcn_initialized: true
 preset: default
 created: 2026-03-28
@@ -46,9 +47,9 @@ Declared values (must be multiples of 4):
 
 Exceptions:
 - Issue table row height: 44px minimum (accessibility click target)
-- Kanban card padding: 12px (between sm and md — card density exception)
+- Kanban card padding: 8px (sm — compact card density)
 - Project card minimum height: 160px (ensures consistent card grid appearance)
-- Filter bar height: 40px (compact affordance for dense list views)
+- Filter bar height: 48px (2xl — standard bar height, maintains accessibility click targets)
 
 ---
 
@@ -224,7 +225,7 @@ All new components required for Phase 2. Builds on Phase 1 installed components 
 - Table columns: fixed widths — `#` 48px, Title flex-1, Labels 180px, Assignee 100px, Updated 120px
 - Table row height: 44px exactly
 - Kanban columns: `min-w-[280px]`, horizontal scroll via ScrollArea
-- Filter bar height: 40px, sticky below page header on scroll
+- Filter bar height: 48px, sticky below page header on scroll
 
 ### Issue Detail (`/projects/:id/issues/:number`)
 
@@ -354,7 +355,7 @@ All new components required for Phase 2. Builds on Phase 1 installed components 
 
 | Action | Trigger | Confirmation Copy |
 |--------|---------|-------------------|
-| Remove Project | DropdownMenu "Remove project" | Alert Dialog — title: "Remove Project?" / body: "This will remove the project and all cached issues from ResolveKit. Your GitHub repository is not affected." / buttons: "Cancel" (outline) + "Remove" (destructive red) |
+| Remove Project | DropdownMenu "Remove project" | Alert Dialog — title: "Remove Project?" / body: "This will remove the project and all cached issues from ResolveKit. Your GitHub repository is not affected." / buttons: "Keep Project" (outline) + "Remove" (destructive red) |
 
 ---
 
