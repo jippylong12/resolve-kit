@@ -52,7 +52,40 @@ export const commands = {
   // Phase 5 — Notifications
   listNotifications: (): Promise<NotificationThread[]> =>
     cmd("list_notifications"),
+
+  // Phase 6 — Analytics
+  getVelocity: (projectId: string, days: number): Promise<VelocityPoint[]> =>
+    cmd("get_velocity", { projectId, days }),
+  getTimeToClose: (projectId: string): Promise<TimeToCloseStat> =>
+    cmd("get_time_to_close", { projectId }),
+  getLabelDistribution: (projectId: string): Promise<LabelStat[]> =>
+    cmd("get_label_distribution", { projectId }),
+  getPersonalStats: (): Promise<PersonalStats> =>
+    cmd("get_personal_stats"),
 };
+
+export interface VelocityPoint {
+  bucket: string;
+  opened: number;
+  closed: number;
+}
+
+export interface TimeToCloseStat {
+  avg_days: number;
+  sample_count: number;
+}
+
+export interface LabelStat {
+  name: string;
+  color: string;
+  issue_count: number;
+}
+
+export interface PersonalStats {
+  streak_days: number;
+  issues_resolved: number;
+  sessions_completed: number;
+}
 
 export interface CliStatus {
   found: boolean;
