@@ -25,6 +25,12 @@ pub fn run() {
             sql: include_str!("../migrations/002_github_data.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 3,
+            description: "session_logging",
+            sql: include_str!("../migrations/003_session_logging.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     // Generate TypeScript bindings in debug mode only
