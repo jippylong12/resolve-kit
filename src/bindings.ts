@@ -7,7 +7,7 @@ import type {
 } from "@/types/github";
 
 // Helper for cleaner command definitions
-async function cmd<T>(name: string, args?: Record<string, unknown>): Promise<T> {
+export async function cmd<T>(name: string, args?: Record<string, unknown>): Promise<T> {
   const { invoke } = await import("@tauri-apps/api/core");
   return invoke(name, args);
 }
