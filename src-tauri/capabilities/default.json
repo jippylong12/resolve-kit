@@ -12,6 +12,8 @@
     {
       "identifier": "shell:allow-spawn",
       "allow": [{ "name": "gh", "cmd": "gh", "args": true }]
-    }
+    },
+    "pty:default",
+    "os:default"
   ]
 }
