@@ -1,7 +1,8 @@
 ---
 phase: 1
 slug: foundation
-status: draft
+status: approved
+reviewed_at: 2026-03-28
 shadcn_initialized: true
 preset: default
 created: 2026-03-28
@@ -54,12 +55,17 @@ Exceptions:
 | Role | Font | Size | Weight | Line Height |
 |------|------|------|--------|-------------|
 | Body | Inter | 14px | 400 | 1.5 |
-| Label | Inter | 12px | 500 | 1.4 |
+| Label | Inter | 12px | 400 | 1.4 |
 | Heading | Inter | 20px | 600 | 1.2 |
 | Display | Inter | 28px | 600 | 1.2 |
+
+**Mono track** (separate typeface — not counted in UI scale):
+
+| Role | Font | Size | Weight | Line Height |
+|------|------|------|--------|-------------|
 | Code / Mono | JetBrains Mono | 13px | 400 | 1.6 |
 
-**Weight palette:** 400 (regular) and 600 (semibold). 500 is used only for labels/nav items — not a general text weight.
+**Weight palette:** 400 (regular) and 600 (semibold). Labels use 400 weight at 12px with `tracking-wide` (0.025em) for visual distinction from body text.
 
 ---
 
@@ -94,7 +100,7 @@ Accent reserved for:
 | Token | Dark Value | Light Value | Usage |
 |-------|-----------|------------|-------|
 | `--color-success` | #22C55E (green-500) | #16A34A (green-600) | CLI found indicator dot |
-| `--color-warning` | #F59E0B (amber-500) | #D97706 (amber-600) | CLI optional/missing indicator |
+| `--color-warning` | #D97706 (amber-600) | #B45309 (amber-700) | CLI optional/missing indicator |
 | `--color-error` | #EF4444 (red-500) | #DC2626 (red-600) | CLI missing (blocking), error banners |
 | `--color-muted` | #6B7280 (slate-500) | #9CA3AF (slate-400) | Placeholder text, disabled states |
 
@@ -238,11 +244,11 @@ No third-party registries declared. Vetting gate: not applicable.
 
 ## Checker Sign-Off
 
-- [ ] Dimension 1 Copywriting: PASS
-- [ ] Dimension 2 Visuals: PASS
-- [ ] Dimension 3 Color: PASS
-- [ ] Dimension 4 Typography: PASS
-- [ ] Dimension 5 Spacing: PASS
-- [ ] Dimension 6 Registry Safety: PASS
+- [x] Dimension 1 Copywriting: PASS
+- [x] Dimension 2 Visuals: FLAG (ThemeToggle needs aria-label — non-blocking)
+- [x] Dimension 3 Color: PASS
+- [x] Dimension 4 Typography: PASS
+- [x] Dimension 5 Spacing: PASS
+- [x] Dimension 6 Registry Safety: PASS
 
-**Approval:** pending
+**Approval:** approved (2026-03-28)
