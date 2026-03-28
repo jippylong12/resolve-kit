@@ -39,8 +39,8 @@ Plans:
 - [x] 01-02-PLAN.md — CLI detection commands (detect_gh, detect_claude) + tauri-specta bindings
 - [x] 01-03-PLAN.md — shadcn/ui init, all Phase 1 components, vitest setup
 - [x] 01-04-PLAN.md — App shell: Tailwind v4, FOUC fix, React Router, Sidebar, Zustand stores
-- [ ] 01-05-PLAN.md — CLI status UI (banner + settings), ThemeToggle with persistence
-- [ ] 01-06-PLAN.md — Keyboard shortcut hook, ? overlay, Cmd+, → Settings
+- [x] 01-05-PLAN.md — CLI status UI (banner + settings), ThemeToggle with persistence
+- [x] 01-06-PLAN.md — Keyboard shortcut hook, ? overlay, Cmd+, → Settings
 - [ ] 01-07-PLAN.md — Full test suite + human visual verification checkpoint
 
 ### Phase 2: GitHub Data Layer
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 4/7 | In Progress|  |
+| 1. Foundation | 6/7 | In Progress|  |
 | 2. GitHub Data Layer | 0/TBD | Not started | - |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
