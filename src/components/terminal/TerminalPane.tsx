@@ -1,0 +1,116 @@
+import { useEffect, useRef } from "react";
+import { Terminal } from "@xterm/xterm";
+import { FitAddon } from "@xterm/addon-fit";
+import { WebLinksAddon } from "@xterm/addon-web-links";
+import { spawn } from "tauri-pty";
+import { platform } from "@tauri-apps/plugin-os";
+import { useTerminalStore } from "@/stores/terminal.store";
+import "@xterm/xterm/css/xterm.css";
+
+interface TerminalPaneProps {
+  tabId: string;
+  projectPath: string;
+  isActive: boolean;
+}
+
+export function TerminalPane({ tabId, projectPath, isActive }: TerminalPaneProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const termRef = useRef<Terminal | null>(null);
+  const markTabDead = useTerminalStore((s) => s.markTabDead);
+
+  useEffect(() => {
+    // StrictMode guard — prevent double-mount
+    if (termRef.current) return;
+
+    const container = containerRef.current;
+    if (!container) return;
+
+    const term = new Terminal({
+      fontFamily: "JetBrains Mono, monospace",
+      fontSize: 13,
+      scrollback: 5000,
+      convertEol: true,
+    });
+
+    const fitAddon = new FitAddon();
+    const webLinksAddon = new WebLinksAddon();
+
+    term.loadAddon(fitAddon);
+    term.loadAddon(webLinksAddon);
+    term.open(container);
+    fitAddon.fit();
+
+    termRef.current = term;
+
+    let pty: ReturnType<typeof spawn> | null = null;
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+    let resizeObserver: ResizeObserver | null = null;
+    let isCleanedUp = false;
+
+    const initPty = async () => {
+      const os = await platform();
+      const shell =
+        os === "windows" ? "powershell.exe" : "/bin/zsh";
+
+      if (isCleanedUp) return;
+
+      pty = spawn(shell, [], {
+        cwd: projectPath,
+        cols: term.cols,
+        rows: term.rows,
+        env: { TERM: "xterm-256color" },
+      });
+
+      // Wire PTY → terminal
+      pty.onData((data: string) => {
+        term.write(data);
+      });
+
+      pty.onExit(() => {
+        term.write("\r\n[Process exited]\r\n");
+        markTabDead(tabId);
+      });
+
+      // Wire terminal → PTY
+      term.onData((data: string) => {
+        pty?.write(data);
+      });
+
+      term.onResize(({ cols, rows }: { cols: number; rows: number }) => {
+        pty?.resize(cols, rows);
+      });
+    };
+
+    initPty();
+
+    // Debounced resize observer
+    resizeObserver = new ResizeObserver(() => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        fitAddon.fit();
+      }, 200);
+    });
+    resizeObserver.observe(container);
+
+    return () => {
+      isCleanedUp = true;
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeObserver?.disconnect();
+
+      if (pty) pty.kill();
+      fitAddon.dispose();
+      webLinksAddon.dispose();
+      term.dispose();
+      termRef.current = null;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className="h-full w-full"
+      style={{ display: isActive ? "block" : "none" }}
+    />
+  );
+}
