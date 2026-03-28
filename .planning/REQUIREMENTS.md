@@ -83,8 +83,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **POLI-01**: Light and dark theme with persisted preference
 - [x] **POLI-02**: Keyboard shortcuts throughout the app with discoverable help overlay (`?` key)
-- [ ] **POLI-03**: Installer builds for macOS (.dmg), Windows (.msi), Linux (.AppImage/.deb)
-- [ ] **POLI-04**: Auto-update support via Tauri updater plugin
+- [x] **POLI-03**: Installer builds for macOS (.dmg), Windows (.msi), Linux (.AppImage/.deb)
+- [x] **POLI-04**: Auto-update support via Tauri updater plugin
 
 ## v2 Requirements
 
@@ -180,8 +180,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ANAL-03 | Phase 6 | Pending |
 | ANAL-04 | Phase 6 | Pending |
 | ANAL-05 | Phase 6 | Pending |
-| POLI-03 | Phase 6 | Pending |
-| POLI-04 | Phase 6 | Pending |
+| POLI-03 | Phase 6 | Complete |
+| POLI-04 | Phase 6 | Complete |
 
 **Coverage:**
 - v1 requirements: 52 total

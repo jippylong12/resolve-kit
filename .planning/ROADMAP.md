@@ -137,8 +137,15 @@ Plans:
   2. Cross-project aggregate dashboard displays productivity trends across all registered projects
   3. Personal contribution tracking shows issues resolved, PRs merged, and current contribution streak
   4. App ships as a signed .dmg (macOS), .msi (Windows), and .AppImage/.deb (Linux) with auto-update support via Tauri updater
-**Plans**: TBD
+**Plans**: 5 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 06-01-PLAN.md — Install recharts + updater deps, create vitest mocks, Wave 0 RED test scaffolds
+- [x] 06-02-PLAN.md — Tauri bundler config: createUpdaterArtifacts, updater plugin JSON, capabilities
+- [ ] 06-03-PLAN.md — Rust analytics commands (get_velocity, get_time_to_close, get_label_distribution, get_personal_stats)
+- [ ] 06-04-PLAN.md — Analytics UI components + full dashboard route (VelocityChart, LabelDistributionChart, StatCard)
+- [ ] 06-05-PLAN.md — Wire updater plugin in lib.rs, useUpdateCheck hook, visual checkpoint
 
 ## Progress
 
@@ -152,4 +159,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
 | 4. Session Logging | 7/7 | Complete   | 2026-03-28 |
 | 5. Focus Workspace | 5/6 | In Progress|  |
-| 6. Analytics & Distribution | 0/TBD | Not started | - |
+| 6. Analytics & Distribution | 0/5 | Not started | - |
