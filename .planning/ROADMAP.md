@@ -100,7 +100,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 04-01-PLAN.md — Cargo deps (git2, flate2, regex, once_cell) + SQLite migration 003
+- [x] 04-01-PLAN.md — Cargo deps (git2, flate2, regex, once_cell) + SQLite migration 003
 - [ ] 04-02-PLAN.md — Rust session commands (start, append_chunk, end, list, search, post, ai-summary)
 - [ ] 04-03-PLAN.md — session.store.ts + TerminalPane PTY capture tap
 - [ ] 04-04-PLAN.md — SessionHistoryPanel, SessionCard, SessionSearchBar components

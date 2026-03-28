@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: Completed 03-05-PLAN.md — Terminal app integration (route, sidebar, font)
-last_updated: "2026-03-28T20:19:39.016Z"
+status: Ready to execute
+stopped_at: Completed 04-01-PLAN.md — Session logging schema + Cargo deps
+last_updated: "2026-03-28T20:53:47.615Z"
 progress:
   total_phases: 6
   completed_phases: 3
-  total_plans: 20
-  completed_plans: 20
+  total_plans: 25
+  completed_plans: 21
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Developers can work on GitHub issues in organized, tracked workspaces with embedded terminals — every command, every Claude interaction, every file change is captured and associated with the issue it belongs to.
-**Current focus:** Phase 03 — pty-terminal
+**Current focus:** Phase 04 — session-logging
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
+Phase: 04 (session-logging) — EXECUTING
+Plan: 2 of 5
 
 ## Performance Metrics
 
@@ -66,6 +66,7 @@ Plan: Not started
 | Phase 03-pty-terminal P03 | 2 | 1 tasks | 2 files |
 | Phase 03-pty-terminal P04 | 25 | 2 tasks | 7 files |
 | Phase 03-pty-terminal P05 | 5 | 1 tasks | 5 files |
+| Phase 04-session-logging P01 | 4 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -117,6 +118,8 @@ Recent decisions affecting current work:
 - [Phase 03-pty-terminal]: vi.fn() constructor mocks require function keyword in vitest (not arrow functions)
 - [Phase 03-pty-terminal]: JetBrains Mono loaded via Google Fonts CDN — acceptable for Phase 3; offline fallback is system monospace
 - [Phase 03-pty-terminal]: TerminalPage uses -mx-8 -my-8 negative margins to cancel layout padding so terminal fills full main area
+- [Phase 04-session-logging]: FTS5 content table (not copy) with content='work_sessions' + 3-trigger sync — keeps storage lean while enabling keyword search on sessions
+- [Phase 04-session-logging]: session_chunks uses BLOB NOT NULL for flate2-compressed PTY data — 4KB chunk flush pattern from STACK.md
 
 ### Pending Todos
 
@@ -130,6 +133,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T20:15:45.730Z
-Stopped at: Completed 03-05-PLAN.md — Terminal app integration (route, sidebar, font)
+Last session: 2026-03-28T20:53:47.613Z
+Stopped at: Completed 04-01-PLAN.md — Session logging schema + Cargo deps
 Resume file: None
