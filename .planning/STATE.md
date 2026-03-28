@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 04-01-PLAN.md — Session logging schema + Cargo deps
-last_updated: "2026-03-28T20:53:47.615Z"
+stopped_at: Completed 04-03-PLAN.md — session.store.ts + TerminalPane PTY capture tap
+last_updated: "2026-03-28T20:58:27.737Z"
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 25
-  completed_plans: 21
+  completed_plans: 22
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 04 (session-logging) — EXECUTING
-Plan: 2 of 5
+Plan: 3 of 5
 
 ## Performance Metrics
 
@@ -67,6 +67,7 @@ Plan: 2 of 5
 | Phase 03-pty-terminal P04 | 25 | 2 tasks | 7 files |
 | Phase 03-pty-terminal P05 | 5 | 1 tasks | 5 files |
 | Phase 04-session-logging P01 | 4 | 2 tasks | 4 files |
+| Phase 04-session-logging P03 | 3 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -120,6 +121,8 @@ Recent decisions affecting current work:
 - [Phase 03-pty-terminal]: TerminalPage uses -mx-8 -my-8 negative margins to cancel layout padding so terminal fills full main area
 - [Phase 04-session-logging]: FTS5 content table (not copy) with content='work_sessions' + 3-trigger sync — keeps storage lean while enabling keyword search on sessions
 - [Phase 04-session-logging]: session_chunks uses BLOB NOT NULL for flate2-compressed PTY data — 4KB chunk flush pattern from STACK.md
+- [Phase 04-session-logging]: Buffer accumulated in module-level refs outside Zustand state to avoid re-render storm on every PTY character
+- [Phase 04-session-logging]: cmd exported from bindings.ts — needed by session.store.ts for typed IPC calls
 
 ### Pending Todos
 
@@ -133,6 +136,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T20:53:47.613Z
-Stopped at: Completed 04-01-PLAN.md — Session logging schema + Cargo deps
+Last session: 2026-03-28T20:58:27.734Z
+Stopped at: Completed 04-03-PLAN.md — session.store.ts + TerminalPane PTY capture tap
 Resume file: None

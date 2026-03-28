@@ -44,15 +44,15 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Sessions
 
-- [ ] **SESS-01**: Work session starts automatically when user enters focus mode for an issue
-- [ ] **SESS-02**: All terminal I/O (stdin/stdout/stderr) is captured and stored per session
-- [ ] **SESS-03**: Session is associated with the active issue in focus mode
-- [ ] **SESS-04**: User can end a session manually; session timer tracks duration
+- [x] **SESS-01**: Work session starts automatically when user enters focus mode for an issue
+- [x] **SESS-02**: All terminal I/O (stdin/stdout/stderr) is captured and stored per session
+- [x] **SESS-03**: Session is associated with the active issue in focus mode
+- [x] **SESS-04**: User can end a session manually; session timer tracks duration
 - [ ] **SESS-05**: Session auto-summarizes on end: commands extracted, files changed (git diff), branches created, PRs opened
 - [ ] **SESS-06**: Session summary uses heuristics by default (regex + git diff)
 - [ ] **SESS-07**: User can opt-in to claude CLI-powered summaries via settings
 - [ ] **SESS-08**: User can browse session history for any issue with timestamps and summaries
-- [ ] **SESS-09**: Session logs are searchable by keyword
+- [x] **SESS-09**: Session logs are searchable by keyword
 - [ ] **SESS-10**: User can post a session summary as a GitHub comment with one click
 
 ### Workspace
@@ -155,15 +155,15 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TERM-04 | Phase 3 | Complete |
 | TERM-05 | Phase 3 | Complete |
 | TERM-06 | Phase 3 | Complete |
-| SESS-01 | Phase 4 | Pending |
-| SESS-02 | Phase 4 | Pending |
-| SESS-03 | Phase 4 | Pending |
-| SESS-04 | Phase 4 | Pending |
+| SESS-01 | Phase 4 | Complete |
+| SESS-02 | Phase 4 | Complete |
+| SESS-03 | Phase 4 | Complete |
+| SESS-04 | Phase 4 | Complete |
 | SESS-05 | Phase 4 | Pending |
 | SESS-06 | Phase 4 | Pending |
 | SESS-07 | Phase 4 | Pending |
 | SESS-08 | Phase 4 | Pending |
-| SESS-09 | Phase 4 | Pending |
+| SESS-09 | Phase 4 | Complete |
 | SESS-10 | Phase 4 | Pending |
 | WORK-01 | Phase 5 | Pending |
 | WORK-02 | Phase 5 | Pending |
