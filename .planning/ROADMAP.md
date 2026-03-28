@@ -117,8 +117,16 @@ Plans:
   2. Action bar in focus mode lets user create a branch (`gh issue develop`), open the repo in their configured editor, create a PR (`gh pr create`), and comment on the issue
   3. App polls GitHub for new comments on tracked issues and @mentions/review requests; OS-level notifications appear for new activity
   4. Notification center view shows recent activity across all projects with links to the relevant issue
-**Plans**: TBD
+**Plans**: 6 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 05-01-PLAN.md — Frontend + Rust deps (react-resizable-panels, tauri-plugin-notification, tauri-plugin-opener)
+- [ ] 05-02-PLAN.md — Test scaffolds + plugin mocks (Wave 0 RED tests for workspace + notifications)
+- [ ] 05-03-PLAN.md — Rust commands: create_branch, create_pr, list_notifications + bindings.ts update
+- [ ] 05-04-PLAN.md — FocusWorkspace, ActionBar, ResizeHandle, focus route, Focus button, editor setting
+- [ ] 05-05-PLAN.md — useNotifications hook, notifications store, NotificationCenter, sidebar badge
+- [ ] 05-06-PLAN.md — Full test suite + human visual verification checkpoint
 
 ### Phase 6: Analytics & Distribution
 **Goal**: Users gain insight into their productivity trends and contribution patterns, and the app ships as a native installer for all three platforms
@@ -143,5 +151,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
 | 4. Session Logging | 7/7 | Complete   | 2026-03-28 |
-| 5. Focus Workspace | 0/TBD | Not started | - |
+| 5. Focus Workspace | 0/6 | Not started | - |
 | 6. Analytics & Distribution | 0/TBD | Not started | - |
