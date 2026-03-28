@@ -53,8 +53,18 @@ Plans:
   3. Issues are fetched from GitHub GraphQL API on project add, cached in SQLite, and available for offline browsing
   4. User can filter and sort the issue list by label, assignee, milestone, state, date range, and keyword
   5. User can view full issue detail with rendered Markdown body, comment thread, linked PRs, labels, assignees, and milestone; can post a comment via `gh issue comment`
-**Plans**: TBD
+**Plans**: 8 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 02-01-PLAN.md — Deps (octocrab, frontend libs), SQLite migration 002, Rust models
+- [ ] 02-02-PLAN.md — Rust project commands (validate_repo, add_project, remove_project, list_projects, sync_issues)
+- [ ] 02-03-PLAN.md — Rust issue commands (list_issues, get_issue, get_comments, get_labels, get_milestones, post_comment)
+- [ ] 02-04-PLAN.md — Frontend wiring: bindings.ts, types/github.ts, stores, App.tsx routes
+- [ ] 02-05-PLAN.md — Project dashboard UI (ProjectCard, AddProjectModal, ProjectGrid)
+- [ ] 02-06-PLAN.md — Issue list UI (IssueTable virtualized, IssueKanban dnd-kit, IssueFilterBar)
+- [ ] 02-07-PLAN.md — Issue detail UI (IssueDetail, IssueMarkdown GFM, CommentThread, CommentComposer)
+- [ ] 02-08-PLAN.md — Keyboard shortcuts update, settings view toggle, human visual checkpoint
 
 ### Phase 3: PTY Terminal
 **Goal**: A production-quality embedded terminal runs in the app with multiple tabs, correct environment, and no resource leaks
@@ -114,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
-| 2. GitHub Data Layer | 0/TBD | Not started | - |
+| 2. GitHub Data Layer | 0/8 | Not started | - |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |
