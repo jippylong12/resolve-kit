@@ -32,3 +32,5 @@ tokio = { version = "1", features = ["full"] }
 uuid = { version = "1", features = ["v4"] }
 sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio-native-tls"] }
 indexmap = "1"
+tauri-plugin-pty = "0.1"
+tauri-plugin-os = "2"
