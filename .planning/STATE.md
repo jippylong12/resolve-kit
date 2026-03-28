@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: "Completed 02-08-PLAN.md — Phase 2 polish: keyboard overlay Phase 2 shortcuts, settings view preference toggle"
-last_updated: "2026-03-28T19:14:19.864Z"
+status: Ready to execute
+stopped_at: Completed 03-01-PLAN.md — Phase 3 deps install and vitest mock scaffolding
+last_updated: "2026-03-28T20:02:33.433Z"
 progress:
   total_phases: 6
   completed_phases: 2
-  total_plans: 15
-  completed_plans: 15
+  total_plans: 20
+  completed_plans: 16
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Developers can work on GitHub issues in organized, tracked workspaces with embedded terminals — every command, every Claude interaction, every file change is captured and associated with the issue it belongs to.
-**Current focus:** Phase 02 — github-data-layer
+**Current focus:** Phase 03 — pty-terminal
 
 ## Current Position
 
-Phase: 3
-Plan: Not started
+Phase: 03 (pty-terminal) — EXECUTING
+Plan: 2 of 5
 
 ## Performance Metrics
 
@@ -61,6 +61,7 @@ Plan: Not started
 | Phase 02-github-data-layer P07 | 12 | 2 tasks | 9 files |
 | Phase 02-github-data-layer P06 | 2 | 2 tasks | 8 files |
 | Phase 02-github-data-layer P08 | 5 | 2 tasks | 2 files |
+| Phase 03-pty-terminal P01 | 5 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -100,6 +101,8 @@ Recent decisions affecting current work:
 - [Phase 02-github-data-layer]: Keyword debounced 300ms before queryKey update — avoids redundant Rust list_issues calls on every keystroke
 - [Phase 02-github-data-layer]: KeyboardShortcutOverlay refactored to section-based layout — Phase 2 shortcuts grouped under 'Phase 2 — Projects & Issues'; Phase 1 shortcuts preserved under 'Phase 1 — General'
 - [Phase 02-github-data-layer]: Settings view preference is session-only in Phase 2 — Phase 5 will persist to disk via tauri-plugin-store
+- [Phase 03-pty-terminal]: src/__mocks__/@xterm/xterm.ts path mirrors scoped npm package structure — required for vi.mock('@xterm/xterm') auto-resolution in vitest
+- [Phase 03-pty-terminal]: mockPty and mockTerminal exported alongside spawn/Terminal factories — allows per-test reset and direct assertion access
 
 ### Pending Todos
 
@@ -113,6 +116,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T19:08:20.784Z
-Stopped at: Completed 02-08-PLAN.md — Phase 2 polish: keyboard overlay Phase 2 shortcuts, settings view preference toggle
+Last session: 2026-03-28T20:02:33.431Z
+Stopped at: Completed 03-01-PLAN.md — Phase 3 deps install and vitest mock scaffolding
 Resume file: None

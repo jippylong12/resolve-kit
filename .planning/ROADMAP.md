@@ -76,8 +76,15 @@ Plans:
   3. User can open multiple terminal tabs, resize the terminal pane, copy/paste text, and scroll the scrollback buffer
   4. Closing a tab kills the PTY process and disposes the xterm.js instance without GPU memory accumulation; process exit is indicated in UI
   5. PTY output streaming does not freeze or crash the app under high throughput (Tauri Channels transport used, not emit)
-**Plans**: TBD
+**Plans**: 5 plans
 **UI hint**: yes
+
+Plans:
+- [x] 03-01-PLAN.md — npm + Cargo deps install, vitest manual mocks for tauri-pty and @xterm/xterm
+- [ ] 03-02-PLAN.md — Rust lib.rs plugin registration (tauri-plugin-pty, tauri-plugin-os), capability permissions
+- [ ] 03-03-PLAN.md — terminal.store.ts (Zustand tab state) + unit tests
+- [ ] 03-04-PLAN.md — TerminalPane (xterm.js + PTY lifecycle), TerminalTab, TerminalPanel + component tests
+- [ ] 03-05-PLAN.md — /terminal route, Sidebar nav item, JetBrains Mono font, visual checkpoint
 
 ### Phase 4: Session Logging
 **Goal**: Every terminal session is automatically captured, associated with an issue, summarized via heuristics, and browsable in session history
@@ -125,7 +132,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
 | 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
-| 3. PTY Terminal | 0/TBD | Not started | - |
+| 3. PTY Terminal | 1/5 | In Progress|  |
 | 4. Session Logging | 0/TBD | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |
 | 6. Analytics & Distribution | 0/TBD | Not started | - |

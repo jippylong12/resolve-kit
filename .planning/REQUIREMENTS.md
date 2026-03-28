@@ -39,8 +39,8 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **TERM-02**: Terminal renders correctly via xterm.js with proper TERM env var and shell integration
 - [ ] **TERM-03**: User can open multiple terminal tabs per workspace
 - [ ] **TERM-04**: Terminal supports resize, copy/paste, scrollback buffer
-- [ ] **TERM-05**: PTY streaming uses Tauri Channels (not emit) for stability
-- [ ] **TERM-06**: PATH is inherited correctly on macOS/Windows GUI launch (fix-path-env-rs)
+- [x] **TERM-05**: PTY streaming uses Tauri Channels (not emit) for stability
+- [x] **TERM-06**: PATH is inherited correctly on macOS/Windows GUI launch (fix-path-env-rs)
 
 ### Sessions
 
@@ -153,8 +153,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | TERM-02 | Phase 3 | Pending |
 | TERM-03 | Phase 3 | Pending |
 | TERM-04 | Phase 3 | Pending |
-| TERM-05 | Phase 3 | Pending |
-| TERM-06 | Phase 3 | Pending |
+| TERM-05 | Phase 3 | Complete |
+| TERM-06 | Phase 3 | Complete |
 | SESS-01 | Phase 4 | Pending |
 | SESS-02 | Phase 4 | Pending |
 | SESS-03 | Phase 4 | Pending |
