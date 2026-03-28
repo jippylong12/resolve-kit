@@ -34,6 +34,8 @@ sqlx = { version = "0.8", features = ["sqlite", "runtime-tokio-native-tls"] }
 indexmap = "1"
 tauri-plugin-pty = "0.1"
 tauri-plugin-os = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-notification = "2"
 git2 = "0.19"
 flate2 = "1"
 regex = "1"
