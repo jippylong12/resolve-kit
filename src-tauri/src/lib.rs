@@ -113,6 +113,9 @@ pub fn run() {
                     .expect("Failed to connect to SQLite");
                 handle.manage(pool);
             });
+            #[cfg(desktop)]
+            app.handle().plugin(tauri_plugin_updater::Builder::new().build())?;
+
             Ok(())
         })
         .invoke_handler(builder.invoke_handler())

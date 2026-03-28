@@ -1,4 +1,5 @@
 import { createHashRouter, RouterProvider } from "react-router";
+import { useUpdateCheck } from "./hooks/useUpdateCheck";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Layout from "./routes/layout";
 import ProjectsPage from "./routes/projects";
@@ -35,6 +36,7 @@ const router = createHashRouter([
 ]);
 
 export default function App() {
+  useUpdateCheck();
   return (
     <QueryClientProvider client={queryClient}>
       <RouterProvider router={router} />
