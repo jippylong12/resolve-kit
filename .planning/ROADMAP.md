@@ -125,7 +125,7 @@ Plans:
 - [x] 05-02-PLAN.md — Test scaffolds + plugin mocks (Wave 0 RED tests for workspace + notifications)
 - [x] 05-03-PLAN.md — Rust commands: create_branch, create_pr, list_notifications + bindings.ts update
 - [ ] 05-04-PLAN.md — FocusWorkspace, ActionBar, ResizeHandle, focus route, Focus button, editor setting
-- [ ] 05-05-PLAN.md — useNotifications hook, notifications store, NotificationCenter, sidebar badge
+- [x] 05-05-PLAN.md — useNotifications hook, notifications store, NotificationCenter, sidebar badge
 - [ ] 05-06-PLAN.md — Full test suite + human visual verification checkpoint
 
 ### Phase 6: Analytics & Distribution
@@ -151,5 +151,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
 | 4. Session Logging | 7/7 | Complete   | 2026-03-28 |
-| 5. Focus Workspace | 3/6 | In Progress|  |
+| 5. Focus Workspace | 4/6 | In Progress|  |
 | 6. Analytics & Distribution | 0/TBD | Not started | - |
