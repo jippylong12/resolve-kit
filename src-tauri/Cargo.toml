@@ -36,6 +36,7 @@ tauri-plugin-pty = "0.1"
 tauri-plugin-os = "2"
 tauri-plugin-opener = "2"
 tauri-plugin-notification = "2"
+tauri-plugin-updater = { version = "2", optional = false }
 git2 = "0.19"
 flate2 = "1"
 regex = "1"
