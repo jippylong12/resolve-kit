@@ -1,1 +1,1 @@
-// Commands will be added in Plan 02 (CLI detection)
+pub mod cli_detect;
