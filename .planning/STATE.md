@@ -3,8 +3,8 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: "Completed 01-06-PLAN.md — keyboard shortcut system: useKeyboardShortcut hook, KeyboardShortcutOverlay Dialog, Cmd+, Settings nav"
-last_updated: "2026-03-28T18:00:21.241Z"
+stopped_at: Completed 01-05-PLAN.md — CLI status UI, ThemeToggle, Settings page
+last_updated: "2026-03-28T18:00:30.673Z"
 progress:
   total_phases: 6
   completed_phases: 0
@@ -74,6 +74,7 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: FOUC prevention: async init() in main.tsx applies dark class before ReactDOM.createRoot via tauri-plugin-store
 - [Phase 01-foundation]: useKeyboardShortcut hook accepts { meta?, ctrl? } options for modifier combos — consistent API for all future keyboard shortcut registrations
 - [Phase 01-foundation]: KeyboardShortcutOverlay manages its own open state internally — no external props needed, just render in layout
+- [Phase 01-foundation]: useCliStore mock uses vi.fn().mockReturnValue pattern for per-test store state control in tests
 
 ### Pending Todos
 
@@ -87,6 +88,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T18:00:08.578Z
-Stopped at: Completed 01-06-PLAN.md — keyboard shortcut system: useKeyboardShortcut hook, KeyboardShortcutOverlay Dialog, Cmd+, Settings nav
+Last session: 2026-03-28T18:00:30.670Z
+Stopped at: Completed 01-05-PLAN.md — CLI status UI, ThemeToggle, Settings page
 Resume file: None
