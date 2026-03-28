@@ -1,0 +1,62 @@
+import { create } from "zustand";
+
+export interface TerminalTab {
+  id: string;
+  projectPath: string;
+  shellName: string;
+  cwd: string;
+  isAlive: boolean;
+}
+
+interface TerminalStore {
+  tabs: TerminalTab[];
+  activeTabId: string | null;
+  addTab: (projectPath: string) => string;
+  closeTab: (tabId: string) => void;
+  setActiveTab: (tabId: string) => void;
+  markTabDead: (tabId: string) => void;
+}
+
+function detectShellName(): string {
+  // In browser/Tauri WebView, process.env is undefined — default to "shell"
+  // Actual shell resolution happens at PTY spawn time via platform detection
+  try {
+    const shellPath =
+      (window as { process?: { env?: { SHELL?: string } } })?.process?.env
+        ?.SHELL ?? "";
+    if (shellPath) return shellPath.split("/").at(-1) ?? "shell";
+  } catch {
+    // ignore
+  }
+  return "shell";
+}
+
+export const useTerminalStore = create<TerminalStore>((set, get) => ({
+  tabs: [],
+  activeTabId: null,
+  addTab: (projectPath: string) => {
+    const id = crypto.randomUUID();
+    const shellName = detectShellName();
+    const tab: TerminalTab = {
+      id,
+      projectPath,
+      shellName,
+      cwd: projectPath,
+      isAlive: true,
+    };
+    set((s) => ({ tabs: [...s.tabs, tab], activeTabId: id }));
+    return id;
+  },
+  closeTab: (tabId: string) => {
+    const { tabs, activeTabId } = get();
+    const remaining = tabs.filter((t) => t.id !== tabId);
+    const newActive =
+      activeTabId === tabId ? (remaining.at(-1)?.id ?? null) : activeTabId;
+    set({ tabs: remaining, activeTabId: newActive });
+  },
+  setActiveTab: (tabId: string) => set({ activeTabId: tabId }),
+  markTabDead: (tabId: string) =>
+    set((s) => ({
+      tabs: s.tabs.map((t) => (t.id === tabId ? { ...t, isAlive: false } : t)),
+    })),
+}));
