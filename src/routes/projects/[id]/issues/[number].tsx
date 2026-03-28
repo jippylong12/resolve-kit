@@ -1,9 +1,12 @@
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { commands } from "@/bindings";
 import { IssueDetail } from "@/components/issues/IssueDetail";
+import { SessionHistoryPanel } from "@/components/sessions";
+import { useSessionStore } from "@/stores/session.store";
 
 export default function IssueDetailPage() {
   const { projectId, issueNumber } = useParams<{ projectId: string; issueNumber: string }>();
@@ -24,6 +27,32 @@ export default function IssueDetailPage() {
     staleTime: 30_000,
   });
 
+  // Derive repoSlug from issue URL (e.g. "https://github.com/owner/repo/issues/42" -> "owner/repo")
+  const repoSlug = issue?.url
+    ? issue.url.replace(/\/issues\/\d+$/, "").replace("https://github.com/", "")
+    : "";
+
+  // Session state
+  const { isSessionActive, startTime, endSession } = useSessionStore();
+  const [elapsed, setElapsed] = useState(0);
+
+  useEffect(() => {
+    if (!startTime) return;
+    const interval = setInterval(() => {
+      setElapsed(Math.floor((Date.now() - startTime) / 1000));
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [startTime]);
+
+  function formatElapsed(secs: number) {
+    const m = Math.floor(secs / 60);
+    const s = secs % 60;
+    return `${m}m ${s.toString().padStart(2, "0")}s`;
+  }
+
+  // Tab state
+  const [activeTab, setActiveTab] = useState<"detail" | "sessions">("detail");
+
   return (
     <div className="flex flex-col h-full">
       {/* Back navigation */}
@@ -38,6 +67,41 @@ export default function IssueDetailPage() {
           Back to issues
         </Button>
       </div>
+
+      {/* Tab bar — only show when issue is loaded */}
+      {issue && (
+        <div className="shrink-0 px-8 pt-2 flex items-center gap-6 border-b border-border">
+          <button
+            className={`pb-2 text-sm font-medium border-b-2 transition-colors ${activeTab === "detail" ? "border-amber-500 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+            onClick={() => setActiveTab("detail")}
+          >
+            Overview
+          </button>
+          <button
+            className={`pb-2 text-sm font-medium border-b-2 transition-colors ${activeTab === "sessions" ? "border-amber-500 text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+            onClick={() => setActiveTab("sessions")}
+          >
+            Sessions
+          </button>
+          {/* Active session indicator */}
+          {isSessionActive && (
+            <div className="ml-auto flex items-center gap-3">
+              <span className="text-xs text-amber-500 font-mono">{formatElapsed(elapsed)}</span>
+              <Button
+                variant="outline"
+                size="sm"
+                className="text-xs border-amber-500/40 text-amber-500 hover:bg-amber-500/10"
+                onClick={async () => {
+                  if (!issue?.project_id) return;
+                  await endSession("").catch(console.error);
+                }}
+              >
+                End Session
+              </Button>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Content */}
       <div className="flex-1 min-h-0">
@@ -62,12 +126,22 @@ export default function IssueDetailPage() {
             <p className="text-sm text-red-500">Could not load issue — {String(error)}</p>
           </div>
         ) : issue ? (
-          <IssueDetail
-            issue={issue}
-            comments={comments}
-            commentsLoading={commentsLoading}
-            projectId={projectId!}
-          />
+          activeTab === "detail" ? (
+            <IssueDetail
+              issue={issue}
+              comments={comments}
+              commentsLoading={commentsLoading}
+              projectId={projectId!}
+            />
+          ) : (
+            <div className="flex-1 min-h-0 overflow-y-auto px-8 py-6">
+              <SessionHistoryPanel
+                issueId={issue.id}
+                issueNumber={issue.number}
+                repoSlug={repoSlug}
+              />
+            </div>
+          )
         ) : null}
       </div>
     </div>
