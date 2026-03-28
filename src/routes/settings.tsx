@@ -1,5 +1,13 @@
 import { Badge } from "../components/ui/badge";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "../components/ui/select";
 import { useCliStore } from "../stores/cli.store";
+import { useUiStore } from "../stores/ui.store";
 
 function StatusDot({ found }: { found: boolean }) {
   return (
@@ -12,6 +20,7 @@ function StatusDot({ found }: { found: boolean }) {
 
 export default function SettingsPage() {
   const { gh, claude } = useCliStore();
+  const { issueView, setIssueView } = useUiStore();
 
   return (
     <div className="max-w-2xl">
@@ -59,6 +68,36 @@ export default function SettingsPage() {
                 Not found — optional
               </a>
             )}
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+          Issue View Preference
+        </h2>
+        <div className="bg-slate-800 rounded-lg px-4 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-sm text-white">Default issue view</p>
+              <p className="text-xs text-slate-400 mt-0.5">
+                Session only — persisted to disk in a future update.
+              </p>
+            </div>
+            <Select
+              value={issueView}
+              onValueChange={(value) =>
+                setIssueView(value as "table" | "kanban")
+              }
+            >
+              <SelectTrigger className="w-36 bg-slate-700 border-white/10 text-white">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-slate-700 border-white/10 text-white">
+                <SelectItem value="table" className="text-white focus:bg-slate-600 focus:text-white">Table view</SelectItem>
+                <SelectItem value="kanban" className="text-white focus:bg-slate-600 focus:text-white">Kanban view</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </section>
