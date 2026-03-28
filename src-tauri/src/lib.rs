@@ -7,12 +7,20 @@ use commands::cli_detect::{detect_claude, detect_gh};
 pub fn run() {
     let _ = fix_path_env::fix(); // MUST be first line — fixes macOS/Windows GUI PATH
 
-    let migrations = vec![Migration {
-        version: 1,
-        description: "create_initial_schema",
-        sql: include_str!("../migrations/001_initial.sql"),
-        kind: MigrationKind::Up,
-    }];
+    let migrations = vec![
+        Migration {
+            version: 1,
+            description: "create_initial_schema",
+            sql: include_str!("../migrations/001_initial.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 2,
+            description: "github_data_layer",
+            sql: include_str!("../migrations/002_github_data.sql"),
+            kind: MigrationKind::Up,
+        },
+    ];
 
     // Generate TypeScript bindings in debug mode only
     let builder = tauri_specta::Builder::<tauri::Wry>::new()
