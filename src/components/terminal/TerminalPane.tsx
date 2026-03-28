@@ -5,6 +5,7 @@ import { WebLinksAddon } from "@xterm/addon-web-links";
 import { spawn } from "tauri-pty";
 import { platform } from "@tauri-apps/plugin-os";
 import { useTerminalStore } from "@/stores/terminal.store";
+import { appendChunk } from "@/stores/session.store";
 import "@xterm/xterm/css/xterm.css";
 
 interface TerminalPaneProps {
@@ -64,6 +65,7 @@ export function TerminalPane({ tabId, projectPath, isActive }: TerminalPaneProps
       // Wire PTY → terminal
       pty.onData((data: string) => {
         term.write(data);
+        appendChunk(data); // feed capture buffer
       });
 
       pty.onExit(() => {
