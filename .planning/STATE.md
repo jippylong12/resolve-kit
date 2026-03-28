@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 03-01-PLAN.md — Phase 3 deps install and vitest mock scaffolding
-last_updated: "2026-03-28T20:02:33.433Z"
+stopped_at: Completed 03-02-PLAN.md — PTY and OS plugin registration in lib.rs and capabilities
+last_updated: "2026-03-28T20:04:30.727Z"
 progress:
   total_phases: 6
   completed_phases: 2
   total_plans: 20
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 03 (pty-terminal) — EXECUTING
-Plan: 2 of 5
+Plan: 3 of 5
 
 ## Performance Metrics
 
@@ -62,6 +62,7 @@ Plan: 2 of 5
 | Phase 02-github-data-layer P06 | 2 | 2 tasks | 8 files |
 | Phase 02-github-data-layer P08 | 5 | 2 tasks | 2 files |
 | Phase 03-pty-terminal P01 | 5 | 2 tasks | 5 files |
+| Phase 03-pty-terminal P02 | 5 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -103,6 +104,8 @@ Recent decisions affecting current work:
 - [Phase 02-github-data-layer]: Settings view preference is session-only in Phase 2 — Phase 5 will persist to disk via tauri-plugin-store
 - [Phase 03-pty-terminal]: src/__mocks__/@xterm/xterm.ts path mirrors scoped npm package structure — required for vi.mock('@xterm/xterm') auto-resolution in vitest
 - [Phase 03-pty-terminal]: mockPty and mockTerminal exported alongside spawn/Terminal factories — allows per-test reset and direct assertion access
+- [Phase 03-pty-terminal]: tauri_plugin_pty and tauri_plugin_os referenced only at call site — no use statements needed
+- [Phase 03-pty-terminal]: PTY plugins added after SQL plugin, before .setup() to preserve existing builder order
 
 ### Pending Todos
 
@@ -116,6 +119,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T20:02:33.431Z
-Stopped at: Completed 03-01-PLAN.md — Phase 3 deps install and vitest mock scaffolding
+Last session: 2026-03-28T20:04:30.724Z
+Stopped at: Completed 03-02-PLAN.md — PTY and OS plugin registration in lib.rs and capabilities
 Resume file: None

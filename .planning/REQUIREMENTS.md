@@ -35,7 +35,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Terminal
 
-- [ ] **TERM-01**: User can open an embedded PTY terminal scoped to a project's local directory
+- [x] **TERM-01**: User can open an embedded PTY terminal scoped to a project's local directory
 - [ ] **TERM-02**: Terminal renders correctly via xterm.js with proper TERM env var and shell integration
 - [ ] **TERM-03**: User can open multiple terminal tabs per workspace
 - [ ] **TERM-04**: Terminal supports resize, copy/paste, scrollback buffer
@@ -149,7 +149,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ISSU-03 | Phase 2 | Complete |
 | ISSU-04 | Phase 2 | Complete |
 | ISSU-05 | Phase 2 | Complete |
-| TERM-01 | Phase 3 | Pending |
+| TERM-01 | Phase 3 | Complete |
 | TERM-02 | Phase 3 | Pending |
 | TERM-03 | Phase 3 | Pending |
 | TERM-04 | Phase 3 | Pending |
