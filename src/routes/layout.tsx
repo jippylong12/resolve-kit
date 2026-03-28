@@ -2,6 +2,7 @@ import { Outlet } from "react-router";
 import { Sidebar } from "../components/Sidebar";
 import { CliStatusBanner } from "../components/CliStatusBanner";
 import { useCliStatus } from "../hooks/useCliStatus";
+import { KeyboardShortcutOverlay } from "../components/KeyboardShortcutOverlay";
 
 export default function Layout() {
   useCliStatus(); // Runs CLI detection on every app launch
@@ -15,6 +16,7 @@ export default function Layout() {
           <Outlet />
         </main>
       </div>
+      <KeyboardShortcutOverlay />
     </div>
   );
 }
