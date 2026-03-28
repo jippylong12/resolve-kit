@@ -62,7 +62,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **WORK-03**: Action bar provides: create branch, open in editor, create PR, comment
 - [ ] **WORK-04**: Create branch wraps `gh issue develop {number}`
 - [ ] **WORK-05**: Create PR wraps `gh pr create`
-- [ ] **WORK-06**: Open in editor launches configured editor at repo path
+- [x] **WORK-06**: Open in editor launches configured editor at repo path
 
 ### Analytics
 
@@ -76,7 +76,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **NOTF-01**: App polls GitHub for new comments on tracked issues
 - [ ] **NOTF-02**: App polls for @mentions and review requests
-- [ ] **NOTF-03**: OS-level notifications via Tauri notification API
+- [x] **NOTF-03**: OS-level notifications via Tauri notification API
 - [ ] **NOTF-04**: Notification center view showing recent activity across all projects
 
 ### Polish
@@ -170,10 +170,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | WORK-03 | Phase 5 | Pending |
 | WORK-04 | Phase 5 | Pending |
 | WORK-05 | Phase 5 | Pending |
-| WORK-06 | Phase 5 | Pending |
+| WORK-06 | Phase 5 | Complete |
 | NOTF-01 | Phase 5 | Pending |
 | NOTF-02 | Phase 5 | Pending |
-| NOTF-03 | Phase 5 | Pending |
+| NOTF-03 | Phase 5 | Complete |
 | NOTF-04 | Phase 5 | Pending |
 | ANAL-01 | Phase 6 | Pending |
 | ANAL-02 | Phase 6 | Pending |

@@ -121,7 +121,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 05-01-PLAN.md — Frontend + Rust deps (react-resizable-panels, tauri-plugin-notification, tauri-plugin-opener)
+- [x] 05-01-PLAN.md — Frontend + Rust deps (react-resizable-panels, tauri-plugin-notification, tauri-plugin-opener)
 - [ ] 05-02-PLAN.md — Test scaffolds + plugin mocks (Wave 0 RED tests for workspace + notifications)
 - [ ] 05-03-PLAN.md — Rust commands: create_branch, create_pr, list_notifications + bindings.ts update
 - [ ] 05-04-PLAN.md — FocusWorkspace, ActionBar, ResizeHandle, focus route, Focus button, editor setting
