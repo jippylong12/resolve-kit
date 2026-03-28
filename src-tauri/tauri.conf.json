@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "resolvekit-scaffold",
+  "productName": "resolvekit",
   "version": "0.1.0",
-  "identifier": "com.marcussalinas.resolvekit-scaffold",
+  "identifier": "com.marcussalinas.resolvekit",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",
@@ -12,9 +12,9 @@
   "app": {
     "windows": [
       {
-        "title": "resolvekit-scaffold",
-        "width": 800,
-        "height": 600
+        "title": "ResolveKit",
+        "width": 1200,
+        "height": 800
       }
     ],
     "security": {
@@ -31,5 +31,10 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "sql": {
+      "preload": ["sqlite:resolvekit.db"]
+    }
   }
 }
