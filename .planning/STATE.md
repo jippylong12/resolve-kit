@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-stopped_at: Completed 01-07-PLAN.md — Phase 1 foundation verification, all tests green
-last_updated: "2026-03-28T18:07:54.183Z"
+status: Ready to execute
+stopped_at: Completed 02-01-PLAN.md — deps, migration 002, models.rs all done, cargo check clean
+last_updated: "2026-03-28T18:46:58.840Z"
 progress:
   total_phases: 6
   completed_phases: 1
-  total_plans: 7
-  completed_plans: 7
+  total_plans: 15
+  completed_plans: 8
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Developers can work on GitHub issues in organized, tracked workspaces with embedded terminals — every command, every Claude interaction, every file change is captured and associated with the issue it belongs to.
-**Current focus:** Phase 01 — foundation
+**Current focus:** Phase 02 — github-data-layer
 
 ## Current Position
 
-Phase: 2
-Plan: Not started
+Phase: 02 (github-data-layer) — EXECUTING
+Plan: 2 of 8
 
 ## Performance Metrics
 
@@ -53,6 +53,7 @@ Plan: Not started
 | Phase 01-foundation P06 | 10 | 2 tasks | 4 files |
 | Phase 01-foundation P05 | 149 | 2 tasks | 9 files |
 | Phase 01-foundation P07 | 5 | 2 tasks | 1 files |
+| Phase 02-github-data-layer P01 | 2 | 3 tasks | 6 files |
 
 ## Accumulated Context
 
@@ -77,6 +78,8 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: KeyboardShortcutOverlay manages its own open state internally — no external props needed, just render in layout
 - [Phase 01-foundation]: useCliStore mock uses vi.fn().mockReturnValue pattern for per-test store state control in tests
 - [Phase 01-foundation]: Phase 1 all automated checks green — ready for Phase 2
+- [Phase 02-github-data-layer]: Flat IssueRow with comma-joined GROUP_CONCAT strings instead of nested Vecs — specta rc.21 cannot export nested Vec<CustomStruct> to TypeScript
+- [Phase 02-github-data-layer]: All timestamps as i64 Unix epoch in SQLite INTEGER — consistent with chrono .timestamp() and avoids timezone complexity
 
 ### Pending Todos
 
@@ -90,6 +93,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T18:03:29.188Z
-Stopped at: Completed 01-07-PLAN.md — Phase 1 foundation verification, all tests green
+Last session: 2026-03-28T18:46:58.838Z
+Stopped at: Completed 02-01-PLAN.md — deps, migration 002, models.rs all done, cargo check clean
 Resume file: None

@@ -57,7 +57,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 02-01-PLAN.md — Deps (octocrab, frontend libs), SQLite migration 002, Rust models
+- [x] 02-01-PLAN.md — Deps (octocrab, frontend libs), SQLite migration 002, Rust models
 - [ ] 02-02-PLAN.md — Rust project commands (validate_repo, add_project, remove_project, list_projects, sync_issues)
 - [ ] 02-03-PLAN.md — Rust issue commands (list_issues, get_issue, get_comments, get_labels, get_milestones, post_comment)
 - [ ] 02-04-PLAN.md — Frontend wiring: bindings.ts, types/github.ts, stores, App.tsx routes
@@ -124,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
-| 2. GitHub Data Layer | 0/8 | Not started | - |
+| 2. GitHub Data Layer | 1/8 | In Progress|  |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |

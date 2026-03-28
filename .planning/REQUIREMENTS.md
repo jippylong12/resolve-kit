@@ -22,13 +22,13 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **PROJ-03**: User can remove a registered project
 - [ ] **PROJ-04**: Project dashboard displays grid/list of all projects with name, owner, description
 - [ ] **PROJ-05**: Project cards show open issue count, PR count, and last activity timestamp
-- [ ] **PROJ-06**: Background sync fetches all open issues via GitHub GraphQL API on project add
-- [ ] **PROJ-07**: Issues are cached in SQLite for offline browsing and instant search
+- [x] **PROJ-06**: Background sync fetches all open issues via GitHub GraphQL API on project add
+- [x] **PROJ-07**: Issues are cached in SQLite for offline browsing and instant search
 
 ### Issues
 
 - [ ] **ISSU-01**: User can view a filterable, sortable list of issues per project
-- [ ] **ISSU-02**: Filters include: label, assignee, milestone, state, date range, keyword search
+- [x] **ISSU-02**: Filters include: label, assignee, milestone, state, date range, keyword search
 - [ ] **ISSU-03**: User can view full issue detail with rendered GitHub-Flavored Markdown body
 - [ ] **ISSU-04**: Issue detail shows comment thread, linked PRs, labels, assignees, milestone
 - [ ] **ISSU-05**: User can comment on an issue directly from the app via `gh issue comment`
@@ -142,10 +142,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROJ-03 | Phase 2 | Pending |
 | PROJ-04 | Phase 2 | Pending |
 | PROJ-05 | Phase 2 | Pending |
-| PROJ-06 | Phase 2 | Pending |
-| PROJ-07 | Phase 2 | Pending |
+| PROJ-06 | Phase 2 | Complete |
+| PROJ-07 | Phase 2 | Complete |
 | ISSU-01 | Phase 2 | Pending |
-| ISSU-02 | Phase 2 | Pending |
+| ISSU-02 | Phase 2 | Complete |
 | ISSU-03 | Phase 2 | Pending |
 | ISSU-04 | Phase 2 | Pending |
 | ISSU-05 | Phase 2 | Pending |
