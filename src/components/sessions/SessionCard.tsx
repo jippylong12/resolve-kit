@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cmd } from "@/bindings";
 import type { SessionRow } from "@/stores/session.store";
+import { load } from "@tauri-apps/plugin-store";
 
 interface SessionCardProps {
   session: SessionRow;
@@ -42,7 +43,16 @@ export function SessionCard({ session, issueNumber, repoSlug, onSummaryPosted }:
   const extractedCommands = parseJsonArray(session.extracted_commands);
 
   const generateAiSummary = useMutation({
-    mutationFn: () => cmd<string>("generate_ai_summary", { sessionId: session.id }),
+    mutationFn: async (): Promise<string> => {
+      // SESS-07: read claudeSummaryEnabled at click time — not from stale closure.
+      const store = await load("settings.json");
+      const claudeSummaryEnabled = (await store.get<boolean>("claudeSummaryEnabled")) ?? false;
+      if (!claudeSummaryEnabled) {
+        // Setting disabled: return heuristic_summary without calling claude CLI.
+        return session.heuristic_summary ?? "No heuristic summary available.";
+      }
+      return cmd<string>("generate_ai_summary", { sessionId: session.id });
+    },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["sessions", session.issue_id] });
     },
