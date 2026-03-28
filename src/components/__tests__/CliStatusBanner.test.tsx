@@ -20,7 +20,7 @@ vi.mock("../../stores/cli.store", () => ({
 import { useCliStore } from "../../stores/cli.store";
 
 function setMockStore(overrides = {}) {
-  (useCliStore as ReturnType<typeof vi.fn>).mockReturnValue({
+  (useCliStore as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
     gh: { found: true, path: "/usr/bin/gh", auth_ok: true },
     claude: { found: true, path: "/usr/bin/claude", auth_ok: null },
     loading: false,
