@@ -17,11 +17,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Projects
 
-- [ ] **PROJ-01**: User can add a project by pasting a GitHub repo URL
-- [ ] **PROJ-02**: User can choose watch-only, clone, or fork+clone when adding a project
-- [ ] **PROJ-03**: User can remove a registered project
-- [ ] **PROJ-04**: Project dashboard displays grid/list of all projects with name, owner, description
-- [ ] **PROJ-05**: Project cards show open issue count, PR count, and last activity timestamp
+- [x] **PROJ-01**: User can add a project by pasting a GitHub repo URL
+- [x] **PROJ-02**: User can choose watch-only, clone, or fork+clone when adding a project
+- [x] **PROJ-03**: User can remove a registered project
+- [x] **PROJ-04**: Project dashboard displays grid/list of all projects with name, owner, description
+- [x] **PROJ-05**: Project cards show open issue count, PR count, and last activity timestamp
 - [x] **PROJ-06**: Background sync fetches all open issues via GitHub GraphQL API on project add
 - [x] **PROJ-07**: Issues are cached in SQLite for offline browsing and instant search
 
@@ -137,11 +137,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | FOUND-05 | Phase 1 | Complete |
 | POLI-01 | Phase 1 | Complete |
 | POLI-02 | Phase 1 | Complete |
-| PROJ-01 | Phase 2 | Pending |
-| PROJ-02 | Phase 2 | Pending |
-| PROJ-03 | Phase 2 | Pending |
-| PROJ-04 | Phase 2 | Pending |
-| PROJ-05 | Phase 2 | Pending |
+| PROJ-01 | Phase 2 | Complete |
+| PROJ-02 | Phase 2 | Complete |
+| PROJ-03 | Phase 2 | Complete |
+| PROJ-04 | Phase 2 | Complete |
+| PROJ-05 | Phase 2 | Complete |
 | PROJ-06 | Phase 2 | Complete |
 | PROJ-07 | Phase 2 | Complete |
 | ISSU-01 | Phase 2 | Pending |

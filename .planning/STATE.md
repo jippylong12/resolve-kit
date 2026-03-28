@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 02-01-PLAN.md — deps, migration 002, models.rs all done, cargo check clean
-last_updated: "2026-03-28T18:46:58.840Z"
+stopped_at: Completed 02-02-PLAN.md — all 5 project commands, issues commands, cargo check clean
+last_updated: "2026-03-28T18:56:06.450Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 15
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 02 (github-data-layer) — EXECUTING
-Plan: 2 of 8
+Plan: 3 of 8
 
 ## Performance Metrics
 
@@ -54,6 +54,7 @@ Plan: 2 of 8
 | Phase 01-foundation P05 | 149 | 2 tasks | 9 files |
 | Phase 01-foundation P07 | 5 | 2 tasks | 1 files |
 | Phase 02-github-data-layer P01 | 2 | 3 tasks | 6 files |
+| Phase 02-github-data-layer P02 | 7 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -80,6 +81,7 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: Phase 1 all automated checks green — ready for Phase 2
 - [Phase 02-github-data-layer]: Flat IssueRow with comma-joined GROUP_CONCAT strings instead of nested Vecs — specta rc.21 cannot export nested Vec<CustomStruct> to TypeScript
 - [Phase 02-github-data-layer]: All timestamps as i64 Unix epoch in SQLite INTEGER — consistent with chrono .timestamp() and avoids timezone complexity
+- [Phase 02-github-data-layer]: Direct sqlx pool (open per-command) used instead of tauri-plugin-sql managed state — DbPool.execute/select are pub(crate)
 
 ### Pending Todos
 
@@ -93,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T18:46:58.838Z
-Stopped at: Completed 02-01-PLAN.md — deps, migration 002, models.rs all done, cargo check clean
+Last session: 2026-03-28T18:56:06.448Z
+Stopped at: Completed 02-02-PLAN.md — all 5 project commands, issues commands, cargo check clean
 Resume file: None
