@@ -1,3 +1,17 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: Ready to execute
+stopped_at: Completed 01-01-PLAN.md — Tauri scaffold + Rust backend foundation
+last_updated: "2026-03-28T17:45:08.549Z"
+progress:
+  total_phases: 6
+  completed_phases: 0
+  total_plans: 7
+  completed_plans: 1
+---
+
 # Project State
 
 ## Project Reference
@@ -5,20 +19,17 @@
 See: .planning/PROJECT.md (updated 2026-03-28)
 
 **Core value:** Developers can work on GitHub issues in organized, tracked workspaces with embedded terminals — every command, every Claude interaction, every file change is captured and associated with the issue it belongs to.
-**Current focus:** Phase 1 — Foundation
+**Current focus:** Phase 01 — foundation
 
 ## Current Position
 
-Phase: 1 of 6 (Foundation)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-03-28 — Roadmap created, 52 requirements mapped across 6 phases
-
-Progress: [░░░░░░░░░░] 0%
+Phase: 01 (foundation) — EXECUTING
+Plan: 2 of 7
 
 ## Performance Metrics
 
 **Velocity:**
+
 - Total plans completed: 0
 - Average duration: —
 - Total execution time: 0 hours
@@ -30,10 +41,12 @@ Progress: [░░░░░░░░░░] 0%
 | - | - | - | - |
 
 **Recent Trend:**
+
 - Last 5 plans: —
 - Trend: —
 
 *Updated after each plan completion*
+| Phase 01-foundation P01 | 45 | 2 tasks | 45 files |
 
 ## Accumulated Context
 
@@ -45,6 +58,9 @@ Recent decisions affecting current work:
 - Pre-planning: Use Tauri Channels (not emit) for PTY I/O — documented crash vector at high throughput
 - Pre-planning: Call fix-path-env as first line of main() to fix macOS/Windows GUI PATH inheritance
 - Pre-planning: PTY isolated in Phase 3 before session logging in Phase 4 — broken PTY produces broken logs
+- [Phase 01-foundation]: specta/tauri-specta are rc-only on crates.io; cargo resolves rc.22/rc.21/0.0.9 as compatible chain — no stable version exists
+- [Phase 01-foundation]: fix_path_env::fix() must be first line of run() — wired in lib.rs before all plugin registrations
+- [Phase 01-foundation]: Crate renamed from resolvekit-scaffold to resolvekit_lib for consistency across Cargo.toml and main.rs
 
 ### Pending Todos
 
@@ -58,6 +74,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28
-Stopped at: Roadmap created, requirements mapped, ready to plan Phase 1
+Last session: 2026-03-28T17:45:08.547Z
+Stopped at: Completed 01-01-PLAN.md — Tauri scaffold + Rust backend foundation
 Resume file: None

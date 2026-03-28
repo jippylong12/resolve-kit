@@ -35,7 +35,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **UI hint**: yes
 
 Plans:
-- [ ] 01-01-PLAN.md — Tauri scaffold, Rust deps, plugin registration, SQLite migration
+- [x] 01-01-PLAN.md — Tauri scaffold, Rust deps, plugin registration, SQLite migration
 - [ ] 01-02-PLAN.md — CLI detection commands (detect_gh, detect_claude) + tauri-specta bindings
 - [ ] 01-03-PLAN.md — shadcn/ui init, all Phase 1 components, vitest setup
 - [ ] 01-04-PLAN.md — App shell: Tailwind v4, FOUC fix, React Router, Sidebar, Zustand stores
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/7 | Not started | - |
+| 1. Foundation | 1/7 | In Progress|  |
 | 2. GitHub Data Layer | 0/TBD | Not started | - |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
