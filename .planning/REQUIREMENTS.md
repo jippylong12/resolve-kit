@@ -51,7 +51,7 @@ Requirements for initial release. Each maps to roadmap phases.
 - [x] **SESS-05**: Session auto-summarizes on end: commands extracted, files changed (git diff), branches created, PRs opened
 - [x] **SESS-06**: Session summary uses heuristics by default (regex + git diff)
 - [x] **SESS-07**: User can opt-in to claude CLI-powered summaries via settings
-- [ ] **SESS-08**: User can browse session history for any issue with timestamps and summaries
+- [x] **SESS-08**: User can browse session history for any issue with timestamps and summaries
 - [x] **SESS-09**: Session logs are searchable by keyword
 - [x] **SESS-10**: User can post a session summary as a GitHub comment with one click
 
@@ -162,7 +162,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | SESS-05 | Phase 4 | Complete |
 | SESS-06 | Phase 4 | Complete |
 | SESS-07 | Phase 4 | Complete |
-| SESS-08 | Phase 4 | Pending |
+| SESS-08 | Phase 4 | Complete |
 | SESS-09 | Phase 4 | Complete |
 | SESS-10 | Phase 4 | Complete |
 | WORK-01 | Phase 5 | Pending |

@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 04-02-PLAN.md — Session Rust commands
-last_updated: "2026-03-28T20:59:05.336Z"
+stopped_at: Completed 04-04-PLAN.md — Session history UI components
+last_updated: "2026-03-28T21:02:30.377Z"
 progress:
   total_phases: 6
   completed_phases: 3
   total_plans: 25
-  completed_plans: 23
+  completed_plans: 24
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 04 (session-logging) — EXECUTING
-Plan: 4 of 5
+Plan: 5 of 5
 
 ## Performance Metrics
 
@@ -69,6 +69,7 @@ Plan: 4 of 5
 | Phase 04-session-logging P01 | 4 | 2 tasks | 4 files |
 | Phase 04-session-logging P03 | 3 | 2 tasks | 4 files |
 | Phase 04-session-logging P02 | 3 | 2 tasks | 3 files |
+| Phase 04-session-logging P04 | 2 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -127,6 +128,8 @@ Recent decisions affecting current work:
 - [Phase 04-session-logging]: Dynamic sqlx::query_as over macro forms — compile-time macros require DATABASE_URL env var; dynamic form works without it
 - [Phase 04-session-logging]: Manual FromRow impl for SessionRow — specta::Type derive incompatible with sqlx derive(FromRow); manual impl separates concerns cleanly
 - [Phase 04-session-logging]: SESSION_SELECT const for 12-column SELECT — DRY column list reused across list/get/end/post session commands
+- [Phase 04-session-logging]: HTML <details>/<summary> used for collapsible SessionCard — no additional shadcn Collapsible dependency needed
+- [Phase 04-session-logging]: Single useQuery with conditional queryKey/queryFn avoids hook-count violations from if/else useQuery pattern
 
 ### Pending Todos
 
@@ -140,6 +143,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T20:59:05.333Z
-Stopped at: Completed 04-02-PLAN.md — Session Rust commands
+Last session: 2026-03-28T21:02:30.375Z
+Stopped at: Completed 04-04-PLAN.md — Session history UI components
 Resume file: None
