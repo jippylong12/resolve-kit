@@ -1,3 +1,5 @@
+import { useState, useEffect } from "react";
+import { load } from "@tauri-apps/plugin-store";
 import { Badge } from "../components/ui/badge";
 import {
   Select,
@@ -21,6 +23,22 @@ function StatusDot({ found }: { found: boolean }) {
 export default function SettingsPage() {
   const { gh, claude } = useCliStore();
   const { issueView, setIssueView } = useUiStore();
+
+  const [claudeSummaryEnabled, setClaudeSummaryEnabled] = useState(false);
+
+  useEffect(() => {
+    load("settings.json").then(async (store) => {
+      const val = await store.get<boolean>("claudeSummaryEnabled");
+      setClaudeSummaryEnabled(val ?? false);
+    });
+  }, []);
+
+  async function toggleClaudeSummary(checked: boolean) {
+    setClaudeSummaryEnabled(checked);
+    const store = await load("settings.json");
+    await store.set("claudeSummaryEnabled", checked);
+    await store.save();
+  }
 
   return (
     <div className="max-w-2xl">
@@ -98,6 +116,30 @@ export default function SettingsPage() {
                 <SelectItem value="kanban" className="text-white focus:bg-slate-600 focus:text-white">Kanban view</SelectItem>
               </SelectContent>
             </Select>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-8">
+        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+          Session Summaries
+        </h2>
+        <div className="bg-slate-800 rounded-lg px-4 py-4">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-sm text-white">Use Claude CLI for summaries</p>
+              <p className="text-xs text-slate-400 mt-0.5">
+                When enabled, "Generate AI Summary" calls the{" "}
+                <code className="font-mono text-xs">claude</code> CLI instead of heuristics.
+                Requires claude CLI to be installed.
+              </p>
+            </div>
+            <input
+              type="checkbox"
+              checked={claudeSummaryEnabled}
+              onChange={(e) => toggleClaudeSummary(e.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-border accent-amber-500 cursor-pointer shrink-0"
+            />
           </div>
         </div>
       </section>
