@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Phase complete — ready for verification
-stopped_at: Completed 04-05-PLAN.md — Session UI wiring (Sessions tab, timer, End Session, settings toggle)
-last_updated: "2026-03-28T21:06:01.724Z"
+stopped_at: Completed 04-06-PLAN.md — Session auto-start wiring in IssueDetailPage
+last_updated: "2026-03-28T21:15:49.819Z"
 progress:
   total_phases: 6
   completed_phases: 4
-  total_plans: 25
-  completed_plans: 25
+  total_plans: 27
+  completed_plans: 27
 ---
 
 # Project State
@@ -71,6 +71,8 @@ Plan: 5 of 5
 | Phase 04-session-logging P02 | 3 | 2 tasks | 3 files |
 | Phase 04-session-logging P04 | 2 | 2 tasks | 4 files |
 | Phase 04-session-logging P05 | 1 | 3 tasks | 2 files |
+| Phase 04-session-logging P07 | 1 | 1 tasks | 1 files |
+| Phase 04-session-logging P06 | 5 | 1 tasks | 1 files |
 
 ## Accumulated Context
 
@@ -132,6 +134,8 @@ Recent decisions affecting current work:
 - [Phase 04-session-logging]: HTML <details>/<summary> used for collapsible SessionCard — no additional shadcn Collapsible dependency needed
 - [Phase 04-session-logging]: Single useQuery with conditional queryKey/queryFn avoids hook-count violations from if/else useQuery pattern
 - [Phase 04-session-logging]: load("settings.json") without options matches existing useTheme.ts pattern — autoSave option requires 'defaults' field; explicit store.save() used instead
+- [Phase 04-session-logging]: claudeSummaryEnabled read at mutation call time (not component mount) to avoid stale closure — disabled path returns heuristic_summary inline, no IPC call (SESS-07)
+- [Phase 04-session-logging]: isSessionActive guard inside useEffect body prevents double-start on remount without suppressing the effect — SESS-01/SESS-03 wired in IssueDetailPage
 
 ### Pending Todos
 
@@ -145,6 +149,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T21:06:01.722Z
-Stopped at: Completed 04-05-PLAN.md — Session UI wiring (Sessions tab, timer, End Session, settings toggle)
+Last session: 2026-03-28T21:15:49.816Z
+Stopped at: Completed 04-06-PLAN.md — Session auto-start wiring in IssueDetailPage
 Resume file: None

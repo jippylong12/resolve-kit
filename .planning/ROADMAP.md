@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Foundation** - Tauri scaffold, SQLite migrations, CLI detection, app shell, theming, keyboard shortcuts (completed 2026-03-28)
 - [x] **Phase 2: GitHub Data Layer** - Project management, issue fetch/cache via GraphQL, issue list and detail views (completed 2026-03-28)
 - [x] **Phase 3: PTY Terminal** - Embedded xterm.js terminal with multiple tabs, all PTY pitfalls addressed (completed 2026-03-28)
-- [x] **Phase 4: Session Logging** - PTY I/O capture, heuristic summaries, session history view (completed 2026-03-28)
+- [x] **Phase 4: Session Logging** - PTY I/O capture, heuristic summaries, session history view (gap closure in progress) (completed 2026-03-28)
 - [ ] **Phase 5: Focus Workspace** - Split-pane focus mode composing issues + terminal, action bar, OS notifications
 - [ ] **Phase 6: Analytics & Distribution** - Per-project analytics, contribution tracking, claude CLI summaries, installers
 
@@ -96,7 +96,7 @@ Plans:
   3. Session logs are written to SQLite in batches (not per-keystroke) and do not grow unbounded; passwords typed at prompts are scrubbed before storage
   4. User can browse session history for any issue, viewing timestamps, summaries, and searchable full logs
   5. User can post a session summary as a GitHub comment with one click; settings toggle enables claude CLI-powered summaries instead of heuristics
-**Plans**: 5 plans
+**Plans**: 7 plans (5 original + 2 gap closure)
 **UI hint**: yes
 
 Plans:
@@ -105,6 +105,8 @@ Plans:
 - [x] 04-03-PLAN.md — session.store.ts + TerminalPane PTY capture tap
 - [x] 04-04-PLAN.md — SessionHistoryPanel, SessionCard, SessionSearchBar components
 - [x] 04-05-PLAN.md — Wire sessions tab into issue detail, settings toggle, visual checkpoint
+- [x] 04-06-PLAN.md — Gap closure: session auto-start trigger in issue detail page (SESS-01, SESS-03)
+- [x] 04-07-PLAN.md — Gap closure: claudeSummaryEnabled gate in SessionCard (SESS-07)
 
 ### Phase 5: Focus Workspace
 **Goal**: Users work on issues in a split-pane workspace that combines issue context, terminal, and gh-backed actions with OS notifications keeping them informed
@@ -140,6 +142,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
 | 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
-| 4. Session Logging | 5/5 | Complete   | 2026-03-28 |
+| 4. Session Logging | 7/7 | Complete   | 2026-03-28 |
 | 5. Focus Workspace | 0/TBD | Not started | - |
 | 6. Analytics & Distribution | 0/TBD | Not started | - |
