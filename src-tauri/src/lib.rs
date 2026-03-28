@@ -2,6 +2,7 @@ use fix_path_env;
 use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
 
 pub mod commands;
+use commands::cli_detect::{detect_claude, detect_gh};
 
 pub fn run() {
     let _ = fix_path_env::fix(); // MUST be first line — fixes macOS/Windows GUI PATH
@@ -13,6 +14,15 @@ pub fn run() {
         kind: MigrationKind::Up,
     }];
 
+    // Generate TypeScript bindings in debug mode only
+    let builder = tauri_specta::Builder::<tauri::Wry>::new()
+        .commands(tauri_specta::collect_commands![detect_gh, detect_claude]);
+
+    #[cfg(debug_assertions)]
+    builder
+        .export(specta_typescript::Typescript::default(), "../src/bindings.ts")
+        .expect("Failed to export TypeScript bindings");
+
     tauri::Builder::default()
         .plugin(tauri_plugin_store::Builder::new().build())
         .plugin(tauri_plugin_shell::init())
@@ -21,7 +31,7 @@ pub fn run() {
                 .add_migrations("sqlite:resolvekit.db", migrations)
                 .build(),
         )
-        .invoke_handler(tauri::generate_handler![])
+        .invoke_handler(builder.invoke_handler())
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
