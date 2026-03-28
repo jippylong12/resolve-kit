@@ -16,6 +16,7 @@
     "pty:default",
     "os:default",
     "opener:default",
-    "notification:default"
+    "notification:default",
+    "updater:default"
   ]
 }
