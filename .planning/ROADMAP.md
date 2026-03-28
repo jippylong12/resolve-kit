@@ -17,7 +17,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 3: PTY Terminal** - Embedded xterm.js terminal with multiple tabs, all PTY pitfalls addressed (completed 2026-03-28)
 - [x] **Phase 4: Session Logging** - PTY I/O capture, heuristic summaries, session history view (gap closure in progress) (completed 2026-03-28)
 - [ ] **Phase 5: Focus Workspace** - Split-pane focus mode composing issues + terminal, action bar, OS notifications
-- [ ] **Phase 6: Analytics & Distribution** - Per-project analytics, contribution tracking, claude CLI summaries, installers
+- [x] **Phase 6: Analytics & Distribution** - Per-project analytics, contribution tracking, claude CLI summaries, installers (completed 2026-03-28)
 
 ## Phase Details
 
@@ -145,7 +145,7 @@ Plans:
 - [x] 06-02-PLAN.md — Tauri bundler config: createUpdaterArtifacts, updater plugin JSON, capabilities
 - [x] 06-03-PLAN.md — Rust analytics commands (get_velocity, get_time_to_close, get_label_distribution, get_personal_stats)
 - [x] 06-04-PLAN.md — Analytics UI components + full dashboard route (VelocityChart, LabelDistributionChart, StatCard)
-- [ ] 06-05-PLAN.md — Wire updater plugin in lib.rs, useUpdateCheck hook, visual checkpoint
+- [x] 06-05-PLAN.md — Wire updater plugin in lib.rs, useUpdateCheck hook, visual checkpoint
 
 ## Progress
 
@@ -159,4 +159,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
 | 4. Session Logging | 7/7 | Complete   | 2026-03-28 |
 | 5. Focus Workspace | 5/6 | In Progress|  |
-| 6. Analytics & Distribution | 4/5 | In Progress|  |
+| 6. Analytics & Distribution | 5/5 | Complete   | 2026-03-28 |

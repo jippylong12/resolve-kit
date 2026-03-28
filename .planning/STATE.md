@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to execute
-stopped_at: "Completed 06-04 — analytics UI: VelocityChart, LabelDistributionChart, StatCard, TimeRangeSelector, analytics store, full analytics route"
-last_updated: "2026-03-28T22:49:08.504Z"
+status: Phase complete — ready for verification
+stopped_at: Completed 06-05 — updater plugin registered in lib.rs and useUpdateCheck hook wired in App.tsx; Phase 6 complete
+last_updated: "2026-03-28T22:51:25.787Z"
 progress:
   total_phases: 6
-  completed_phases: 5
+  completed_phases: 6
   total_plans: 38
-  completed_plans: 38
+  completed_plans: 39
 ---
 
 # Project State
@@ -83,6 +83,7 @@ Plan: 5 of 5
 | Phase 06-analytics-distribution P01 | 8 | 2 tasks | 10 files |
 | Phase 06-analytics-distribution P03 | 2 | 2 tasks | 4 files |
 | Phase 06-analytics-distribution P04 | 10 | 2 tasks | 8 files |
+| Phase 06-analytics-distribution P05 | 5 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -164,6 +165,7 @@ Recent decisions affecting current work:
 - [Phase 06-analytics-distribution]: BTreeMap merge in Rust for velocity UNION ALL query - guarantees sorted bucket order without SQL CTE
 - [Phase 06-analytics-distribution]: analytics.tsx uses useState+useEffect instead of useQuery — AnalyticsPage.test.tsx has no QueryClientProvider; avoids test wrapper requirement
 - [Phase 06-analytics-distribution]: recharts aliased in vitest.config.ts to src/__mocks__/recharts.ts — Wave 0 tests have no vi.mock('recharts') calls; alias resolves without modifying test files
+- [Phase 06-analytics-distribution]: tauri_plugin_updater registered in setup() with app.handle().plugin() — correct Tauri 2 pattern, not builder chain; import.meta.env.DEV guard prevents placeholder pubkey runtime error in dev
 
 ### Pending Todos
 
@@ -177,6 +179,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T22:49:08.502Z
-Stopped at: Completed 06-04 — analytics UI: VelocityChart, LabelDistributionChart, StatCard, TimeRangeSelector, analytics store, full analytics route
+Last session: 2026-03-28T22:51:25.784Z
+Stopped at: Completed 06-05 — updater plugin registered in lib.rs and useUpdateCheck hook wired in App.tsx; Phase 6 complete
 Resume file: None
