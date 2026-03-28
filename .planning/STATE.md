@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 05-02-PLAN.md — Test scaffolds and Tauri plugin mocks (RED state)
-last_updated: "2026-03-28T22:04:29.388Z"
+stopped_at: Completed 05-03-PLAN.md — Workspace + Notifications Tauri commands
+last_updated: "2026-03-28T22:08:03.488Z"
 progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 33
-  completed_plans: 29
+  completed_plans: 30
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 05 (focus-workspace) — EXECUTING
-Plan: 3 of 6
+Plan: 4 of 6
 
 ## Performance Metrics
 
@@ -75,6 +75,7 @@ Plan: 3 of 6
 | Phase 04-session-logging P06 | 5 | 1 tasks | 1 files |
 | Phase 05-focus-workspace P01 | 525583 | 2 tasks | 6 files |
 | Phase 05-focus-workspace P02 | 2 | 2 tasks | 6 files |
+| Phase 05-focus-workspace P03 | 1 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -142,6 +143,8 @@ Recent decisions affecting current work:
 - [Phase 05-focus-workspace]: New Tauri plugins follow Phase 3 pattern: crate in Cargo.toml, permission in capabilities, .plugin(crate::init()) after tauri_plugin_os::init() in lib.rs
 - [Phase 05-focus-workspace]: src/__mocks__/@tauri-apps/ mirrors scoped npm package path for vitest vi.mock() auto-resolution — same pattern as @xterm/xterm mock
 - [Phase 05-focus-workspace]: RED test files import from non-existent source paths — vitest fails on module resolution, confirming valid RED state before implementation
+- [Phase 05-focus-workspace]: NotificationThread uses separate internal deserialization structs — public struct only derives specta::Type to keep TypeScript interface clean
+- [Phase 05-focus-workspace]: bindings.ts manually updated with camelCase signatures to unblock Wave 3 immediately; pnpm tauri dev will regenerate from Rust sources
 
 ### Pending Todos
 
@@ -155,6 +158,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T22:04:29.386Z
-Stopped at: Completed 05-02-PLAN.md — Test scaffolds and Tauri plugin mocks (RED state)
+Last session: 2026-03-28T22:08:03.486Z
+Stopped at: Completed 05-03-PLAN.md — Workspace + Notifications Tauri commands
 Resume file: None
