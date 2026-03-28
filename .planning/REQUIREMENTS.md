@@ -37,7 +37,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **TERM-01**: User can open an embedded PTY terminal scoped to a project's local directory
 - [ ] **TERM-02**: Terminal renders correctly via xterm.js with proper TERM env var and shell integration
-- [ ] **TERM-03**: User can open multiple terminal tabs per workspace
+- [x] **TERM-03**: User can open multiple terminal tabs per workspace
 - [ ] **TERM-04**: Terminal supports resize, copy/paste, scrollback buffer
 - [x] **TERM-05**: PTY streaming uses Tauri Channels (not emit) for stability
 - [x] **TERM-06**: PATH is inherited correctly on macOS/Windows GUI launch (fix-path-env-rs)
@@ -151,7 +151,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ISSU-05 | Phase 2 | Complete |
 | TERM-01 | Phase 3 | Complete |
 | TERM-02 | Phase 3 | Pending |
-| TERM-03 | Phase 3 | Pending |
+| TERM-03 | Phase 3 | Complete |
 | TERM-04 | Phase 3 | Pending |
 | TERM-05 | Phase 3 | Complete |
 | TERM-06 | Phase 3 | Complete |
