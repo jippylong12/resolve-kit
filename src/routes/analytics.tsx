@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { commands } from "@/bindings";
-import type { VelocityPoint, LabelStat, TimeToCloseStat, PersonalStats, ProjectRow } from "@/bindings";
+import type { VelocityPoint, LabelStat, TimeToCloseStat, PersonalStats } from "@/bindings";
+import type { ProjectRow } from "@/types/github";
 import { useAnalyticsStore } from "@/stores/analytics.store";
 import { VelocityChart } from "@/components/analytics/VelocityChart";
 import { LabelDistributionChart } from "@/components/analytics/LabelDistributionChart";
@@ -128,7 +129,7 @@ export default function AnalyticsPage() {
                     className="rounded-lg border border-border bg-card p-4"
                   >
                     <p className="font-medium text-foreground">{p.name}</p>
-                    <p className="text-xs text-muted-foreground mt-1">{p.full_name}</p>
+                    <p className="text-xs text-muted-foreground mt-1">{p.owner}/{p.name}</p>
                     <p className="text-sm text-muted-foreground mt-2">
                       {p.open_issue_count} open issues
                     </p>

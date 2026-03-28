@@ -7,6 +7,7 @@ import { commands } from "@/bindings";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { SessionHistoryPanel } from "@/components/sessions";
 import { useSessionStore } from "@/stores/session.store";
+import { useProjectsStore } from "@/stores/projects.store";
 
 export default function IssueDetailPage() {
   const { projectId, issueNumber } = useParams<{ projectId: string; issueNumber: string }>();
@@ -32,6 +33,9 @@ export default function IssueDetailPage() {
     ? issue.url.replace(/\/issues\/\d+$/, "").replace("https://github.com/", "")
     : "";
 
+  // Project path for session git diff
+  const projectPath = useProjectsStore((s) => s.projects.find((p) => p.id === projectId)?.local_path ?? "");
+
   // Session state
   const { isSessionActive, startTime, startSession, endSession } = useSessionStore();
   const [elapsed, setElapsed] = useState(0);
@@ -56,7 +60,7 @@ export default function IssueDetailPage() {
     if (!issue?.id || !issue?.project_id || isSessionActive) return;
     startSession(issue.id, issue.project_id).catch(console.error);
     return () => {
-      endSession("").catch(console.error);
+      endSession(projectPath).catch(console.error);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [issue?.id, issue?.project_id]);
@@ -115,7 +119,7 @@ export default function IssueDetailPage() {
                 className="text-xs border-amber-500/40 text-amber-500 hover:bg-amber-500/10"
                 onClick={async () => {
                   if (!issue?.project_id) return;
-                  await endSession("").catch(console.error);
+                  await endSession(projectPath).catch(console.error);
                 }}
               >
                 End Session
