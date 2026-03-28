@@ -141,7 +141,7 @@ Plans:
 **UI hint**: yes
 
 Plans:
-- [ ] 06-01-PLAN.md — Install recharts + updater deps, create vitest mocks, Wave 0 RED test scaffolds
+- [x] 06-01-PLAN.md — Install recharts + updater deps, create vitest mocks, Wave 0 RED test scaffolds
 - [x] 06-02-PLAN.md — Tauri bundler config: createUpdaterArtifacts, updater plugin JSON, capabilities
 - [ ] 06-03-PLAN.md — Rust analytics commands (get_velocity, get_time_to_close, get_label_distribution, get_personal_stats)
 - [ ] 06-04-PLAN.md — Analytics UI components + full dashboard route (VelocityChart, LabelDistributionChart, StatCard)

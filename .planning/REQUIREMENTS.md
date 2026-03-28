@@ -66,11 +66,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Analytics
 
-- [ ] **ANAL-01**: Per-project analytics: issue velocity (opened vs closed over time)
-- [ ] **ANAL-02**: Per-project analytics: average time-to-close
-- [ ] **ANAL-03**: Per-project analytics: label distribution chart
-- [ ] **ANAL-04**: Cross-project aggregate dashboard showing all projects with productivity trends
-- [ ] **ANAL-05**: Personal contribution tracking: issues resolved, PRs merged, contribution streak
+- [x] **ANAL-01**: Per-project analytics: issue velocity (opened vs closed over time)
+- [x] **ANAL-02**: Per-project analytics: average time-to-close
+- [x] **ANAL-03**: Per-project analytics: label distribution chart
+- [x] **ANAL-04**: Cross-project aggregate dashboard showing all projects with productivity trends
+- [x] **ANAL-05**: Personal contribution tracking: issues resolved, PRs merged, contribution streak
 
 ### Notifications
 
@@ -175,11 +175,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | NOTF-02 | Phase 5 | Complete |
 | NOTF-03 | Phase 5 | Complete |
 | NOTF-04 | Phase 5 | Complete |
-| ANAL-01 | Phase 6 | Pending |
-| ANAL-02 | Phase 6 | Pending |
-| ANAL-03 | Phase 6 | Pending |
-| ANAL-04 | Phase 6 | Pending |
-| ANAL-05 | Phase 6 | Pending |
+| ANAL-01 | Phase 6 | Complete |
+| ANAL-02 | Phase 6 | Complete |
+| ANAL-03 | Phase 6 | Complete |
+| ANAL-04 | Phase 6 | Complete |
+| ANAL-05 | Phase 6 | Complete |
 | POLI-03 | Phase 6 | Complete |
 | POLI-04 | Phase 6 | Complete |
 
