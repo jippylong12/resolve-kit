@@ -1,5 +1,6 @@
 use serde::{Deserialize, Serialize};
 use specta::Type;
+use sqlx::FromRow;
 
 /// Clone mode chosen by user when adding a project.
 #[derive(Serialize, Deserialize, Type, Debug, Clone, PartialEq)]
@@ -22,7 +23,7 @@ pub struct RepoInfo {
 }
 
 /// Full project row returned by list_projects.
-#[derive(Serialize, Deserialize, Type, Debug, Clone)]
+#[derive(Serialize, Deserialize, Type, Debug, Clone, FromRow)]
 pub struct ProjectRow {
     pub id: String,
     pub github_url: String,
@@ -53,7 +54,7 @@ pub struct IssueFilters {
 
 /// Flat issue row for the issue list — no nested Vecs (specta compatibility).
 /// label_names and assignee_logins are comma-separated strings from SQL GROUP_CONCAT.
-#[derive(Serialize, Deserialize, Type, Debug, Clone)]
+#[derive(Serialize, Deserialize, Type, Debug, Clone, FromRow)]
 pub struct IssueRow {
     pub id: String,
     pub project_id: String,
@@ -78,7 +79,7 @@ pub struct IssueRow {
 }
 
 /// Full issue detail including body (not in IssueRow to keep list queries fast).
-#[derive(Serialize, Deserialize, Type, Debug, Clone)]
+#[derive(Serialize, Deserialize, Type, Debug, Clone, FromRow)]
 pub struct IssueDetail {
     pub id: String,
     pub project_id: String,
@@ -101,7 +102,7 @@ pub struct IssueDetail {
 }
 
 /// A single cached comment.
-#[derive(Serialize, Deserialize, Type, Debug, Clone)]
+#[derive(Serialize, Deserialize, Type, Debug, Clone, FromRow)]
 pub struct CommentRow {
     pub id: String,
     pub issue_id: String,
@@ -112,7 +113,7 @@ pub struct CommentRow {
 }
 
 /// A label (for filter dropdowns).
-#[derive(Serialize, Deserialize, Type, Debug, Clone)]
+#[derive(Serialize, Deserialize, Type, Debug, Clone, FromRow)]
 pub struct LabelRow {
     pub id: String,
     pub name: String,
@@ -120,7 +121,7 @@ pub struct LabelRow {
 }
 
 /// A milestone (for filter dropdowns).
-#[derive(Serialize, Deserialize, Type, Debug, Clone)]
+#[derive(Serialize, Deserialize, Type, Debug, Clone, FromRow)]
 pub struct MilestoneRow {
     pub id: String,
     pub title: String,

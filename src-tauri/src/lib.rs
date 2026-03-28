@@ -4,6 +4,7 @@ use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
 pub mod commands;
 pub mod models;
 use commands::cli_detect::{detect_claude, detect_gh};
+use commands::projects::{add_project, list_projects, remove_project, sync_issues, validate_repo};
 
 pub fn run() {
     let _ = fix_path_env::fix(); // MUST be first line — fixes macOS/Windows GUI PATH
@@ -25,7 +26,15 @@ pub fn run() {
 
     // Generate TypeScript bindings in debug mode only
     let builder = tauri_specta::Builder::<tauri::Wry>::new()
-        .commands(tauri_specta::collect_commands![detect_gh, detect_claude]);
+        .commands(tauri_specta::collect_commands![
+            detect_gh,
+            detect_claude,
+            validate_repo,
+            add_project,
+            remove_project,
+            list_projects,
+            sync_issues,
+        ]);
 
     #[cfg(debug_assertions)]
     builder
