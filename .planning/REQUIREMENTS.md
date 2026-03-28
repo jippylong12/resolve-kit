@@ -9,8 +9,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Foundation
 
-- [ ] **FOUND-01**: App detects `gh` CLI on system PATH and reports auth status on launch
-- [ ] **FOUND-02**: App detects `claude` CLI on system PATH (optional, not blocking)
+- [x] **FOUND-01**: App detects `gh` CLI on system PATH and reports auth status on launch
+- [x] **FOUND-02**: App detects `claude` CLI on system PATH (optional, not blocking)
 - [ ] **FOUND-03**: App guides user through installation if `gh` or `claude` is missing
 - [x] **FOUND-04**: SQLite database initialized with versioned schema migrations on first launch
 - [ ] **FOUND-05**: App shell renders with sidebar navigation, routing between views
@@ -130,8 +130,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| FOUND-01 | Phase 1 | Pending |
-| FOUND-02 | Phase 1 | Pending |
+| FOUND-01 | Phase 1 | Complete |
+| FOUND-02 | Phase 1 | Complete |
 | FOUND-03 | Phase 1 | Pending |
 | FOUND-04 | Phase 1 | Complete |
 | FOUND-05 | Phase 1 | Pending |

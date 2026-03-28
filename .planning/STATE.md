@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 01-01-PLAN.md — Tauri scaffold + Rust backend foundation
-last_updated: "2026-03-28T17:45:08.549Z"
+stopped_at: Completed 01-02-PLAN.md — CLI detection commands and TypeScript bindings
+last_updated: "2026-03-28T17:49:29.142Z"
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 7
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 01 (foundation) — EXECUTING
-Plan: 2 of 7
+Plan: 3 of 7
 
 ## Performance Metrics
 
@@ -47,6 +47,7 @@ Plan: 2 of 7
 
 *Updated after each plan completion*
 | Phase 01-foundation P01 | 45 | 2 tasks | 45 files |
+| Phase 01-foundation P02 | 18 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -61,6 +62,8 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: specta/tauri-specta are rc-only on crates.io; cargo resolves rc.22/rc.21/0.0.9 as compatible chain — no stable version exists
 - [Phase 01-foundation]: fix_path_env::fix() must be first line of run() — wired in lib.rs before all plugin registrations
 - [Phase 01-foundation]: Crate renamed from resolvekit-scaffold to resolvekit_lib for consistency across Cargo.toml and main.rs
+- [Phase 01-foundation]: tauri_specta Builder API (not ts::builder()) is correct for rc.21 — ts module was removed
+- [Phase 01-foundation]: bindings.ts stub created — tauri-specta exports at runtime; pnpm tauri dev regenerates on first launch
 
 ### Pending Todos
 
@@ -74,6 +77,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T17:45:08.547Z
-Stopped at: Completed 01-01-PLAN.md — Tauri scaffold + Rust backend foundation
+Last session: 2026-03-28T17:49:29.140Z
+Stopped at: Completed 01-02-PLAN.md — CLI detection commands and TypeScript bindings
 Resume file: None
