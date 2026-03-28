@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 05-05-PLAN.md — Notification polling system
-last_updated: "2026-03-28T22:12:09.395Z"
+stopped_at: Completed 05-04-PLAN.md — FocusWorkspace split-pane, ActionBar, focus route, editor setting
+last_updated: "2026-03-28T22:14:52.084Z"
 progress:
   total_phases: 6
   completed_phases: 4
   total_plans: 33
-  completed_plans: 31
+  completed_plans: 32
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 05 (focus-workspace) — EXECUTING
-Plan: 5 of 6
+Plan: 6 of 6
 
 ## Performance Metrics
 
@@ -77,6 +77,7 @@ Plan: 5 of 6
 | Phase 05-focus-workspace P02 | 2 | 2 tasks | 6 files |
 | Phase 05-focus-workspace P03 | 1 | 2 tasks | 5 files |
 | Phase 05-focus-workspace P05 | 5 | 2 tasks | 9 files |
+| Phase 05-focus-workspace P04 | 3 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -147,6 +148,8 @@ Recent decisions affecting current work:
 - [Phase 05-focus-workspace]: NotificationThread uses separate internal deserialization structs — public struct only derives specta::Type to keep TypeScript interface clean
 - [Phase 05-focus-workspace]: bindings.ts manually updated with camelCase signatures to unblock Wave 3 immediately; pnpm tauri dev will regenerate from Rust sources
 - [Phase 05-focus-workspace]: NotificationThread interface uses snake_case in bindings.ts to match actual Tauri serde output — Rust struct has no rename_all directive
+- [Phase 05-focus-workspace]: react-resizable-panels v2 exports Group/Panel/Separator — plan assumed v1 PanelGroup/PanelResizeHandle; updated to actual installed API
+- [Phase 05-focus-workspace]: plugin-store vitest mock at src/__mocks__/@tauri-apps/plugin-store.ts — required for components using load(); reuse pattern for future tests
 
 ### Pending Todos
 
@@ -160,6 +163,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T22:12:09.393Z
-Stopped at: Completed 05-05-PLAN.md — Notification polling system
+Last session: 2026-03-28T22:14:52.082Z
+Stopped at: Completed 05-04-PLAN.md — FocusWorkspace split-pane, ActionBar, focus route, editor setting
 Resume file: None
