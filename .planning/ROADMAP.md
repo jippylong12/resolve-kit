@@ -126,7 +126,7 @@ Plans:
 - [x] 05-03-PLAN.md — Rust commands: create_branch, create_pr, list_notifications + bindings.ts update
 - [x] 05-04-PLAN.md — FocusWorkspace, ActionBar, ResizeHandle, focus route, Focus button, editor setting
 - [x] 05-05-PLAN.md — useNotifications hook, notifications store, NotificationCenter, sidebar badge
-- [ ] 05-06-PLAN.md — Full test suite + human visual verification checkpoint
+- [x] 05-06-PLAN.md — Full test suite + human visual verification checkpoint
 
 ### Phase 6: Analytics & Distribution
 **Goal**: Users gain insight into their productivity trends and contribution patterns, and the app ships as a native installer for all three platforms
