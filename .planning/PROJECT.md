@@ -12,11 +12,12 @@ Developers can work on GitHub issues in organized, tracked workspaces with embed
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Detect `gh` and `claude` CLIs on system PATH; guide installation if missing — Phase 1
+- ✓ SQLite local storage with versioned schema migrations — Phase 1
+- ✓ Light/dark theming with persistence — Phase 1
+- ✓ Keyboard shortcuts throughout the app — Phase 1
 
 ### Active
-
-- [ ] Detect `gh` and `claude` CLIs on system PATH; guide installation if missing
 - [ ] Add projects by GitHub repo URL (watch only / clone / fork+clone)
 - [ ] Project dashboard with grid/list of registered projects, open issue counts, last activity
 - [ ] Fetch and cache issues from GitHub GraphQL API with pagination and rate limiting
@@ -35,8 +36,6 @@ Developers can work on GitHub issues in organized, tracked workspaces with embed
 - [ ] Cross-project aggregate dashboard with productivity trends
 - [ ] Personal contribution tracking (issues resolved, PRs merged, streak)
 - [ ] Notification polling for new comments, mentions, review requests with OS notifications
-- [ ] Light/dark theming
-- [ ] Keyboard shortcuts throughout the app
 - [ ] SQLite local storage for issues, comments, session logs, analytics snapshots
 - [ ] Installer builds for macOS (.dmg), Windows (.msi), Linux (.AppImage/.deb)
 
@@ -98,4 +97,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-03-28 after initialization*
+*Last updated: 2026-03-28 after Phase 1 completion*
