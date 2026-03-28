@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 02-02-PLAN.md — all 5 project commands, issues commands, cargo check clean
-last_updated: "2026-03-28T18:56:06.450Z"
+stopped_at: Completed 02-03-PLAN.md — all 6 issue commands implemented, 13 total registered, cargo check clean
+last_updated: "2026-03-28T18:57:14.373Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 15
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 02 (github-data-layer) — EXECUTING
-Plan: 3 of 8
+Plan: 4 of 8
 
 ## Performance Metrics
 
@@ -55,6 +55,7 @@ Plan: 3 of 8
 | Phase 01-foundation P07 | 5 | 2 tasks | 1 files |
 | Phase 02-github-data-layer P01 | 2 | 3 tasks | 6 files |
 | Phase 02-github-data-layer P02 | 7 | 2 tasks | 7 files |
+| Phase 02-github-data-layer P03 | 12 | 2 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,9 @@ Recent decisions affecting current work:
 - [Phase 02-github-data-layer]: Flat IssueRow with comma-joined GROUP_CONCAT strings instead of nested Vecs — specta rc.21 cannot export nested Vec<CustomStruct> to TypeScript
 - [Phase 02-github-data-layer]: All timestamps as i64 Unix epoch in SQLite INTEGER — consistent with chrono .timestamp() and avoids timezone complexity
 - [Phase 02-github-data-layer]: Direct sqlx pool (open per-command) used instead of tauri-plugin-sql managed state — DbPool.execute/select are pub(crate)
+- [Phase 02-github-data-layer]: tauri-plugin-sql DbPool.select/execute are pub(crate) — use managed sqlx SqlitePool via app.try_state for all Rust-side DB access
+- [Phase 02-github-data-layer]: Dynamic SQL WHERE built by appending filters and binding in order — keyword binds twice (title LIKE ? OR body LIKE ?)
+- [Phase 02-github-data-layer]: Comment cache invalidated by DELETE on post_comment success so next get_comments re-fetches fresh from GitHub
 
 ### Pending Todos
 
@@ -95,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T18:56:06.448Z
-Stopped at: Completed 02-02-PLAN.md — all 5 project commands, issues commands, cargo check clean
+Last session: 2026-03-28T18:57:14.370Z
+Stopped at: Completed 02-03-PLAN.md — all 6 issue commands implemented, 13 total registered, cargo check clean
 Resume file: None

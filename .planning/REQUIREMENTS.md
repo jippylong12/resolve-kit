@@ -27,11 +27,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Issues
 
-- [ ] **ISSU-01**: User can view a filterable, sortable list of issues per project
+- [x] **ISSU-01**: User can view a filterable, sortable list of issues per project
 - [x] **ISSU-02**: Filters include: label, assignee, milestone, state, date range, keyword search
-- [ ] **ISSU-03**: User can view full issue detail with rendered GitHub-Flavored Markdown body
-- [ ] **ISSU-04**: Issue detail shows comment thread, linked PRs, labels, assignees, milestone
-- [ ] **ISSU-05**: User can comment on an issue directly from the app via `gh issue comment`
+- [x] **ISSU-03**: User can view full issue detail with rendered GitHub-Flavored Markdown body
+- [x] **ISSU-04**: Issue detail shows comment thread, linked PRs, labels, assignees, milestone
+- [x] **ISSU-05**: User can comment on an issue directly from the app via `gh issue comment`
 
 ### Terminal
 
@@ -144,11 +144,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PROJ-05 | Phase 2 | Complete |
 | PROJ-06 | Phase 2 | Complete |
 | PROJ-07 | Phase 2 | Complete |
-| ISSU-01 | Phase 2 | Pending |
+| ISSU-01 | Phase 2 | Complete |
 | ISSU-02 | Phase 2 | Complete |
-| ISSU-03 | Phase 2 | Pending |
-| ISSU-04 | Phase 2 | Pending |
-| ISSU-05 | Phase 2 | Pending |
+| ISSU-03 | Phase 2 | Complete |
+| ISSU-04 | Phase 2 | Complete |
+| ISSU-05 | Phase 2 | Complete |
 | TERM-01 | Phase 3 | Pending |
 | TERM-02 | Phase 3 | Pending |
 | TERM-03 | Phase 3 | Pending |
