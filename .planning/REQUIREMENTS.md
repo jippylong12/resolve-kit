@@ -1,0 +1,142 @@
+# Requirements: ResolveKit
+
+**Defined:** 2026-03-28
+**Core Value:** Developers can work on GitHub issues in organized, tracked workspaces with embedded terminals — every command, every Claude interaction, every file change is captured and associated with the issue.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Foundation
+
+- [ ] **FOUND-01**: App detects `gh` CLI on system PATH and reports auth status on launch
+- [ ] **FOUND-02**: App detects `claude` CLI on system PATH (optional, not blocking)
+- [ ] **FOUND-03**: App guides user through installation if `gh` or `claude` is missing
+- [ ] **FOUND-04**: SQLite database initialized with versioned schema migrations on first launch
+- [ ] **FOUND-05**: App shell renders with sidebar navigation, routing between views
+
+### Projects
+
+- [ ] **PROJ-01**: User can add a project by pasting a GitHub repo URL
+- [ ] **PROJ-02**: User can choose watch-only, clone, or fork+clone when adding a project
+- [ ] **PROJ-03**: User can remove a registered project
+- [ ] **PROJ-04**: Project dashboard displays grid/list of all projects with name, owner, description
+- [ ] **PROJ-05**: Project cards show open issue count, PR count, and last activity timestamp
+- [ ] **PROJ-06**: Background sync fetches all open issues via GitHub GraphQL API on project add
+- [ ] **PROJ-07**: Issues are cached in SQLite for offline browsing and instant search
+
+### Issues
+
+- [ ] **ISSU-01**: User can view a filterable, sortable list of issues per project
+- [ ] **ISSU-02**: Filters include: label, assignee, milestone, state, date range, keyword search
+- [ ] **ISSU-03**: User can view full issue detail with rendered GitHub-Flavored Markdown body
+- [ ] **ISSU-04**: Issue detail shows comment thread, linked PRs, labels, assignees, milestone
+- [ ] **ISSU-05**: User can comment on an issue directly from the app via `gh issue comment`
+
+### Terminal
+
+- [ ] **TERM-01**: User can open an embedded PTY terminal scoped to a project's local directory
+- [ ] **TERM-02**: Terminal renders correctly via xterm.js with proper TERM env var and shell integration
+- [ ] **TERM-03**: User can open multiple terminal tabs per workspace
+- [ ] **TERM-04**: Terminal supports resize, copy/paste, scrollback buffer
+- [ ] **TERM-05**: PTY streaming uses Tauri Channels (not emit) for stability
+- [ ] **TERM-06**: PATH is inherited correctly on macOS/Windows GUI launch (fix-path-env-rs)
+
+### Sessions
+
+- [ ] **SESS-01**: Work session starts automatically when user enters focus mode for an issue
+- [ ] **SESS-02**: All terminal I/O (stdin/stdout/stderr) is captured and stored per session
+- [ ] **SESS-03**: Session is associated with the active issue in focus mode
+- [ ] **SESS-04**: User can end a session manually; session timer tracks duration
+- [ ] **SESS-05**: Session auto-summarizes on end: commands extracted, files changed (git diff), branches created, PRs opened
+- [ ] **SESS-06**: Session summary uses heuristics by default (regex + git diff)
+- [ ] **SESS-07**: User can opt-in to claude CLI-powered summaries via settings
+- [ ] **SESS-08**: User can browse session history for any issue with timestamps and summaries
+- [ ] **SESS-09**: Session logs are searchable by keyword
+- [ ] **SESS-10**: User can post a session summary as a GitHub comment with one click
+
+### Workspace
+
+- [ ] **WORK-01**: Focus mode displays split-pane: issue detail panel + terminal panel
+- [ ] **WORK-02**: Panels are resizable
+- [ ] **WORK-03**: Action bar provides: create branch, open in editor, create PR, comment
+- [ ] **WORK-04**: Create branch wraps `gh issue develop {number}`
+- [ ] **WORK-05**: Create PR wraps `gh pr create`
+- [ ] **WORK-06**: Open in editor launches configured editor at repo path
+
+### Analytics
+
+- [ ] **ANAL-01**: Per-project analytics: issue velocity (opened vs closed over time)
+- [ ] **ANAL-02**: Per-project analytics: average time-to-close
+- [ ] **ANAL-03**: Per-project analytics: label distribution chart
+- [ ] **ANAL-04**: Cross-project aggregate dashboard showing all projects with productivity trends
+- [ ] **ANAL-05**: Personal contribution tracking: issues resolved, PRs merged, contribution streak
+
+### Notifications
+
+- [ ] **NOTF-01**: App polls GitHub for new comments on tracked issues
+- [ ] **NOTF-02**: App polls for @mentions and review requests
+- [ ] **NOTF-03**: OS-level notifications via Tauri notification API
+- [ ] **NOTF-04**: Notification center view showing recent activity across all projects
+
+### Polish
+
+- [ ] **POLI-01**: Light and dark theme with persisted preference
+- [ ] **POLI-02**: Keyboard shortcuts throughout the app with discoverable help overlay (`?` key)
+- [ ] **POLI-03**: Installer builds for macOS (.dmg), Windows (.msi), Linux (.AppImage/.deb)
+- [ ] **POLI-04**: Auto-update support via Tauri updater plugin
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Multi-Forge
+
+- **FORGE-01**: Abstract GitHub-specific code behind a forge trait for future GitLab/Bitbucket support
+- **FORGE-02**: GitLab issue integration via forge trait
+
+### Team
+
+- **TEAM-01**: Shared project lists across team members
+- **TEAM-02**: Team dashboards with assignment coordination
+
+### Extensions
+
+- **EXT-01**: Plugin system for community extensions
+- **EXT-02**: Custom terminal profiles
+
+### Storage
+
+- **STOR-01**: Session log retention policies (auto-prune after configurable period)
+- **STOR-02**: Session log compression for old sessions
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Real-time WebSocket issue sync | Massive infrastructure complexity for local-first app; polling covers 99% of use case |
+| Built-in code editor | Reinventing VS Code is months of work and always worse; developers have editors they love |
+| OAuth flow / separate API keys | Piggyback on `gh` CLI auth — zero friction, zero credential management |
+| Mobile companion app | Desktop-first, done right; mobile multiplies scope for minimal v1 value |
+| AI auto-triage / auto-assign | Without org context, AI triage is noise; claude CLI only for session summaries |
+| Video/image attachment handling | Storage complexity not core to issue resolution; link to GitHub web for rich media |
+| GitLab / Bitbucket in v1 | GitHub focus must be rock solid first; modular architecture allows adding later |
+
+## Traceability
+
+Which phases cover which requirements. Updated during roadmap creation.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| (populated by roadmapper) | | |
+
+**Coverage:**
+- v1 requirements: 43 total
+- Mapped to phases: 0
+- Unmapped: 43 (awaiting roadmap)
+
+---
+*Requirements defined: 2026-03-28*
+*Last updated: 2026-03-28 after initial definition*
