@@ -13,7 +13,7 @@ ResolveKit builds in strict data-dependency order: foundation and database schem
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Foundation** - Tauri scaffold, SQLite migrations, CLI detection, app shell, theming, keyboard shortcuts (completed 2026-03-28)
-- [ ] **Phase 2: GitHub Data Layer** - Project management, issue fetch/cache via GraphQL, issue list and detail views
+- [x] **Phase 2: GitHub Data Layer** - Project management, issue fetch/cache via GraphQL, issue list and detail views (completed 2026-03-28)
 - [ ] **Phase 3: PTY Terminal** - Embedded xterm.js terminal with multiple tabs, all PTY pitfalls addressed
 - [ ] **Phase 4: Session Logging** - PTY I/O capture, heuristic summaries, session history view
 - [ ] **Phase 5: Focus Workspace** - Split-pane focus mode composing issues + terminal, action bar, OS notifications
@@ -64,7 +64,7 @@ Plans:
 - [x] 02-05-PLAN.md — Project dashboard UI (ProjectCard, AddProjectModal, ProjectGrid)
 - [x] 02-06-PLAN.md — Issue list UI (IssueTable virtualized, IssueKanban dnd-kit, IssueFilterBar)
 - [x] 02-07-PLAN.md — Issue detail UI (IssueDetail, IssueMarkdown GFM, CommentThread, CommentComposer)
-- [ ] 02-08-PLAN.md — Keyboard shortcuts update, settings view toggle, human visual checkpoint
+- [x] 02-08-PLAN.md — Keyboard shortcuts update, settings view toggle, human visual checkpoint
 
 ### Phase 3: PTY Terminal
 **Goal**: A production-quality embedded terminal runs in the app with multiple tabs, correct environment, and no resource leaks
@@ -124,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
-| 2. GitHub Data Layer | 7/8 | In Progress|  |
+| 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |

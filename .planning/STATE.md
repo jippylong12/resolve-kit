@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to execute
-stopped_at: Completed 02-06-PLAN.md — IssueFilterBar, IssueTable (virtual), IssueKanban (dnd-kit), issue list route wired
-last_updated: "2026-03-28T19:05:33.579Z"
+status: Phase complete — ready for verification
+stopped_at: "Completed 02-08-PLAN.md — Phase 2 polish: keyboard overlay Phase 2 shortcuts, settings view preference toggle"
+last_updated: "2026-03-28T19:08:20.786Z"
 progress:
   total_phases: 6
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 15
-  completed_plans: 14
+  completed_plans: 15
 ---
 
 # Project State
@@ -60,6 +60,7 @@ Plan: 8 of 8
 | Phase 02-github-data-layer P05 | 8 | 2 tasks | 10 files |
 | Phase 02-github-data-layer P07 | 12 | 2 tasks | 9 files |
 | Phase 02-github-data-layer P06 | 2 | 2 tasks | 8 files |
+| Phase 02-github-data-layer P08 | 5 | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -97,6 +98,8 @@ Recent decisions affecting current work:
 - [Phase 02-github-data-layer]: LinkedPRBadges renders nothing when prs=[] — Phase 5 will wire real PR data; sidebar shows static placeholder
 - [Phase 02-github-data-layer]: dnd-kit drag visual-only in Phase 2 — toast informs user state changes come in future update
 - [Phase 02-github-data-layer]: Keyword debounced 300ms before queryKey update — avoids redundant Rust list_issues calls on every keystroke
+- [Phase 02-github-data-layer]: KeyboardShortcutOverlay refactored to section-based layout — Phase 2 shortcuts grouped under 'Phase 2 — Projects & Issues'; Phase 1 shortcuts preserved under 'Phase 1 — General'
+- [Phase 02-github-data-layer]: Settings view preference is session-only in Phase 2 — Phase 5 will persist to disk via tauri-plugin-store
 
 ### Pending Todos
 
@@ -110,6 +113,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T19:05:33.577Z
-Stopped at: Completed 02-06-PLAN.md — IssueFilterBar, IssueTable (virtual), IssueKanban (dnd-kit), issue list route wired
+Last session: 2026-03-28T19:08:20.784Z
+Stopped at: Completed 02-08-PLAN.md — Phase 2 polish: keyboard overlay Phase 2 shortcuts, settings view preference toggle
 Resume file: None
