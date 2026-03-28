@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, GitBranch, GitPullRequest, ExternalLink } from "lucide-react";
+import { ArrowLeft, GitBranch, GitPullRequest, ExternalLink, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { openPath } from "@tauri-apps/plugin-opener";
@@ -106,6 +106,16 @@ export function ActionBar({ issueNumber, repoSlug, projectPath, projectId }: Act
       >
         <ExternalLink className="h-4 w-4" />
         Open in Editor
+      </Button>
+      <Button
+        variant="outline"
+        size="sm"
+        className="gap-1.5 text-sm"
+        onClick={() => window.dispatchEvent(new CustomEvent("focus-comment-composer"))}
+        aria-label="Comment"
+      >
+        <MessageSquare className="h-4 w-4" />
+        Comment
       </Button>
     </div>
   );

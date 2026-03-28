@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,17 @@ interface CommentComposerProps {
 export function CommentComposer({ projectId, issueNumber }: CommentComposerProps) {
   const [body, setBody] = useState("");
   const qc = useQueryClient();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    function handleFocus() {
+      containerRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      textareaRef.current?.focus();
+    }
+    window.addEventListener("focus-comment-composer", handleFocus);
+    return () => window.removeEventListener("focus-comment-composer", handleFocus);
+  }, []);
 
   const mutation = useMutation({
     mutationFn: (text: string) => commands.postComment(projectId, issueNumber, text),
@@ -30,7 +41,7 @@ export function CommentComposer({ projectId, issueNumber }: CommentComposerProps
   });
 
   return (
-    <div className="border-t border-border pt-4">
+    <div ref={containerRef} className="border-t border-border pt-4">
       <Tabs defaultValue="write">
         <TabsList className="mb-2">
           <TabsTrigger value="write">Write</TabsTrigger>
@@ -38,6 +49,7 @@ export function CommentComposer({ projectId, issueNumber }: CommentComposerProps
         </TabsList>
         <TabsContent value="write">
           <Textarea
+            ref={textareaRef}
             placeholder="Leave a comment..."
             value={body}
             onChange={(e) => setBody(e.target.value)}
