@@ -63,10 +63,10 @@ export interface CliStatus {
 export interface NotificationThread {
   id: string;
   reason: string;
-  subjectTitle: string;
-  subjectType: string;
-  repositoryFullName: string;
-  repositoryName: string;
-  updatedAt: string;
+  subject_title: string;
+  subject_type: string;
+  repository_full_name: string;
+  repository_name: string;
+  updated_at: string;
   unread: boolean;
 }
