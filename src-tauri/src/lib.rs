@@ -13,6 +13,8 @@ use commands::sessions::{
     get_session, list_sessions, post_session_summary,
     search_sessions, start_session,
 };
+use commands::notifications::list_notifications;
+use commands::workspace::{create_branch, create_pr};
 
 pub fn run() {
     let _ = fix_path_env::fix(); // MUST be first line — fixes macOS/Windows GUI PATH
@@ -62,6 +64,9 @@ pub fn run() {
             search_sessions,
             post_session_summary,
             generate_ai_summary,
+            create_branch,
+            create_pr,
+            list_notifications,
         ]);
 
     #[cfg(debug_assertions)]

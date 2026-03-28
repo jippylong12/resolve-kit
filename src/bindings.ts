@@ -42,10 +42,31 @@ export const commands = {
     cmd("get_milestones", { projectId }),
   postComment: (projectId: string, issueNumber: number, body: string): Promise<void> =>
     cmd("post_comment", { projectId, issueNumber, body }),
+
+  // Phase 5 — Workspace actions
+  createBranch: (issueNumber: number, repoSlug: string): Promise<string> =>
+    cmd("create_branch", { issueNumber, repoSlug }),
+  createPr: (repoSlug: string): Promise<string> =>
+    cmd("create_pr", { repoSlug }),
+
+  // Phase 5 — Notifications
+  listNotifications: (): Promise<NotificationThread[]> =>
+    cmd("list_notifications"),
 };
 
 export interface CliStatus {
   found: boolean;
   path: string | null;
   auth_ok: boolean | null;
+}
+
+export interface NotificationThread {
+  id: string;
+  reason: string;
+  subjectTitle: string;
+  subjectType: string;
+  repositoryFullName: string;
+  repositoryName: string;
+  updatedAt: string;
+  unread: boolean;
 }
