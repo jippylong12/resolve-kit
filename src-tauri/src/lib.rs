@@ -91,6 +91,7 @@ pub fn run() {
         .plugin(tauri_plugin_os::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_dialog::init())
         .setup(|app| {
             // Initialize a shared sqlx pool for Rust-side DB access.
             // tauri-plugin-sql keeps its pool private, so we open our own connection
