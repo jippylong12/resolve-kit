@@ -7,6 +7,7 @@ import IssueDetailPage from "./routes/projects/[id]/issues/[number]";
 import AnalyticsPage from "./routes/analytics";
 import NotificationsPage from "./routes/notifications";
 import SettingsPage from "./routes/settings";
+import TerminalPage from "./routes/terminal";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -26,6 +27,7 @@ const router = createHashRouter([
       { path: "analytics", element: <AnalyticsPage /> },
       { path: "notifications", element: <NotificationsPage /> },
       { path: "settings", element: <SettingsPage /> },
+      { path: "terminal", element: <TerminalPage /> },
     ],
   },
 ]);

@@ -1,4 +1,4 @@
-import { FolderGit2, BarChart2, Bell, Settings, ChevronLeft, ChevronRight } from "lucide-react";
+import { FolderGit2, BarChart2, Bell, Settings, SquareTerminal, ChevronLeft, ChevronRight } from "lucide-react";
 import { Separator } from "./ui/separator";
 import { NavItem } from "./NavItem";
 import { useUiStore } from "../stores/ui.store";
@@ -30,6 +30,7 @@ export function Sidebar() {
         <NavItem to="/projects" icon={FolderGit2} label="Projects" collapsed={sidebarCollapsed} />
         <NavItem to="/analytics" icon={BarChart2} label="Analytics" collapsed={sidebarCollapsed} />
         <NavItem to="/notifications" icon={Bell} label="Notifications" collapsed={sidebarCollapsed} />
+        <NavItem to="/terminal" icon={SquareTerminal} label="Terminal" collapsed={sidebarCollapsed} />
       </nav>
 
       {/* Bottom: Settings + collapse toggle */}
