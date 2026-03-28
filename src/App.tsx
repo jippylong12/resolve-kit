@@ -2,6 +2,8 @@ import { createHashRouter, RouterProvider } from "react-router";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import Layout from "./routes/layout";
 import ProjectsPage from "./routes/projects";
+import IssueListPage from "./routes/projects/[id]/issues/index";
+import IssueDetailPage from "./routes/projects/[id]/issues/[number]";
 import AnalyticsPage from "./routes/analytics";
 import NotificationsPage from "./routes/notifications";
 import SettingsPage from "./routes/settings";
@@ -19,6 +21,8 @@ const router = createHashRouter([
     children: [
       { index: true, element: <ProjectsPage /> },
       { path: "projects", element: <ProjectsPage /> },
+      { path: "projects/:projectId/issues", element: <IssueListPage /> },
+      { path: "projects/:projectId/issues/:issueNumber", element: <IssueDetailPage /> },
       { path: "analytics", element: <AnalyticsPage /> },
       { path: "notifications", element: <NotificationsPage /> },
       { path: "settings", element: <SettingsPage /> },
