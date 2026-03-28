@@ -1,0 +1,134 @@
+// TypeScript mirrors of src-tauri/src/models.rs types
+// Keep in sync manually — tauri-specta generates these on `pnpm tauri dev`
+// but this file provides IDE support before first dev launch.
+
+export type SyncMode = "watch" | "clone" | "fork_clone";
+
+export interface RepoInfo {
+  name: string;
+  owner: string;
+  description: string | null;
+  url: string;
+  open_issue_count: number;
+  pr_count: number;
+}
+
+export interface ProjectRow {
+  id: string;
+  github_url: string;
+  name: string;
+  owner: string;
+  description: string | null;
+  mode: string;
+  local_path: string | null;
+  open_issue_count: number;
+  pr_count: number;
+  last_activity: number | null;   // Unix epoch
+  synced_at: number | null;       // Unix epoch
+  created_at: number;             // Unix epoch
+}
+
+export interface IssueFilters {
+  state?: string;       // "OPEN" | "CLOSED" | undefined (all)
+  label?: string;
+  assignee?: string;
+  milestone?: string;
+  keyword?: string;
+  sort_by?: string;     // "updated_at" | "created_at" | "number"
+  sort_dir?: string;    // "ASC" | "DESC"
+}
+
+/**
+ * Flat issue row for list views.
+ * label_names, label_colors, assignee_logins, assignee_avatars are comma-separated strings.
+ * Split with .split(",").filter(Boolean) to get arrays.
+ */
+export interface IssueRow {
+  id: string;
+  project_id: string;
+  number: number;
+  title: string;
+  state: string;
+  url: string;
+  author_login: string | null;
+  created_at: number;
+  updated_at: number;
+  closed_at: number | null;
+  comment_count: number;
+  milestone_title: string | null;
+  label_names: string | null;      // e.g. "bug,enhancement"
+  label_colors: string | null;     // e.g. "#d73a4a,#0075ca"
+  assignee_logins: string | null;  // e.g. "alice,bob"
+  assignee_avatars: string | null; // e.g. "https://...,https://..."
+}
+
+export interface IssueDetail {
+  id: string;
+  project_id: string;
+  number: number;
+  title: string;
+  body: string | null;
+  state: string;
+  url: string;
+  author_login: string | null;
+  created_at: number;
+  updated_at: number;
+  closed_at: number | null;
+  comment_count: number;
+  milestone_title: string | null;
+  milestone_due_on: number | null;
+  label_names: string | null;
+  label_colors: string | null;
+  assignee_logins: string | null;
+  assignee_avatars: string | null;
+}
+
+export interface CommentRow {
+  id: string;
+  issue_id: string;
+  author_login: string | null;
+  body: string;
+  created_at: number;
+  updated_at: number;
+}
+
+export interface LabelRow {
+  id: string;
+  name: string;
+  color: string;
+}
+
+export interface MilestoneRow {
+  id: string;
+  title: string;
+  due_on: number | null;
+}
+
+// Utility: split a comma-joined string into a non-empty array
+export function splitComma(s: string | null): string[] {
+  return s ? s.split(",").filter(Boolean) : [];
+}
+
+// Utility: pair label names + colors into typed objects
+export function parseLabels(row: IssueRow | IssueDetail): Array<{ name: string; color: string }> {
+  const names = splitComma(row.label_names);
+  const colors = splitComma(row.label_colors);
+  return names.map((name, i) => ({ name, color: colors[i] ?? "#6B7280" }));
+}
+
+// Utility: pair assignee logins + avatars
+export function parseAssignees(row: IssueRow | IssueDetail): Array<{ login: string; avatar: string }> {
+  const logins = splitComma(row.assignee_logins);
+  const avatars = splitComma(row.assignee_avatars);
+  return logins.map((login, i) => ({ login, avatar: avatars[i] ?? "" }));
+}
+
+// Utility: epoch to relative time string e.g. "2h ago", "3d ago"
+export function relativeTime(epoch: number): string {
+  const diff = Date.now() / 1000 - epoch;
+  if (diff < 60) return "just now";
+  if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
+  if (diff < 2592000) return `${Math.floor(diff / 86400)}d ago`;
+  return `${Math.floor(diff / 2592000)}mo ago`;
+}
