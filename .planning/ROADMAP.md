@@ -144,7 +144,7 @@ Plans:
 - [x] 06-01-PLAN.md — Install recharts + updater deps, create vitest mocks, Wave 0 RED test scaffolds
 - [x] 06-02-PLAN.md — Tauri bundler config: createUpdaterArtifacts, updater plugin JSON, capabilities
 - [x] 06-03-PLAN.md — Rust analytics commands (get_velocity, get_time_to_close, get_label_distribution, get_personal_stats)
-- [ ] 06-04-PLAN.md — Analytics UI components + full dashboard route (VelocityChart, LabelDistributionChart, StatCard)
+- [x] 06-04-PLAN.md — Analytics UI components + full dashboard route (VelocityChart, LabelDistributionChart, StatCard)
 - [ ] 06-05-PLAN.md — Wire updater plugin in lib.rs, useUpdateCheck hook, visual checkpoint
 
 ## Progress
@@ -159,4 +159,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
 | 4. Session Logging | 7/7 | Complete   | 2026-03-28 |
 | 5. Focus Workspace | 5/6 | In Progress|  |
-| 6. Analytics & Distribution | 3/5 | In Progress|  |
+| 6. Analytics & Distribution | 4/5 | In Progress|  |
