@@ -2,6 +2,7 @@ import { FolderGit2, BarChart2, Bell, Settings, ChevronLeft, ChevronRight } from
 import { Separator } from "./ui/separator";
 import { NavItem } from "./NavItem";
 import { useUiStore } from "../stores/ui.store";
+import { ThemeToggle } from "./ThemeToggle";
 
 export function Sidebar() {
   const { sidebarCollapsed, toggleSidebar } = useUiStore();
@@ -35,6 +36,7 @@ export function Sidebar() {
       <div className="p-2 flex flex-col gap-1">
         <Separator className="bg-white/5 mb-1" />
         <NavItem to="/settings" icon={Settings} label="Settings" collapsed={sidebarCollapsed} />
+        <ThemeToggle />
         <button
           data-testid="sidebar-toggle"
           onClick={toggleSidebar}
