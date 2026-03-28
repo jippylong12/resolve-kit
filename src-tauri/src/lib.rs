@@ -1,9 +1,12 @@
 use fix_path_env;
+use sqlx::sqlite::SqlitePoolOptions;
+use tauri::Manager;
 use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
 
 pub mod commands;
 pub mod models;
 use commands::cli_detect::{detect_claude, detect_gh};
+use commands::issues::{get_comments, get_issue, get_labels, get_milestones, list_issues, post_comment};
 use commands::projects::{add_project, list_projects, remove_project, sync_issues, validate_repo};
 
 pub fn run() {
@@ -34,6 +37,12 @@ pub fn run() {
             remove_project,
             list_projects,
             sync_issues,
+            list_issues,
+            get_issue,
+            get_comments,
+            get_labels,
+            get_milestones,
+            post_comment,
         ]);
 
     #[cfg(debug_assertions)]
@@ -49,6 +58,30 @@ pub fn run() {
                 .add_migrations("sqlite:resolvekit.db", migrations)
                 .build(),
         )
+        .setup(|app| {
+            // Initialize a shared sqlx pool for Rust-side DB access.
+            // tauri-plugin-sql keeps its pool private, so we open our own connection
+            // to the same SQLite file after migrations have run.
+            let app_config_dir = app
+                .path()
+                .app_config_dir()
+                .expect("Failed to resolve app config dir");
+            std::fs::create_dir_all(&app_config_dir)
+                .expect("Failed to create app config dir");
+            let db_path = app_config_dir.join("resolvekit.db");
+            let db_url = format!("sqlite:{}", db_path.to_string_lossy());
+
+            let handle = app.handle().clone();
+            tauri::async_runtime::block_on(async move {
+                let pool = SqlitePoolOptions::new()
+                    .max_connections(5)
+                    .connect(&db_url)
+                    .await
+                    .expect("Failed to connect to SQLite");
+                handle.manage(pool);
+            });
+            Ok(())
+        })
         .invoke_handler(builder.invoke_handler())
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
