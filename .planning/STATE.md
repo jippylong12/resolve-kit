@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 02-04-PLAN.md — types/github.ts, bindings (13 cmds), projects.store, issues.store, Phase 2 routes wired
-last_updated: "2026-03-28T19:00:27.912Z"
+stopped_at: Completed 02-05-PLAN.md — ProjectCard, ProjectGrid, AddProjectModal, full project dashboard
+last_updated: "2026-03-28T19:04:43.992Z"
 progress:
   total_phases: 6
   completed_phases: 1
   total_plans: 15
-  completed_plans: 11
+  completed_plans: 12
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 02 (github-data-layer) — EXECUTING
-Plan: 5 of 8
+Plan: 6 of 8
 
 ## Performance Metrics
 
@@ -57,6 +57,7 @@ Plan: 5 of 8
 | Phase 02-github-data-layer P02 | 7 | 2 tasks | 7 files |
 | Phase 02-github-data-layer P03 | 12 | 2 tasks | 5 files |
 | Phase 02-github-data-layer P04 | 2 | 2 tasks | 8 files |
+| Phase 02-github-data-layer P05 | 8 | 2 tasks | 10 files |
 
 ## Accumulated Context
 
@@ -88,6 +89,8 @@ Recent decisions affecting current work:
 - [Phase 02-github-data-layer]: Dynamic SQL WHERE built by appending filters and binding in order — keyword binds twice (title LIKE ? OR body LIKE ?)
 - [Phase 02-github-data-layer]: Comment cache invalidated by DELETE on post_comment success so next get_comments re-fetches fresh from GitHub
 - [Phase 02-github-data-layer]: cmd<T>() helper replaces per-command inline invoke() calls — DRY bindings with single import point
+- [Phase 02-github-data-layer]: Progress bar shows 0% when open_issue_count > 0 — Phase 2 stores no closed_count; will fix in Phase 3+
+- [Phase 02-github-data-layer]: AddProjectModal: handleAddSuccess invalidates query for card appearance via refetch, not optimistic insert
 
 ### Pending Todos
 
@@ -101,6 +104,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T19:00:27.910Z
-Stopped at: Completed 02-04-PLAN.md — types/github.ts, bindings (13 cmds), projects.store, issues.store, Phase 2 routes wired
+Last session: 2026-03-28T19:04:43.989Z
+Stopped at: Completed 02-05-PLAN.md — ProjectCard, ProjectGrid, AddProjectModal, full project dashboard
 Resume file: None
