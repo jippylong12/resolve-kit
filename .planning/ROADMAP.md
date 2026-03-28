@@ -12,7 +12,7 @@ ResolveKit builds in strict data-dependency order: foundation and database schem
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Foundation** - Tauri scaffold, SQLite migrations, CLI detection, app shell, theming, keyboard shortcuts
+- [x] **Phase 1: Foundation** - Tauri scaffold, SQLite migrations, CLI detection, app shell, theming, keyboard shortcuts (completed 2026-03-28)
 - [ ] **Phase 2: GitHub Data Layer** - Project management, issue fetch/cache via GraphQL, issue list and detail views
 - [ ] **Phase 3: PTY Terminal** - Embedded xterm.js terminal with multiple tabs, all PTY pitfalls addressed
 - [ ] **Phase 4: Session Logging** - PTY I/O capture, heuristic summaries, session history view
@@ -41,7 +41,7 @@ Plans:
 - [x] 01-04-PLAN.md — App shell: Tailwind v4, FOUC fix, React Router, Sidebar, Zustand stores
 - [x] 01-05-PLAN.md — CLI status UI (banner + settings), ThemeToggle with persistence
 - [x] 01-06-PLAN.md — Keyboard shortcut hook, ? overlay, Cmd+, → Settings
-- [ ] 01-07-PLAN.md — Full test suite + human visual verification checkpoint
+- [x] 01-07-PLAN.md — Full test suite + human visual verification checkpoint
 
 ### Phase 2: GitHub Data Layer
 **Goal**: Users can manage projects and browse GitHub issues from a local cache with full filter and detail support
@@ -113,7 +113,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 6/7 | In Progress|  |
+| 1. Foundation | 7/7 | Complete   | 2026-03-28 |
 | 2. GitHub Data Layer | 0/TBD | Not started | - |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
