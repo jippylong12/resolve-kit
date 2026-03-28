@@ -96,8 +96,15 @@ Plans:
   3. Session logs are written to SQLite in batches (not per-keystroke) and do not grow unbounded; passwords typed at prompts are scrubbed before storage
   4. User can browse session history for any issue, viewing timestamps, summaries, and searchable full logs
   5. User can post a session summary as a GitHub comment with one click; settings toggle enables claude CLI-powered summaries instead of heuristics
-**Plans**: TBD
+**Plans**: 5 plans
 **UI hint**: yes
+
+Plans:
+- [ ] 04-01-PLAN.md — Cargo deps (git2, flate2, regex, once_cell) + SQLite migration 003
+- [ ] 04-02-PLAN.md — Rust session commands (start, append_chunk, end, list, search, post, ai-summary)
+- [ ] 04-03-PLAN.md — session.store.ts + TerminalPane PTY capture tap
+- [ ] 04-04-PLAN.md — SessionHistoryPanel, SessionCard, SessionSearchBar components
+- [ ] 04-05-PLAN.md — Wire sessions tab into issue detail, settings toggle, visual checkpoint
 
 ### Phase 5: Focus Workspace
 **Goal**: Users work on issues in a split-pane workspace that combines issue context, terminal, and gh-backed actions with OS notifications keeping them informed
@@ -133,6 +140,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
 | 2. GitHub Data Layer | 8/8 | Complete   | 2026-03-28 |
 | 3. PTY Terminal | 5/5 | Complete   | 2026-03-28 |
-| 4. Session Logging | 0/TBD | Not started | - |
+| 4. Session Logging | 0/5 | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |
 | 6. Analytics & Distribution | 0/TBD | Not started | - |
