@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Focus } from "lucide-react";
 import { commands } from "@/bindings";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { SessionHistoryPanel } from "@/components/sessions";
@@ -67,7 +67,7 @@ export default function IssueDetailPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Back navigation */}
-      <div className="shrink-0 px-8 py-3 border-b border-border">
+      <div className="shrink-0 px-8 py-3 border-b border-border flex items-center">
         <Button
           variant="ghost"
           size="sm"
@@ -77,6 +77,17 @@ export default function IssueDetailPage() {
           <ArrowLeft className="h-4 w-4" />
           Back to issues
         </Button>
+        {issue && (
+          <Button
+            variant="default"
+            size="sm"
+            className="gap-1.5 text-sm ml-auto bg-amber-500 hover:bg-amber-600 text-black"
+            onClick={() => navigate(`/projects/${projectId}/issues/${issueNumber}/focus`)}
+          >
+            <Focus className="h-4 w-4" />
+            Focus
+          </Button>
+        )}
       </div>
 
       {/* Tab bar — only show when issue is loaded */}

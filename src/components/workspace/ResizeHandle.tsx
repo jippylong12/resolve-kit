@@ -1,7 +1,8 @@
-import { PanelResizeHandle } from "react-resizable-panels";
+// Uses Separator (react-resizable-panels v2 equivalent of PanelResizeHandle)
+import { Separator } from "react-resizable-panels";
 
 export function ResizeHandle() {
   return (
-    <PanelResizeHandle className="w-1.5 bg-white/10 hover:bg-amber-500/60 transition-colors cursor-col-resize" />
+    <Separator className="w-1.5 bg-white/10 hover:bg-amber-500/60 transition-colors cursor-col-resize" />
   );
 }

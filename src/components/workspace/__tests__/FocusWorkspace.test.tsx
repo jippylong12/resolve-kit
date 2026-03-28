@@ -1,14 +1,14 @@
 import React from "react";
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { FocusWorkspace } from "@/components/workspace/FocusWorkspace";
 
 vi.mock("@/bindings", () => ({ commands: { getIssue: vi.fn(), getComments: vi.fn() } }));
 vi.mock("react-resizable-panels", () => ({
-  PanelGroup: ({ children, ...props }: any) => <div data-panel-group {...props}>{children}</div>,
+  Group: ({ children, ...props }: any) => <div data-panel-group {...props}>{children}</div>,
   Panel: ({ children }: any) => <div data-panel>{children}</div>,
-  PanelResizeHandle: () => <div data-resize-handle />,
+  Separator: () => <div data-resize-handle />,
 }));
 vi.mock("@/components/workspace/ActionBar", () => ({
   ActionBar: () => <div data-testid="action-bar" />,

@@ -25,11 +25,14 @@ export default function SettingsPage() {
   const { issueView, setIssueView } = useUiStore();
 
   const [claudeSummaryEnabled, setClaudeSummaryEnabled] = useState(false);
+  const [editorCommand, setEditorCommand] = useState<string>("");
 
   useEffect(() => {
     load("settings.json").then(async (store) => {
       const val = await store.get<boolean>("claudeSummaryEnabled");
       setClaudeSummaryEnabled(val ?? false);
+      const editorCmd = await store.get<string | null>("editorCommand");
+      setEditorCommand(editorCmd ?? "");
     });
   }, []);
 
@@ -37,6 +40,13 @@ export default function SettingsPage() {
     setClaudeSummaryEnabled(checked);
     const store = await load("settings.json");
     await store.set("claudeSummaryEnabled", checked);
+    await store.save();
+  }
+
+  async function handleEditorCommandChange(value: string) {
+    setEditorCommand(value);
+    const store = await load("settings.json");
+    await store.set("editorCommand", value || null);
     await store.save();
   }
 
@@ -117,6 +127,25 @@ export default function SettingsPage() {
               </SelectContent>
             </Select>
           </div>
+        </div>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+          Editor
+        </h2>
+        <div className="bg-slate-800 rounded-lg px-4 py-3">
+          <label className="text-sm text-white block mb-1">Editor command</label>
+          <p className="text-xs text-muted-foreground mb-2">
+            Command used to open the project directory (e.g. <code>code</code>, <code>cursor</code>, <code>zed</code>). Leave blank to use the OS default.
+          </p>
+          <input
+            type="text"
+            value={editorCommand}
+            onChange={(e) => handleEditorCommandChange(e.target.value)}
+            placeholder="code"
+            className="w-full bg-slate-900 text-sm text-white rounded px-3 py-1.5 border border-border focus:outline-none focus:border-amber-500"
+          />
         </div>
       </section>
 

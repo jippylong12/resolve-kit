@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { Panel, PanelGroup } from "react-resizable-panels";
+import { Panel, Group as PanelGroup } from "react-resizable-panels";
 import { commands } from "@/bindings";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { TerminalPanel } from "@/components/terminal/TerminalPanel";
@@ -42,8 +42,8 @@ export function FocusWorkspace({
         projectId={projectId}
       />
       <PanelGroup
-        direction="horizontal"
-        autoSaveId={`focus-${issueId}`}
+        orientation="horizontal"
+        id={`focus-${issueId}`}
         className="flex-1 min-h-0"
       >
         <Panel defaultSize={50} minSize={20} className="overflow-hidden">
