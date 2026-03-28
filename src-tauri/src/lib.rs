@@ -58,6 +58,8 @@ pub fn run() {
                 .add_migrations("sqlite:resolvekit.db", migrations)
                 .build(),
         )
+        .plugin(tauri_plugin_pty::init())
+        .plugin(tauri_plugin_os::init())
         .setup(|app| {
             // Initialize a shared sqlx pool for Rust-side DB access.
             // tauri-plugin-sql keeps its pool private, so we open our own connection
