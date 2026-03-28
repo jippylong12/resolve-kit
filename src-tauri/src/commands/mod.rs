@@ -1,3 +1,4 @@
+pub mod analytics;
 pub mod cli_detect;
 pub mod issues;
 pub mod notifications;
