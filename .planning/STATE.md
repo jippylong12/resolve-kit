@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Milestone complete
+status: v1.0 milestone complete
 stopped_at: Completed 06-05 — updater plugin registered in lib.rs and useUpdateCheck hook wired in App.tsx; Phase 6 complete
-last_updated: "2026-03-28T22:55:13.176Z"
+last_updated: "2026-03-28T23:03:30.111Z"
 progress:
   total_phases: 6
   completed_phases: 6
