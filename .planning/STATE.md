@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: Ready to execute
-stopped_at: Completed 01-03-PLAN.md — shadcn/ui init + vitest configuration
-last_updated: "2026-03-28T17:51:51.091Z"
+stopped_at: "Completed 01-04-PLAN.md — app shell: Tailwind v4, FOUC prevention, Sidebar, routing"
+last_updated: "2026-03-28T17:55:41.615Z"
 progress:
   total_phases: 6
   completed_phases: 0
   total_plans: 7
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-03-28)
 ## Current Position
 
 Phase: 01 (foundation) — EXECUTING
-Plan: 4 of 7
+Plan: 5 of 7
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Plan: 4 of 7
 | Phase 01-foundation P01 | 45 | 2 tasks | 45 files |
 | Phase 01-foundation P02 | 18 | 2 tasks | 4 files |
 | Phase 01-foundation P03 | 4 | 2 tasks | 16 files |
+| Phase 01-foundation P04 | 6 | 2 tasks | 13 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,8 @@ Recent decisions affecting current work:
 - [Phase 01-foundation]: bindings.ts stub created — tauri-specta exports at runtime; pnpm tauri dev regenerates on first launch
 - [Phase 01-foundation]: shadcn CLI v4 incompatible with Tailwind v4 Vite plugin — bypass by manually authoring components.json then using shadcn add per-component
 - [Phase 01-foundation]: vitest.config.ts must duplicate resolve.alias from vite.config.ts — vitest does not inherit Vite config
+- [Phase 01-foundation]: createHashRouter used for Tauri WebView compatibility (custom protocol breaks history routing)
+- [Phase 01-foundation]: FOUC prevention: async init() in main.tsx applies dark class before ReactDOM.createRoot via tauri-plugin-store
 
 ### Pending Todos
 
@@ -80,6 +83,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-03-28T17:51:51.089Z
-Stopped at: Completed 01-03-PLAN.md — shadcn/ui init + vitest configuration
+Last session: 2026-03-28T17:55:41.613Z
+Stopped at: Completed 01-04-PLAN.md — app shell: Tailwind v4, FOUC prevention, Sidebar, routing
 Resume file: None
