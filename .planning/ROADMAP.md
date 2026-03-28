@@ -62,8 +62,8 @@ Plans:
 - [x] 02-03-PLAN.md — Rust issue commands (list_issues, get_issue, get_comments, get_labels, get_milestones, post_comment)
 - [x] 02-04-PLAN.md — Frontend wiring: bindings.ts, types/github.ts, stores, App.tsx routes
 - [x] 02-05-PLAN.md — Project dashboard UI (ProjectCard, AddProjectModal, ProjectGrid)
-- [ ] 02-06-PLAN.md — Issue list UI (IssueTable virtualized, IssueKanban dnd-kit, IssueFilterBar)
-- [ ] 02-07-PLAN.md — Issue detail UI (IssueDetail, IssueMarkdown GFM, CommentThread, CommentComposer)
+- [x] 02-06-PLAN.md — Issue list UI (IssueTable virtualized, IssueKanban dnd-kit, IssueFilterBar)
+- [x] 02-07-PLAN.md — Issue detail UI (IssueDetail, IssueMarkdown GFM, CommentThread, CommentComposer)
 - [ ] 02-08-PLAN.md — Keyboard shortcuts update, settings view toggle, human visual checkpoint
 
 ### Phase 3: PTY Terminal
@@ -124,7 +124,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation | 7/7 | Complete   | 2026-03-28 |
-| 2. GitHub Data Layer | 5/8 | In Progress|  |
+| 2. GitHub Data Layer | 7/8 | In Progress|  |
 | 3. PTY Terminal | 0/TBD | Not started | - |
 | 4. Session Logging | 0/TBD | Not started | - |
 | 5. Focus Workspace | 0/TBD | Not started | - |
