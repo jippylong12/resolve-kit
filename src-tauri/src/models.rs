@@ -18,8 +18,8 @@ pub struct RepoInfo {
     pub owner: String,
     pub description: Option<String>,
     pub url: String,
-    pub open_issue_count: i64,
-    pub pr_count: i64,
+    pub open_issue_count: i32,
+    pub pr_count: i32,
 }
 
 /// Full project row returned by list_projects.
@@ -32,11 +32,11 @@ pub struct ProjectRow {
     pub description: Option<String>,
     pub mode: String,
     pub local_path: Option<String>,
-    pub open_issue_count: i64,
-    pub pr_count: i64,
-    pub last_activity: Option<i64>,
-    pub synced_at: Option<i64>,
-    pub created_at: i64,
+    pub open_issue_count: i32,
+    pub pr_count: i32,
+    pub last_activity: Option<i32>,
+    pub synced_at: Option<i32>,
+    pub created_at: i32,
 }
 
 /// Filter + sort parameters for list_issues query.
@@ -58,15 +58,15 @@ pub struct IssueFilters {
 pub struct IssueRow {
     pub id: String,
     pub project_id: String,
-    pub number: i64,
+    pub number: i32,
     pub title: String,
     pub state: String,
     pub url: String,
     pub author_login: Option<String>,
-    pub created_at: i64,
-    pub updated_at: i64,
-    pub closed_at: Option<i64>,
-    pub comment_count: i64,
+    pub created_at: i32,
+    pub updated_at: i32,
+    pub closed_at: Option<i32>,
+    pub comment_count: i32,
     pub milestone_title: Option<String>,
     /// Comma-separated label names e.g. "bug,enhancement"
     pub label_names: Option<String>,
@@ -83,18 +83,18 @@ pub struct IssueRow {
 pub struct IssueDetail {
     pub id: String,
     pub project_id: String,
-    pub number: i64,
+    pub number: i32,
     pub title: String,
     pub body: Option<String>,
     pub state: String,
     pub url: String,
     pub author_login: Option<String>,
-    pub created_at: i64,
-    pub updated_at: i64,
-    pub closed_at: Option<i64>,
-    pub comment_count: i64,
+    pub created_at: i32,
+    pub updated_at: i32,
+    pub closed_at: Option<i32>,
+    pub comment_count: i32,
     pub milestone_title: Option<String>,
-    pub milestone_due_on: Option<i64>,
+    pub milestone_due_on: Option<i32>,
     pub label_names: Option<String>,
     pub label_colors: Option<String>,
     pub assignee_logins: Option<String>,
@@ -108,8 +108,8 @@ pub struct CommentRow {
     pub issue_id: String,
     pub author_login: Option<String>,
     pub body: String,
-    pub created_at: i64,
-    pub updated_at: i64,
+    pub created_at: i32,
+    pub updated_at: i32,
 }
 
 /// A label (for filter dropdowns).
@@ -125,5 +125,5 @@ pub struct LabelRow {
 pub struct MilestoneRow {
     pub id: String,
     pub title: String,
-    pub due_on: Option<i64>,
+    pub due_on: Option<i32>,
 }

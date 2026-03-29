@@ -37,10 +37,10 @@ pub struct SessionRow {
     pub id: String,
     pub project_id: String,
     pub issue_id: String,
-    pub started_at: i64,
-    pub ended_at: Option<i64>,
-    pub duration_secs: Option<i64>,
-    pub command_count: i64,
+    pub started_at: i32,
+    pub ended_at: Option<i32>,
+    pub duration_secs: Option<i32>,
+    pub command_count: i32,
     pub files_changed: Option<String>,       // JSON array string
     pub branches_created: Option<String>,    // JSON array string
     pub extracted_commands: Option<String>,  // JSON array string
@@ -232,7 +232,7 @@ pub async fn end_session(
 
     let cmds_json = serde_json::to_string(&cmds).map_err(|e| e.to_string())?;
     let files_json = serde_json::to_string(&files).map_err(|e| e.to_string())?;
-    let command_count = cmds.len() as i64;
+    let command_count = cmds.len() as i32;
     let files_count = files.len();
 
     // Build heuristic summary markdown
@@ -250,14 +250,14 @@ pub async fn end_session(
     );
 
     // Get started_at to compute duration
-    let started_at: i64 =
+    let started_at: i32 =
         sqlx::query_scalar("SELECT started_at FROM work_sessions WHERE id = ?")
             .bind(&session_id)
             .fetch_one(&pool)
             .await
             .map_err(|e| e.to_string())?;
 
-    let now = chrono::Utc::now().timestamp();
+    let now = chrono::Utc::now().timestamp() as i32;
     let duration_secs = now - started_at;
 
     sqlx::query(
@@ -360,7 +360,7 @@ pub async fn search_sessions(
 pub async fn post_session_summary(
     app: AppHandle,
     session_id: String,
-    issue_number: i64,
+    issue_number: i32,
     repo_slug: String,
 ) -> Result<(), String> {
     let pool = get_pool(&app)?;

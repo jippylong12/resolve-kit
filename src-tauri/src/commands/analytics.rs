@@ -13,28 +13,28 @@ fn get_pool(app: &AppHandle) -> Result<SqlitePool, String> {
 #[derive(Debug, Serialize, Clone, specta::Type)]
 pub struct VelocityPoint {
     pub bucket: String, // "YYYY-WW" week bucket
-    pub opened: i64,
-    pub closed: i64,
+    pub opened: i32,
+    pub closed: i32,
 }
 
 #[derive(Debug, Serialize, Clone, specta::Type)]
 pub struct TimeToCloseStat {
     pub avg_days: f64,
-    pub sample_count: i64,
+    pub sample_count: i32,
 }
 
 #[derive(Debug, Serialize, Clone, specta::Type)]
 pub struct LabelStat {
     pub name: String,
     pub color: String,
-    pub issue_count: i64,
+    pub issue_count: i32,
 }
 
 #[derive(Debug, Serialize, Clone, specta::Type)]
 pub struct PersonalStats {
-    pub streak_days: i64,
-    pub issues_resolved: i64,
-    pub sessions_completed: i64,
+    pub streak_days: i32,
+    pub issues_resolved: i32,
+    pub sessions_completed: i32,
 }
 
 // ── Commands ───────────────────────────────────────────────────────────────
@@ -46,14 +46,14 @@ pub struct PersonalStats {
 pub async fn get_velocity(
     app: AppHandle,
     project_id: String,
-    days: i64,
+    days: i32,
 ) -> Result<Vec<VelocityPoint>, String> {
     let pool = get_pool(&app)?;
     // Compute cutoff: -1 means epoch 0 (all time)
-    let cutoff: i64 = if days < 0 {
+    let cutoff: i32 = if days < 0 {
         0
     } else {
-        chrono::Utc::now().timestamp() - days * 86400
+        chrono::Utc::now().timestamp() as i32 - days * 86400
     };
 
     let rows = sqlx::query(
@@ -94,7 +94,7 @@ pub async fn get_velocity(
     for row in rows {
         use sqlx::Row;
         let bucket: String = row.try_get("bucket").unwrap_or_default();
-        let cnt: i64 = row.try_get("cnt").unwrap_or(0);
+        let cnt: i32 = row.try_get("cnt").unwrap_or(0);
         let kind: String = row.try_get("kind").unwrap_or_default();
         let entry = map.entry(bucket.clone()).or_insert(VelocityPoint {
             bucket: bucket.clone(),
@@ -139,7 +139,7 @@ pub async fn get_time_to_close(
 
     use sqlx::Row;
     let avg_secs: f64 = row.try_get("avg_secs").unwrap_or(0.0);
-    let sample_count: i64 = row.try_get("sample_count").unwrap_or(0);
+    let sample_count: i32 = row.try_get("sample_count").unwrap_or(0);
 
     Ok(TimeToCloseStat {
         avg_days: avg_secs / 86400.0,
@@ -239,9 +239,9 @@ pub async fn get_personal_stats(app: AppHandle) -> Result<PersonalStats, String>
     .map_err(|e| e.to_string())?;
 
     use sqlx::Row;
-    let issues_resolved: i64 = counts.try_get("issues_resolved").unwrap_or(0);
-    let sessions_completed: i64 = counts.try_get("sessions_completed").unwrap_or(0);
-    let streak_days: i64 = streak_row.try_get("streak_len").unwrap_or(0);
+    let issues_resolved: i32 = counts.try_get("issues_resolved").unwrap_or(0);
+    let sessions_completed: i32 = counts.try_get("sessions_completed").unwrap_or(0);
+    let streak_days: i32 = streak_row.try_get("streak_len").unwrap_or(0);
 
     Ok(PersonalStats {
         streak_days,

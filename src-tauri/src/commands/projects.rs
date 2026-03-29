@@ -51,10 +51,10 @@ pub async fn validate_repo(app: AppHandle, url: String) -> Result<RepoInfo, Stri
             .filter(|s| !s.is_empty())
             .map(String::from),
         url: raw["url"].as_str().unwrap_or_default().to_string(),
-        open_issue_count: raw["openIssues"]["totalCount"].as_i64().unwrap_or(0),
+        open_issue_count: raw["openIssues"]["totalCount"].as_i64().unwrap_or(0) as i32,
         pr_count: raw["openPullRequests"]["totalCount"]
             .as_i64()
-            .unwrap_or(0),
+            .unwrap_or(0) as i32,
     })
 }
 
@@ -70,7 +70,7 @@ pub async fn add_project(
 ) -> Result<String, String> {
     let pool = get_pool(&app)?;
     let id = Uuid::new_v4().to_string();
-    let now = chrono::Utc::now().timestamp();
+    let now = chrono::Utc::now().timestamp() as i32;
 
     let mode_str = match mode {
         SyncMode::Watch => "watch",
@@ -262,23 +262,23 @@ async fn do_sync_issues(
     let pool = get_pool(app)?;
 
     // Parse ISO timestamp helper
-    let parse_ts = |s: &str| -> i64 {
+    let parse_ts = |s: &str| -> i32 {
         chrono::DateTime::parse_from_rfc3339(s)
-            .map(|dt| dt.timestamp())
+            .map(|dt| dt.timestamp() as i32)
             .unwrap_or(0)
     };
 
     // Upsert each issue to SQLite
     for issue in &all_issues {
         let issue_id = issue["id"].as_str().unwrap_or_default();
-        let number = issue["number"].as_i64().unwrap_or_default();
+        let number = issue["number"].as_i64().unwrap_or_default() as i32;
         let title = issue["title"].as_str().unwrap_or_default();
         let state = issue["state"].as_str().unwrap_or("OPEN");
         let url = issue["url"].as_str().unwrap_or_default();
         let author = issue["author"]["login"].as_str().unwrap_or_default();
         let created_at = issue["createdAt"].as_str().map(parse_ts).unwrap_or(0);
         let updated_at = issue["updatedAt"].as_str().map(parse_ts).unwrap_or(0);
-        let closed_at: Option<i64> = issue["closedAt"]
+        let closed_at: Option<i32> = issue["closedAt"]
             .as_str()
             .filter(|s| !s.is_empty())
             .map(parse_ts);
@@ -290,7 +290,7 @@ async fn do_sync_issues(
         } else {
             let mid = issue["milestone"]["id"].as_str().unwrap_or_default();
             let mtitle = issue["milestone"]["title"].as_str().unwrap_or_default();
-            let mdue: Option<i64> = issue["milestone"]["dueOn"]
+            let mdue: Option<i32> = issue["milestone"]["dueOn"]
                 .as_str()
                 .filter(|s| !s.is_empty())
                 .map(parse_ts);
@@ -373,13 +373,13 @@ async fn do_sync_issues(
     }
 
     // Update project sync metadata
-    let now = chrono::Utc::now().timestamp();
-    let last_activity: i64 = all_issues
+    let now = chrono::Utc::now().timestamp() as i32;
+    let last_activity: i32 = all_issues
         .iter()
         .filter_map(|i| {
             i["updatedAt"].as_str().map(|s| {
                 chrono::DateTime::parse_from_rfc3339(s)
-                    .map(|dt| dt.timestamp())
+                    .map(|dt| dt.timestamp() as i32)
                     .unwrap_or(0)
             })
         })
@@ -389,7 +389,7 @@ async fn do_sync_issues(
     sqlx::query(
         "UPDATE projects SET open_issue_count = ?1, synced_at = ?2, last_activity = ?3 WHERE id = ?4",
     )
-    .bind(all_issues.len() as i64)
+    .bind(all_issues.len() as i32)
     .bind(now)
     .bind(last_activity)
     .bind(project_id)

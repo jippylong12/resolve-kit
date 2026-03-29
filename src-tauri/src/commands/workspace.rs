@@ -8,7 +8,7 @@ use tauri_plugin_shell::ShellExt;
 #[specta::specta]
 pub async fn create_branch(
     app: AppHandle,
-    issue_number: i64,
+    issue_number: i32,
     repo_slug: String,
 ) -> Result<String, String> {
     let output = app

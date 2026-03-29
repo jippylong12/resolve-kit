@@ -138,7 +138,7 @@ pub async fn list_issues(
 pub async fn get_issue(
     app: AppHandle,
     project_id: String,
-    issue_number: i64,
+    issue_number: i32,
 ) -> Result<IssueDetail, String> {
     let pool = get_pool(&app)?;
 
@@ -210,7 +210,7 @@ pub async fn get_milestones(
 pub async fn get_comments(
     app: AppHandle,
     project_id: String,
-    issue_number: i64,
+    issue_number: i32,
 ) -> Result<Vec<CommentRow>, String> {
     let pool = get_pool(&app)?;
 
@@ -274,9 +274,9 @@ pub async fn get_comments(
     let raw_comments: Vec<Value> =
         serde_json::from_slice(&output.stdout).unwrap_or_default();
 
-    let parse_ts = |s: &str| -> i64 {
+    let parse_ts = |s: &str| -> i32 {
         chrono::DateTime::parse_from_rfc3339(s)
-            .map(|dt| dt.timestamp())
+            .map(|dt| dt.timestamp() as i32)
             .unwrap_or(0)
     };
 
@@ -324,7 +324,7 @@ pub async fn get_comments(
 pub async fn post_comment(
     app: AppHandle,
     project_id: String,
-    issue_number: i64,
+    issue_number: i32,
     body: String,
 ) -> Result<(), String> {
     let pool = get_pool(&app)?;
