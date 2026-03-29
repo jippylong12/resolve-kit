@@ -22,7 +22,7 @@ export function SessionHistoryPanel({ issueId, issueNumber, repoSlug }: SessionH
     return () => clearTimeout(timer);
   }, [keyword]);
 
-  const { data: sessions = [], isLoading } = useQuery({
+  const { data: sessions = [], isLoading } = useQuery<SessionRow[]>({
     queryKey: debouncedKeyword
       ? ["sessions", issueId, "search", debouncedKeyword]
       : ["sessions", issueId],

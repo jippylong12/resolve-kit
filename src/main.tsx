@@ -1,25 +1,44 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { load } from "@tauri-apps/plugin-store";
 import App from "./App";
 import "./styles/app.css";
 
-async function init() {
-  // Prevent FOUC: apply theme before React renders
+// Apply theme before React renders to prevent FOUC
+async function applyTheme() {
   try {
+    const { load } = await import("@tauri-apps/plugin-store");
     const store = await load("settings.json");
     const theme = (await store.get<string>("theme")) ?? "dark";
     document.documentElement.classList.toggle("dark", theme === "dark");
   } catch {
-    // Default to dark on error
+    // Default to dark if store unavailable (first launch, or running in browser)
     document.documentElement.classList.add("dark");
   }
+}
 
-  ReactDOM.createRoot(document.getElementById("root")!).render(
+async function init() {
+  await applyTheme();
+
+  const root = document.getElementById("root");
+  if (!root) {
+    document.body.innerHTML = '<div style="color:red;padding:2rem">Root element not found</div>';
+    return;
+  }
+
+  ReactDOM.createRoot(root).render(
     <React.StrictMode>
       <App />
     </React.StrictMode>
   );
 }
 
-init();
+init().catch((err) => {
+  console.error("Failed to initialize app:", err);
+  const root = document.getElementById("root");
+  if (root) {
+    root.innerHTML = `<div style="color:red;padding:2rem;font-family:monospace">
+      <h2>App failed to start</h2>
+      <pre>${err?.message ?? err}</pre>
+    </div>`;
+  }
+});
