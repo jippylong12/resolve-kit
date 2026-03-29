@@ -71,7 +71,7 @@ export function KeyboardShortcutOverlay() {
                           {row.keys.map((k) => (
                             <kbd
                               key={k}
-                              className="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-mono bg-accent text-slate-900 rounded min-w-[24px]"
+                              className="inline-flex items-center justify-center px-1.5 py-0.5 text-xs font-mono bg-brand text-slate-900 rounded min-w-[24px]"
                             >
                               {k}
                             </kbd>

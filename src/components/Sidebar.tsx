@@ -18,7 +18,7 @@ export function Sidebar() {
     >
       {/* Logo / Wordmark */}
       <div className="flex items-center gap-2 px-3 py-4 min-h-[56px]">
-        <span className="text-accent font-semibold text-sm shrink-0">RK</span>
+        <span className="text-brand font-semibold text-sm shrink-0">RK</span>
         {!sidebarCollapsed && (
           <span className="text-white font-semibold text-sm truncate">
             ResolveKit

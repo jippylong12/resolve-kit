@@ -21,7 +21,7 @@ export function NavItem({ to, icon: Icon, label, collapsed }: NavItemProps) {
                 "flex items-center gap-2 px-3 rounded-md transition-colors min-h-[44px]",
                 "text-slate-400 hover:text-white hover:bg-white/5",
                 isActive
-                  ? "text-white border-l-2 border-accent bg-amber-500/10 pl-[10px]"
+                  ? "text-white border-l-2 border-brand bg-amber-500/10 pl-[10px]"
                   : "border-l-2 border-transparent",
               ].join(" ")
             }

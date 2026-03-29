@@ -72,7 +72,7 @@ export default function SettingsPage() {
                 href="https://cli.github.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs text-accent hover:underline"
+                className="text-xs text-brand hover:underline"
               >
                 Not found — Install
               </a>

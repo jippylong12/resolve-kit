@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/select";
 import { Loader2, Globe, FolderOpen } from "lucide-react";
 import { toast } from "sonner";
+import { open as openDialog } from "@tauri-apps/plugin-dialog";
 import { commands } from "@/bindings";
 import { unwrap } from "@/lib/utils-result";
 import type { RepoInfo, SyncMode } from "@/types/github";
@@ -176,16 +177,42 @@ export function AddProjectModal({ open, onOpenChange, onSuccess }: AddProjectMod
 
           <TabsContent value="folder" className="space-y-4 pt-3">
             <div className="space-y-1.5">
-              <label className="text-sm font-medium">Local repository path</label>
-              <Input
-                placeholder="/Users/you/projects/my-repo"
-                value={folderPath}
-                onChange={(e) => {
-                  setFolderPath(e.target.value);
-                  setFolderError(null);
-                }}
-                className={folderError ? "border-red-500" : ""}
-              />
+              <label className="text-sm font-medium">Local repository folder</label>
+              <div className="flex gap-2">
+                <Input
+                  readOnly
+                  placeholder="Select a folder..."
+                  value={folderPath}
+                  className={`flex-1 cursor-pointer ${folderError ? "border-red-500" : ""}`}
+                  onClick={async () => {
+                    const selected = await openDialog({
+                      directory: true,
+                      multiple: false,
+                      title: "Select a git repository folder",
+                    });
+                    if (selected) {
+                      setFolderPath(selected as string);
+                      setFolderError(null);
+                    }
+                  }}
+                />
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    const selected = await openDialog({
+                      directory: true,
+                      multiple: false,
+                      title: "Select a git repository folder",
+                    });
+                    if (selected) {
+                      setFolderPath(selected as string);
+                      setFolderError(null);
+                    }
+                  }}
+                >
+                  <FolderOpen size={16} />
+                </Button>
+              </div>
               {folderError && <p className="text-xs text-red-500">{folderError}</p>}
               <p className="text-xs text-[#6B7280]">
                 Must be a git repo with a GitHub remote origin

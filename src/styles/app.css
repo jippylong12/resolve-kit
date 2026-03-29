@@ -3,11 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-accent: #F59E0B;
+  --color-brand: #F59E0B;
   --color-success: #22C55E;
   --color-warning: #D97706;
   --color-error: #EF4444;
-  --color-muted: #6B7280;
   --font-ui: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
 }
