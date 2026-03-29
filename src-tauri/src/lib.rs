@@ -7,7 +7,7 @@ pub mod commands;
 pub mod models;
 use commands::cli_detect::{detect_claude, detect_gh};
 use commands::issues::{get_comments, get_issue, get_labels, get_milestones, list_issues, post_comment};
-use commands::projects::{add_project, list_projects, remove_project, sync_issues, validate_repo};
+use commands::projects::{add_project, add_project_from_folder, list_projects, remove_project, sync_issues, validate_repo};
 use commands::sessions::{
     append_session_chunk, end_session, generate_ai_summary,
     get_session, list_sessions, post_session_summary,
@@ -48,6 +48,7 @@ pub fn run() {
             detect_claude,
             validate_repo,
             add_project,
+            add_project_from_folder,
             remove_project,
             list_projects,
             sync_issues,

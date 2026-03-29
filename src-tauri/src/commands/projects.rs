@@ -106,6 +106,76 @@ pub async fn add_project(
     Ok(id)
 }
 
+/// Add a project from a local folder path.
+/// Reads git remote to find the GitHub URL, validates via gh, then registers.
+#[tauri::command]
+#[specta::specta]
+pub async fn add_project_from_folder(
+    app: AppHandle,
+    folder_path: String,
+) -> Result<String, String> {
+    // Read git remote origin URL from the folder
+    let output = app
+        .shell()
+        .command("git")
+        .args(["-C", &folder_path, "remote", "get-url", "origin"])
+        .output()
+        .await
+        .map_err(|e| format!("Failed to read git remote: {}", e))?;
+
+    if !output.status.success() {
+        return Err("Not a git repository or no remote 'origin' configured".to_string());
+    }
+
+    let remote_url = String::from_utf8_lossy(&output.stdout).trim().to_string();
+
+    // Extract owner/repo from the remote URL (handles HTTPS and SSH)
+    let github_slug = remote_url
+        .trim_end_matches(".git")
+        .replace("git@github.com:", "")
+        .replace("https://github.com/", "");
+
+    if !github_slug.contains('/') {
+        return Err(format!("Remote URL '{}' doesn't look like a GitHub repo", remote_url));
+    }
+
+    // Validate via gh CLI
+    let gh_url = format!("https://github.com/{}", github_slug);
+    let repo_info = validate_repo(app.clone(), gh_url).await?;
+
+    // Add with clone mode (already cloned locally) and set local_path
+    let pool = get_pool(&app)?;
+    let id = Uuid::new_v4().to_string();
+    let now = chrono::Utc::now().timestamp() as i32;
+
+    sqlx::query(
+        "INSERT INTO projects (id, github_url, name, owner, description, mode, local_path, open_issue_count, pr_count, created_at, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, 'clone', ?6, ?7, ?8, ?9, ?9)",
+    )
+    .bind(&id)
+    .bind(&repo_info.url)
+    .bind(&repo_info.name)
+    .bind(&repo_info.owner)
+    .bind(repo_info.description.as_deref().unwrap_or(""))
+    .bind(&folder_path)
+    .bind(repo_info.open_issue_count)
+    .bind(repo_info.pr_count)
+    .bind(now)
+    .execute(&pool)
+    .await
+    .map_err(|e| e.to_string())?;
+
+    // Trigger background sync
+    let app_handle = app.clone();
+    let project_id = id.clone();
+    let project_url = repo_info.url.clone();
+    tauri::async_runtime::spawn(async move {
+        let _ = do_sync_issues(&app_handle, &project_id, &project_url).await;
+    });
+
+    Ok(id)
+}
+
 /// Remove a project and all cascade-deleted data (issues, labels, comments).
 #[tauri::command]
 #[specta::specta]

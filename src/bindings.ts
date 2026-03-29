@@ -37,6 +37,18 @@ async addProject(repoInfo: RepoInfo, mode: SyncMode) : Promise<Result<string, st
 }
 },
 /**
+ * Add a project from a local folder path.
+ * Reads git remote to find the GitHub URL, validates via gh, then registers.
+ */
+async addProjectFromFolder(folderPath: string) : Promise<Result<string, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("add_project_from_folder", { folderPath }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Remove a project and all cascade-deleted data (issues, labels, comments).
  */
 async removeProject(projectId: string) : Promise<Result<null, string>> {
