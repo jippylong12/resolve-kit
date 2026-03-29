@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { cmd } from "@/bindings";
+import { cmd } from "@/lib/cmd";
 import type { SessionRow } from "@/stores/session.store";
 import { SessionCard } from "./SessionCard";
 import { SessionSearchBar } from "./SessionSearchBar";

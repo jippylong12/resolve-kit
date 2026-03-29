@@ -5,7 +5,7 @@ vi.mock("@/bindings", () => ({
   cmd: vi.fn(),
 }));
 
-import { cmd } from "@/bindings";
+import { cmd } from "@/lib/cmd";
 import {
   useSessionStore,
   appendChunk,

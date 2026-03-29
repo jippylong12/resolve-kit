@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cmd } from "@/bindings";
+import { cmd } from "@/lib/cmd";
 import type { SessionRow } from "@/stores/session.store";
 import { load } from "@tauri-apps/plugin-store";
 

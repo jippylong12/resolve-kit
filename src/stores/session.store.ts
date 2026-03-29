@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { cmd } from "@/bindings";
+import { cmd } from "@/lib/cmd";
 
 // SessionRow type (matches Rust SessionRow — generated in bindings.ts after plan 02 executes)
 // Define inline here since bindings.ts regenerates on first pnpm tauri dev
