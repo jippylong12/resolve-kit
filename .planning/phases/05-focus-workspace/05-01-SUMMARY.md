@@ -75,7 +75,7 @@ Each task was committed atomically:
 1. **Task 1: Install frontend packages** - `df88fbd` (chore)
 2. **Task 2: Add Rust crates + register plugins** - `e5cdc03` (feat)
 
-**Plan metadata:** (docs commit — see below)
+**Plan metadata:** `129389e` (docs: complete dependency bootstrap plan)
 
 ## Files Created/Modified
 - `package.json` - Added react-resizable-panels and @tauri-apps/plugin-notification deps

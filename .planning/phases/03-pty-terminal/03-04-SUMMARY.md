@@ -142,6 +142,10 @@ None — no external service configuration required.
 - Ready for Plan 05 (session logging) — TerminalPane's onData callbacks can be intercepted for session capture
 - TerminalPanel.projectPath prop maps to the workspace/issue context for session association
 
+## Self-Check: PASSED
+
+All created files confirmed present on disk. Commits d9250a5 and 462d1b2 verified in git log.
+
 ---
 *Phase: 03-pty-terminal*
 *Completed: 2026-03-28*

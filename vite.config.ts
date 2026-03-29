@@ -15,6 +15,12 @@ export default defineConfig(async () => ({
     },
   },
 
+  // Exclude Rust build artifacts from Vite dependency scanning
+  optimizeDeps: {
+    exclude: ["src-tauri"],
+    entries: ["index.html"],
+  },
+
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
   //
   // 1. prevent Vite from obscuring rust errors
