@@ -137,7 +137,7 @@ export function AddProjectModal({ open, onOpenChange, onSuccess }: AddProjectMod
               />
               {urlError && <p className="text-xs text-red-500">{urlError}</p>}
               {validating && (
-                <p className="text-xs text-[#6B7280] flex items-center gap-1">
+                <p className="text-xs text-muted-foreground flex items-center gap-1">
                   <Loader2 className="h-3 w-3 animate-spin" /> Validating...
                 </p>
               )}
@@ -214,7 +214,7 @@ export function AddProjectModal({ open, onOpenChange, onSuccess }: AddProjectMod
                 </Button>
               </div>
               {folderError && <p className="text-xs text-red-500">{folderError}</p>}
-              <p className="text-xs text-[#6B7280]">
+              <p className="text-xs text-muted-foreground">
                 Must be a git repo with a GitHub remote origin
               </p>
             </div>

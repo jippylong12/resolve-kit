@@ -52,17 +52,17 @@ export default function SettingsPage() {
 
   return (
     <div className="max-w-2xl">
-      <h1 className="text-xl font-semibold text-white mb-6">Settings</h1>
+      <h1 className="text-xl font-semibold text-foreground mb-6">Settings</h1>
 
       <section>
-        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
           CLI Status
         </h2>
-        <div className="bg-slate-800 rounded-lg divide-y divide-white/5">
+        <div className="bg-card rounded-lg divide-y divide-border">
           {/* GitHub CLI */}
           <div className="flex items-center gap-3 px-4 py-3">
             <StatusDot found={gh?.found ?? false} />
-            <span className="text-sm text-white flex-1">GitHub CLI</span>
+            <span className="text-sm text-foreground flex-1">GitHub CLI</span>
             {gh?.found ? (
               <Badge variant="secondary" className="font-mono text-xs">
                 {gh.path}
@@ -81,7 +81,7 @@ export default function SettingsPage() {
           {/* Claude CLI */}
           <div className="flex items-center gap-3 px-4 py-3">
             <StatusDot found={claude?.found ?? false} />
-            <span className="text-sm text-white flex-1">Claude CLI</span>
+            <span className="text-sm text-foreground flex-1">Claude CLI</span>
             {claude?.found ? (
               <Badge variant="secondary" className="font-mono text-xs">
                 {claude.path}
@@ -91,7 +91,7 @@ export default function SettingsPage() {
                 href="https://claude.ai/download"
                 target="_blank"
                 rel="noreferrer"
-                className="text-xs text-slate-400 hover:underline"
+                className="text-xs text-muted-foreground hover:underline"
               >
                 Not found — optional
               </a>
@@ -101,14 +101,14 @@ export default function SettingsPage() {
       </section>
 
       <section className="mt-8">
-        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
           Issue View Preference
         </h2>
-        <div className="bg-slate-800 rounded-lg px-4 py-4">
+        <div className="bg-card rounded-lg px-4 py-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm text-white">Default issue view</p>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-sm text-foreground">Default issue view</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
                 Session only — persisted to disk in a future update.
               </p>
             </div>
@@ -118,12 +118,12 @@ export default function SettingsPage() {
                 setIssueView(value as "table" | "kanban")
               }
             >
-              <SelectTrigger className="w-36 bg-slate-700 border-white/10 text-white">
+              <SelectTrigger className="w-36 bg-secondary border-border text-foreground">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent className="bg-slate-700 border-white/10 text-white">
-                <SelectItem value="table" className="text-white focus:bg-slate-600 focus:text-white">Table view</SelectItem>
-                <SelectItem value="kanban" className="text-white focus:bg-slate-600 focus:text-white">Kanban view</SelectItem>
+              <SelectContent className="bg-secondary border-border text-foreground">
+                <SelectItem value="table" className="text-foreground focus:bg-accent focus:text-accent-foreground">Table view</SelectItem>
+                <SelectItem value="kanban" className="text-foreground focus:bg-accent focus:text-accent-foreground">Kanban view</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -131,11 +131,11 @@ export default function SettingsPage() {
       </section>
 
       <section className="mt-6">
-        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
           Editor
         </h2>
-        <div className="bg-slate-800 rounded-lg px-4 py-3">
-          <label className="text-sm text-white block mb-1">Editor command</label>
+        <div className="bg-card rounded-lg px-4 py-3">
+          <label className="text-sm text-foreground block mb-1">Editor command</label>
           <p className="text-xs text-muted-foreground mb-2">
             Command used to open the project directory (e.g. <code>code</code>, <code>cursor</code>, <code>zed</code>). Leave blank to use the OS default.
           </p>
@@ -144,20 +144,20 @@ export default function SettingsPage() {
             value={editorCommand}
             onChange={(e) => handleEditorCommandChange(e.target.value)}
             placeholder="code"
-            className="w-full bg-slate-900 text-sm text-white rounded px-3 py-1.5 border border-border focus:outline-none focus:border-amber-500"
+            className="w-full bg-background text-sm text-foreground rounded px-3 py-1.5 border border-border focus:outline-none focus:border-amber-500"
           />
         </div>
       </section>
 
       <section className="mt-8">
-        <h2 className="text-sm font-semibold text-slate-400 uppercase tracking-wide mb-3">
+        <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide mb-3">
           Session Summaries
         </h2>
-        <div className="bg-slate-800 rounded-lg px-4 py-4">
+        <div className="bg-card rounded-lg px-4 py-4">
           <div className="flex items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-white">Use Claude CLI for summaries</p>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-sm text-foreground">Use Claude CLI for summaries</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
                 When enabled, "Generate AI Summary" calls the{" "}
                 <code className="font-mono text-xs">claude</code> CLI instead of heuristics.
                 Requires claude CLI to be installed.

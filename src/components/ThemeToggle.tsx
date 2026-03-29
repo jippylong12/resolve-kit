@@ -9,7 +9,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      className="flex items-center gap-2 min-h-[44px] w-full rounded-md px-3 text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+      className="flex items-center gap-2 min-h-[44px] w-full rounded-md px-3 text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
       aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
     >
       {theme === "dark" ? <Sun size={18} className="shrink-0" /> : <Moon size={18} className="shrink-0" />}

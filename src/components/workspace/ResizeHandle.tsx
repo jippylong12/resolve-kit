@@ -3,6 +3,6 @@ import { Separator } from "react-resizable-panels";
 
 export function ResizeHandle() {
   return (
-    <Separator className="w-1.5 bg-white/10 hover:bg-amber-500/60 transition-colors cursor-col-resize" />
+    <Separator className="w-1.5 bg-border hover:bg-amber-500/60 transition-colors cursor-col-resize" />
   );
 }

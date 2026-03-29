@@ -35,7 +35,7 @@ export function IssueMarkdown({ body, className }: IssueMarkdownProps) {
               </SyntaxHighlighter>
             ) : (
               <code
-                className="bg-[#1F2937] text-amber-400 rounded px-1.5 py-0.5 text-[13px] font-mono"
+                className="bg-muted text-amber-400 rounded px-1.5 py-0.5 text-[13px] font-mono"
                 {...props}
               >
                 {children}
@@ -56,7 +56,7 @@ export function IssueMarkdown({ body, className }: IssueMarkdownProps) {
           },
           blockquote({ children }) {
             return (
-              <blockquote className="border-l-4 border-amber-500/30 pl-4 text-[#6B7280] italic">
+              <blockquote className="border-l-4 border-amber-500/30 pl-4 text-muted-foreground italic">
                 {children}
               </blockquote>
             );

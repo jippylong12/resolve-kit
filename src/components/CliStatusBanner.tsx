@@ -14,7 +14,7 @@ export function CliStatusBanner() {
 
   if (loading) {
     return (
-      <div className="px-4 py-2 text-sm text-slate-400 bg-slate-800 border-b border-white/5">
+      <div className="px-4 py-2 text-sm text-muted-foreground bg-card border-b border-border">
         Checking CLI status...
       </div>
     );
@@ -39,14 +39,14 @@ export function CliStatusBanner() {
               href="https://cli.github.com/"
               target="_blank"
               rel="noreferrer"
-              className="underline hover:text-white"
+              className="underline hover:text-foreground"
             >
               View install guide
             </a>
           </span>
           <button
             onClick={dismissGhBanner}
-            className="text-amber-400 hover:text-white transition-colors"
+            className="text-amber-400 hover:text-foreground transition-colors"
             aria-label="Dismiss GitHub CLI warning"
           >
             <X size={16} />
@@ -56,15 +56,15 @@ export function CliStatusBanner() {
       {showClaudeBanner && (
         <div
           role="alert"
-          className="flex items-center gap-3 px-4 py-3 bg-slate-700 border-b border-white/5"
+          className="flex items-center gap-3 px-4 py-3 bg-secondary border-b border-border"
         >
-          <Info size={16} className="text-slate-400 shrink-0" />
-          <span className="text-sm text-slate-300 flex-1">
+          <Info size={16} className="text-muted-foreground shrink-0" />
+          <span className="text-sm text-muted-foreground flex-1">
             Claude CLI not found — optional, enables AI-powered session summaries.
           </span>
           <button
             onClick={dismissClaudeBanner}
-            className="text-slate-400 hover:text-white transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors"
             aria-label="Dismiss Claude CLI notice"
           >
             <X size={16} />

@@ -27,7 +27,7 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
         {/* Issue header */}
         <div className="mb-6">
           <div className="flex items-center gap-3 mb-2">
-            <span className="text-xs text-[#6B7280]">#{issue.number}</span>
+            <span className="text-xs text-muted-foreground">#{issue.number}</span>
             <Badge
               variant="outline"
               className="text-xs"
@@ -43,13 +43,13 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
               href={issue.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs text-[#6B7280] hover:text-amber-500 flex items-center gap-1 ml-auto"
+              className="text-xs text-muted-foreground hover:text-amber-500 flex items-center gap-1 ml-auto"
             >
               View on GitHub <ExternalLink className="h-3 w-3" />
             </a>
           </div>
           <h1 className="text-[20px] font-semibold leading-[1.2] mb-2">{issue.title}</h1>
-          <p className="text-xs text-[#6B7280]">
+          <p className="text-xs text-muted-foreground">
             Opened by {issue.author_login ?? "unknown"} · {relativeTime(issue.created_at)}
             {issue.updated_at !== issue.created_at && ` · Updated ${relativeTime(issue.updated_at)}`}
           </p>
@@ -62,7 +62,7 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
           {issue.body ? (
             <IssueMarkdown body={issue.body} />
           ) : (
-            <p className="text-sm text-[#6B7280] italic">No description provided.</p>
+            <p className="text-sm text-muted-foreground italic">No description provided.</p>
           )}
         </div>
 
@@ -81,7 +81,7 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
       <div className="w-60 shrink-0 border-l border-border overflow-y-auto py-6 px-4 space-y-4">
         {/* Labels */}
         <div>
-          <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wide mb-2">Labels</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Labels</p>
           {labels.length > 0 ? (
             <div className="flex flex-wrap gap-1.5">
               {labels.map((label) => (
@@ -100,7 +100,7 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#6B7280]">None yet</p>
+            <p className="text-xs text-muted-foreground">None yet</p>
           )}
         </div>
 
@@ -108,7 +108,7 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
 
         {/* Assignees */}
         <div>
-          <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wide mb-2">Assignees</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Assignees</p>
           {assignees.length > 0 ? (
             <div className="space-y-1.5">
               {assignees.map((a) => (
@@ -124,7 +124,7 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[#6B7280]">Unassigned</p>
+            <p className="text-xs text-muted-foreground">Unassigned</p>
           )}
         </div>
 
@@ -132,11 +132,11 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
 
         {/* Milestone */}
         <div>
-          <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wide mb-2">Milestone</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Milestone</p>
           {issue.milestone_title ? (
             <p className="text-xs">{issue.milestone_title}</p>
           ) : (
-            <p className="text-xs text-[#6B7280]">No milestone</p>
+            <p className="text-xs text-muted-foreground">No milestone</p>
           )}
         </div>
 
@@ -144,9 +144,9 @@ export function IssueDetail({ issue, comments, commentsLoading, projectId }: Iss
 
         {/* Linked PRs — placeholder section for Phase 5 */}
         <div>
-          <p className="text-xs font-semibold text-[#6B7280] uppercase tracking-wide mb-2">Linked PRs</p>
+          <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">Linked PRs</p>
           <LinkedPRBadges prs={[]} />
-          <p className="text-xs text-[#6B7280]">No linked PRs</p>
+          <p className="text-xs text-muted-foreground">No linked PRs</p>
         </div>
       </div>
     </div>

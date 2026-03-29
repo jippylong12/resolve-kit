@@ -62,7 +62,7 @@ export function ProjectCard({ project, onRemove }: ProjectCardProps) {
   return (
     <>
       <Card
-        className="cursor-pointer border border-border bg-[#1F2937] hover:border-amber-500/50 transition-colors duration-150 min-h-[160px] relative"
+        className="cursor-pointer border border-border bg-card hover:border-amber-500/50 transition-colors duration-150 min-h-[160px] relative"
         onClick={() => navigate(`/projects/${project.id}/issues`)}
       >
         <CardHeader className="pb-2">
@@ -104,13 +104,13 @@ export function ProjectCard({ project, onRemove }: ProjectCardProps) {
             </div>
           </div>
           {project.description && (
-            <p className="text-sm text-[#6B7280] line-clamp-2 mt-1">
+            <p className="text-sm text-muted-foreground line-clamp-2 mt-1">
               {project.description}
             </p>
           )}
         </CardHeader>
         <CardContent className="pt-0">
-          <div className="flex items-center gap-4 text-xs text-[#6B7280] mb-3">
+          <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
             <span>Issues: {project.open_issue_count}</span>
             <span>PRs: {project.pr_count}</span>
             {project.last_activity && (

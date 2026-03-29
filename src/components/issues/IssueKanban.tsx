@@ -34,13 +34,13 @@ function KanbanCard({ issue, projectId }: { issue: IssueRow; projectId: string }
       style={style}
       {...attributes}
       {...listeners}
-      className="bg-[#1F2937] border border-border rounded-md p-2 cursor-pointer hover:border-amber-500/30 transition-colors"
+      className="bg-card border border-border rounded-md p-2 cursor-pointer hover:border-amber-500/30 transition-colors"
       onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}`)}
     >
       <p className="text-sm font-semibold mb-1 line-clamp-2">{issue.title}</p>
       <div className="flex items-center justify-between">
-        <span className="text-xs text-[#6B7280]">#{issue.number}</span>
-        <span className="text-xs text-[#6B7280]">{relativeTime(issue.updated_at)}</span>
+        <span className="text-xs text-muted-foreground">#{issue.number}</span>
+        <span className="text-xs text-muted-foreground">{relativeTime(issue.updated_at)}</span>
       </div>
       {labels.length > 0 && (
         <div className="flex flex-wrap gap-1 mt-1.5">
@@ -108,7 +108,7 @@ export function IssueKanban({ issues, projectId }: IssueKanbanProps) {
                     <KanbanCard key={issue.id} issue={issue} projectId={projectId} />
                   ))}
                   {column.issues.length === 0 && (
-                    <p className="text-xs text-[#6B7280] text-center py-8">No issues</p>
+                    <p className="text-xs text-muted-foreground text-center py-8">No issues</p>
                   )}
                 </div>
               </ScrollArea>
@@ -118,7 +118,7 @@ export function IssueKanban({ issues, projectId }: IssueKanbanProps) {
       </div>
       <DragOverlay>
         {activeIssue && (
-          <div className="bg-[#1F2937] border border-amber-500/50 rounded-md p-2 shadow-xl scale-105 w-[280px]">
+          <div className="bg-card border border-amber-500/50 rounded-md p-2 shadow-xl scale-105 w-[280px]">
             <p className="text-sm font-semibold line-clamp-2">{activeIssue.title}</p>
           </div>
         )}

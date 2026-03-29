@@ -190,7 +190,7 @@ export function IssueFilterBar({
 
       {/* Clear filters */}
       {hasActiveFilters && (
-        <Button variant="ghost" size="sm" className="h-8 gap-1 text-xs text-[#6B7280]" onClick={clearFilters}>
+        <Button variant="ghost" size="sm" className="h-8 gap-1 text-xs text-muted-foreground" onClick={clearFilters}>
           <X className="h-3 w-3" /> Clear
         </Button>
       )}

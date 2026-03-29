@@ -48,7 +48,7 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
 
   if (tabs.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-full gap-4 text-slate-400">
+      <div className="flex flex-col items-center justify-center h-full gap-4 text-muted-foreground">
         <p className="text-sm">No terminal open</p>
         <Button
           variant="secondary"
@@ -64,7 +64,7 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
   return (
     <div className="flex flex-col h-full">
       {/* Tab strip */}
-      <div className="flex items-center gap-1 border-b border-white/10 bg-slate-800 px-2 py-1 shrink-0">
+      <div className="flex items-center gap-1 border-b border-border bg-card px-2 py-1 shrink-0">
         {tabs.map((tab) => (
           <TerminalTab
             key={tab.id}
@@ -78,7 +78,7 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
           data-testid="add-tab-btn"
           aria-label="Add terminal tab"
           onClick={() => addTab(projectPath)}
-          className="p-1 rounded text-slate-400 hover:text-white hover:bg-slate-700/50 transition-colors"
+          className="p-1 rounded text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors"
         >
           <Plus size={14} />
         </button>

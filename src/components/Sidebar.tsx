@@ -13,20 +13,20 @@ export function Sidebar() {
   return (
     <aside
       data-testid="sidebar"
-      className="flex flex-col bg-slate-800 dark:bg-slate-800 border-r border-white/5 transition-all duration-200 ease-in-out shrink-0"
+      className="flex flex-col bg-card border-r border-border transition-all duration-200 ease-in-out shrink-0"
       style={{ width: sidebarCollapsed ? 64 : 240 }}
     >
       {/* Logo / Wordmark */}
       <div className="flex items-center gap-2 px-3 py-4 min-h-[56px]">
         <span className="text-brand font-semibold text-sm shrink-0">RK</span>
         {!sidebarCollapsed && (
-          <span className="text-white font-semibold text-sm truncate">
+          <span className="text-foreground font-semibold text-sm truncate">
             ResolveKit
           </span>
         )}
       </div>
 
-      <Separator className="bg-white/5" />
+      <Separator className="bg-accent" />
 
       {/* Primary nav */}
       <nav className="flex flex-col gap-1 p-2 flex-1">
@@ -41,13 +41,13 @@ export function Sidebar() {
 
       {/* Bottom: Settings + collapse toggle */}
       <div className="p-2 flex flex-col gap-1">
-        <Separator className="bg-white/5 mb-1" />
+        <Separator className="bg-accent mb-1" />
         <NavItem to="/settings" icon={Settings} label="Settings" collapsed={sidebarCollapsed} />
         <ThemeToggle />
         <button
           data-testid="sidebar-toggle"
           onClick={toggleSidebar}
-          className="flex items-center justify-center min-h-[44px] w-full rounded-md text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
+          className="flex items-center justify-center min-h-[44px] w-full rounded-md text-muted-foreground hover:text-foreground hover:bg-accent transition-colors"
           aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {sidebarCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}

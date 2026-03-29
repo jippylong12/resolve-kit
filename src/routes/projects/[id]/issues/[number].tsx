@@ -76,7 +76,7 @@ export default function IssueDetailPage() {
         <Button
           variant="ghost"
           size="sm"
-          className="gap-1.5 text-sm text-[#6B7280] hover:text-foreground"
+          className="gap-1.5 text-sm text-muted-foreground hover:text-foreground"
           onClick={() => navigate(-1)}
         >
           <ArrowLeft className="h-4 w-4" />
@@ -135,17 +135,17 @@ export default function IssueDetailPage() {
         {issueLoading ? (
           <div className="flex gap-6 h-full p-8">
             <div className="flex-1 space-y-4">
-              <div className="h-8 w-3/4 bg-[#1F2937] rounded animate-pulse" />
-              <div className="h-4 w-1/4 bg-[#1F2937] rounded animate-pulse" />
+              <div className="h-8 w-3/4 bg-muted rounded animate-pulse" />
+              <div className="h-4 w-1/4 bg-muted rounded animate-pulse" />
               <div className="space-y-2 mt-6">
                 {[...Array(6)].map((_, i) => (
-                  <div key={i} className="h-4 bg-[#1F2937] rounded animate-pulse" style={{ width: `${70 + (i * 5 % 25)}%` }} />
+                  <div key={i} className="h-4 bg-muted rounded animate-pulse" style={{ width: `${70 + (i * 5 % 25)}%` }} />
                 ))}
               </div>
             </div>
             <div className="w-60 shrink-0 space-y-3">
-              <div className="h-4 w-16 bg-[#1F2937] rounded animate-pulse" />
-              <div className="h-6 w-20 bg-[#1F2937] rounded animate-pulse" />
+              <div className="h-4 w-16 bg-muted rounded animate-pulse" />
+              <div className="h-6 w-20 bg-muted rounded animate-pulse" />
             </div>
           </div>
         ) : error ? (

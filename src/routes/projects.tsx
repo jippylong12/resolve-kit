@@ -47,10 +47,10 @@ export default function ProjectsPage() {
   if (isLoading) {
     return (
       <div className="p-8">
-        <div className="h-6 w-32 bg-[#1F2937] rounded animate-pulse mb-8" />
+        <div className="h-6 w-32 bg-muted rounded animate-pulse mb-8" />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {[...Array(4)].map((_, i) => (
-            <div key={i} className="h-[160px] bg-[#1F2937] rounded-lg animate-pulse" />
+            <div key={i} className="h-[160px] bg-muted rounded-lg animate-pulse" />
           ))}
         </div>
       </div>
@@ -75,7 +75,7 @@ export default function ProjectsPage() {
       {!projects || projects.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-24 gap-4">
           <h2 className="text-xl font-semibold">No projects yet</h2>
-          <p className="text-sm text-[#6B7280]">
+          <p className="text-sm text-muted-foreground">
             Add a GitHub project to start tracking issues.
           </p>
           <Button

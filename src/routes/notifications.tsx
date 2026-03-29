@@ -6,7 +6,7 @@ export default function NotificationsPage() {
 
   return (
     <div>
-      <h1 className="text-xl font-semibold text-white mb-6 px-0">Notifications</h1>
+      <h1 className="text-xl font-semibold text-foreground mb-6 px-0">Notifications</h1>
       <NotificationCenter threads={threads} />
     </div>
   );

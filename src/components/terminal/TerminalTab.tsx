@@ -19,8 +19,8 @@ export function TerminalTab({ tab, isActive, onActivate, onClose }: TerminalTabP
       className={[
         "flex items-center gap-1.5 px-3 py-1 rounded text-sm select-none transition-colors",
         isActive
-          ? "bg-slate-700 text-white"
-          : "text-slate-400 hover:text-white hover:bg-slate-700/50",
+          ? "bg-secondary text-foreground"
+          : "text-muted-foreground hover:text-foreground hover:bg-secondary/50",
       ].join(" ")}
     >
       <span>
@@ -34,7 +34,7 @@ export function TerminalTab({ tab, isActive, onActivate, onClose }: TerminalTabP
           e.stopPropagation();
           onClose();
         }}
-        className="ml-1 text-slate-400 hover:text-white cursor-pointer leading-none"
+        className="ml-1 text-muted-foreground hover:text-foreground cursor-pointer leading-none"
       >
         ×
       </span>

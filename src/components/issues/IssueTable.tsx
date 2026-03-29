@@ -33,7 +33,7 @@ export function IssueTable({ issues, projectId }: IssueTableProps) {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center h-9 px-4 border-b border-border text-xs text-[#6B7280] font-medium shrink-0">
+      <div className="flex items-center h-9 px-4 border-b border-border text-xs text-muted-foreground font-medium shrink-0">
         <div className={COL.number}>#</div>
         <div className={COL.title}>Title</div>
         <div className={COL.labels}>Labels</div>
@@ -60,10 +60,10 @@ export function IssueTable({ issues, projectId }: IssueTableProps) {
                   height: `${virtualRow.size}px`,
                   transform: `translateY(${virtualRow.start}px)`,
                 }}
-                className="flex items-center px-4 border-b border-border hover:bg-[#1F2937] cursor-pointer transition-colors"
+                className="flex items-center px-4 border-b border-border hover:bg-muted cursor-pointer transition-colors"
                 onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}`)}
               >
-                <div className={`${COL.number} text-xs text-[#6B7280]`}>#{issue.number}</div>
+                <div className={`${COL.number} text-xs text-muted-foreground`}>#{issue.number}</div>
                 <div className={`${COL.title} text-sm font-semibold truncate pr-4`}>
                   {issue.title}
                 </div>
@@ -92,15 +92,15 @@ export function IssueTable({ issues, projectId }: IssueTableProps) {
                           {assignees[0].login.slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
-                      <span className="text-xs text-[#6B7280] truncate">
+                      <span className="text-xs text-muted-foreground truncate">
                         @{assignees[0].login}
                       </span>
                     </div>
                   ) : (
-                    <span className="text-xs text-[#6B7280]">—</span>
+                    <span className="text-xs text-muted-foreground">—</span>
                   )}
                 </div>
-                <div className={`${COL.updated} text-xs text-[#6B7280]`}>
+                <div className={`${COL.updated} text-xs text-muted-foreground`}>
                   {relativeTime(issue.updated_at)}
                 </div>
               </div>

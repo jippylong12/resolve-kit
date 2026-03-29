@@ -95,7 +95,7 @@ export default function IssueListPage() {
       <div className="flex items-center justify-between shrink-0">
         <h1 className="text-xl font-semibold">Issues</h1>
         {syncing && (
-          <span className="text-sm text-[#6B7280] flex items-center gap-1.5">
+          <span className="text-sm text-muted-foreground flex items-center gap-1.5">
             <RefreshCw className="h-4 w-4 animate-spin text-amber-500" />
             Syncing...
           </span>
@@ -121,13 +121,13 @@ export default function IssueListPage() {
         {isLoading ? (
           <div className="space-y-2 pt-2">
             {[...Array(8)].map((_, i) => (
-              <div key={i} className="h-11 bg-[#1F2937] rounded animate-pulse" />
+              <div key={i} className="h-11 bg-muted rounded animate-pulse" />
             ))}
           </div>
         ) : issues.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
             <h3 className="text-lg font-semibold">No issues found</h3>
-            <p className="text-sm text-[#6B7280]">
+            <p className="text-sm text-muted-foreground">
               {Object.values(effectiveFilters).some(Boolean)
                 ? "No issues match your filters. Try adjusting them."
                 : "This project has no open issues."}

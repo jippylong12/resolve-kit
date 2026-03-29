@@ -52,18 +52,18 @@ export function KeyboardShortcutOverlay() {
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent className="max-w-md bg-slate-800 border-white/10 text-white">
+      <DialogContent className="max-w-md bg-card border-border text-foreground">
         <DialogHeader>
-          <DialogTitle className="text-white">Keyboard Shortcuts</DialogTitle>
+          <DialogTitle className="text-foreground">Keyboard Shortcuts</DialogTitle>
         </DialogHeader>
         <div className="mt-2 space-y-5">
           {SHORTCUT_SECTIONS.map((section) => (
             <div key={section.title}>
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide mb-2">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">
                 {section.title}
               </p>
               <table className="w-full text-sm">
-                <tbody className="divide-y divide-white/5">
+                <tbody className="divide-y divide-border">
                   {section.shortcuts.map((row) => (
                     <tr key={row.description} className="py-2">
                       <td className="py-2 pr-4">
@@ -78,7 +78,7 @@ export function KeyboardShortcutOverlay() {
                           ))}
                         </div>
                       </td>
-                      <td className="py-2 text-slate-300">{row.description}</td>
+                      <td className="py-2 text-muted-foreground">{row.description}</td>
                     </tr>
                   ))}
                 </tbody>

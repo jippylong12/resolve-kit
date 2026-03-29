@@ -10,7 +10,7 @@ export default function Layout() {
   useNotifications(); // polls every 60s, fires OS notifications, syncs store
 
   return (
-    <div className="flex h-full bg-slate-900 dark:bg-slate-900">
+    <div className="flex h-full bg-background">
       <Sidebar />
       <div className="flex-1 flex flex-col overflow-hidden">
         <CliStatusBanner />
