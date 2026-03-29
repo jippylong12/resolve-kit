@@ -13,7 +13,7 @@ export function Sidebar() {
   return (
     <aside
       data-testid="sidebar"
-      className="flex flex-col bg-card border-r border-border transition-all duration-200 ease-in-out shrink-0"
+      className="flex flex-col bg-secondary border-r border-border transition-all duration-200 ease-in-out shrink-0"
       style={{ width: sidebarCollapsed ? 64 : 240 }}
     >
       {/* Logo / Wordmark */}

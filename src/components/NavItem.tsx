@@ -18,19 +18,25 @@ export function NavItem({ to, icon: Icon, label, collapsed }: NavItemProps) {
             to={to}
             className={({ isActive }) =>
               [
-                "flex items-center gap-2 px-3 rounded-md transition-colors min-h-[44px]",
-                "text-muted-foreground hover:text-foreground hover:bg-accent",
+                "relative flex items-center gap-2 px-3 rounded-md transition-colors min-h-[44px]",
                 isActive
-                  ? "text-foreground border-l-2 border-brand bg-amber-500/10 pl-[10px]"
-                  : "border-l-2 border-transparent",
+                  ? "text-foreground bg-amber-500/10"
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted",
               ].join(" ")
             }
           >
-            <Icon size={20} className="shrink-0" />
-            {!collapsed && (
-              <span className="text-sm font-normal truncate transition-opacity duration-150">
-                {label}
-              </span>
+            {({ isActive }) => (
+              <>
+                {isActive && (
+                  <span className="absolute left-0 top-2 bottom-2 w-0.5 rounded-full bg-amber-500" />
+                )}
+                <Icon size={20} className="shrink-0" />
+                {!collapsed && (
+                  <span className="text-sm font-normal truncate transition-opacity duration-150">
+                    {label}
+                  </span>
+                )}
+              </>
             )}
           </NavLink>
         </TooltipTrigger>
