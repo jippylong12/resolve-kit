@@ -34,7 +34,7 @@ import { useTerminalStore } from "../../../stores/terminal.store";
 import { TerminalPanel } from "../TerminalPanel";
 
 function setStoreState(state: Parameters<typeof createMockStore>[0]) {
-  (useTerminalStore as ReturnType<typeof vi.fn>).mockImplementation(
+  (useTerminalStore as unknown as ReturnType<typeof vi.fn>).mockImplementation(
     (selector: (s: ReturnType<typeof createMockStore>) => unknown) =>
       selector(createMockStore(state))
   );

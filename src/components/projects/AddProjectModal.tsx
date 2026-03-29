@@ -10,6 +10,7 @@ import {
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { commands } from "@/bindings";
+import { unwrap } from "@/lib/utils-result";
 import type { RepoInfo, SyncMode } from "@/types/github";
 
 interface AddProjectModalProps {
@@ -37,7 +38,7 @@ export function AddProjectModal({ open, onOpenChange, onSuccess }: AddProjectMod
     setUrlError(null);
     setValidating(true);
     try {
-      const info = await commands.validateRepo(value);
+      const info = unwrap(await commands.validateRepo(value));
       setRepoInfo(info);
     } catch (_err) {
       setUrlError("Could not reach this repository — check the URL and your connection");
@@ -51,7 +52,7 @@ export function AddProjectModal({ open, onOpenChange, onSuccess }: AddProjectMod
     if (!repoInfo) return;
     setSubmitting(true);
     try {
-      const id = await commands.addProject(repoInfo, mode);
+      const id = unwrap(await commands.addProject(repoInfo, mode));
       toast.success("Project added — syncing issues in background");
       onOpenChange(false);
       onSuccess(id);

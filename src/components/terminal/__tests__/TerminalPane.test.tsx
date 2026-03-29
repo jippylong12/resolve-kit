@@ -69,7 +69,7 @@ describe("TerminalPane", () => {
     mockTerminal = makeMockTerminal();
     mockPty = makeMockPty();
 
-    (Terminal as ReturnType<typeof vi.fn>).mockImplementation(function (this: unknown) {
+    (Terminal as unknown as ReturnType<typeof vi.fn>).mockImplementation(function (this: unknown) {
       return mockTerminal;
     });
     (spawn as ReturnType<typeof vi.fn>).mockReturnValue(mockPty);
@@ -119,7 +119,7 @@ describe("TerminalPane", () => {
         <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
       );
     });
-    expect(fitAddonInstance?.fit).toHaveBeenCalled();
+    expect((fitAddonInstance as { fit: ReturnType<typeof vi.fn> } | null)?.fit).toHaveBeenCalled();
   });
 
   it("wires pty.onData to terminal.write", async () => {

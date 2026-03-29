@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Panel, Group as PanelGroup } from "react-resizable-panels";
 import { commands } from "@/bindings";
+import { unwrap, unwrapOr } from "@/lib/utils-result";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { TerminalPanel } from "@/components/terminal/TerminalPanel";
 import { ActionBar } from "./ActionBar";
@@ -23,13 +24,13 @@ export function FocusWorkspace({
 }: FocusWorkspaceProps) {
   const { data: issue } = useQuery({
     queryKey: ["issue", projectId, issueNumber],
-    queryFn: () => commands.getIssue(projectId, issueNumber),
+    queryFn: async () => unwrap(await commands.getIssue(projectId, issueNumber)),
     staleTime: 60_000,
   });
 
   const { data: comments = [], isLoading: commentsLoading } = useQuery({
     queryKey: ["comments", projectId, issueNumber],
-    queryFn: () => commands.getComments(projectId, issueNumber),
+    queryFn: async () => unwrapOr(await commands.getComments(projectId, issueNumber), []),
     staleTime: 30_000,
   });
 

@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { commands } from "@/bindings";
+import { unwrapOr } from "@/lib/utils-result";
 import { useProjectsStore } from "@/stores/projects.store";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { AddProjectModal } from "@/components/projects/AddProjectModal";
@@ -14,7 +15,7 @@ export default function ProjectsPage() {
 
   const { data, isLoading } = useQuery({
     queryKey: ["projects"],
-    queryFn: () => commands.listProjects(),
+    queryFn: async () => unwrapOr(await commands.listProjects(), []),
     staleTime: 30_000,
   });
 

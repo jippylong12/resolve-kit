@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { commands } from "@/bindings";
 import type { VelocityPoint, LabelStat, TimeToCloseStat, PersonalStats } from "@/bindings";
+import { unwrap, unwrapOr } from "@/lib/utils-result";
 import type { ProjectRow } from "@/types/github";
 import { useAnalyticsStore } from "@/stores/analytics.store";
 import { VelocityChart } from "@/components/analytics/VelocityChart";
@@ -21,7 +22,8 @@ export default function AnalyticsPage() {
 
   // Load projects
   useEffect(() => {
-    commands.listProjects().then((rows) => {
+    commands.listProjects().then((result) => {
+      const rows = unwrapOr(result, []);
       setProjects(rows);
       if (rows.length > 0 && !selectedProjectId) {
         setSelectedProjectId(rows[0].id);
@@ -31,16 +33,16 @@ export default function AnalyticsPage() {
 
   // Load personal stats
   useEffect(() => {
-    commands.getPersonalStats().then(setPersonalStats).catch(() => {});
+    commands.getPersonalStats().then((r) => setPersonalStats(unwrap(r))).catch(() => {});
   }, []);
 
   // Load per-project analytics when project or time range changes
   useEffect(() => {
     if (!selectedProjectId) return;
     const days = parseInt(timeRange);
-    commands.getVelocity(selectedProjectId, days).then(setVelocity).catch(() => {});
-    commands.getLabelDistribution(selectedProjectId).then(setLabelDist).catch(() => {});
-    commands.getTimeToClose(selectedProjectId).then(setTimeToClose).catch(() => {});
+    commands.getVelocity(selectedProjectId, days).then((r) => setVelocity(unwrapOr(r, []))).catch(() => {});
+    commands.getLabelDistribution(selectedProjectId).then((r) => setLabelDist(unwrapOr(r, []))).catch(() => {});
+    commands.getTimeToClose(selectedProjectId).then((r) => setTimeToClose(unwrap(r))).catch(() => {});
   }, [selectedProjectId, timeRange]);
 
   return (

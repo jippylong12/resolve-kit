@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import { renderHook, waitFor } from "@testing-library/react";
 import { useNotifications } from "@/hooks/useNotifications";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -31,20 +31,20 @@ describe("useNotifications", () => {
   });
 
   it("calls sendNotification for mention threads", async () => {
-    (commands.listNotifications as any).mockResolvedValue([mentionThread]);
-    const { result } = renderHook(() => useNotifications(), { wrapper: makeWrapper() });
+    (commands.listNotifications as any).mockResolvedValue({ status: "ok", data: [mentionThread] });
+    renderHook(() => useNotifications(), { wrapper: makeWrapper() });
     await waitFor(() => expect(sendNotification).toHaveBeenCalledTimes(1));
   });
 
   it("does not call sendNotification for subscribed threads", async () => {
-    (commands.listNotifications as any).mockResolvedValue([subscribedThread]);
+    (commands.listNotifications as any).mockResolvedValue({ status: "ok", data: [subscribedThread] });
     renderHook(() => useNotifications(), { wrapper: makeWrapper() });
-    await waitFor(() => result => result !== undefined, { timeout: 500 }).catch(() => {});
+    await waitFor(() => {}, { timeout: 500 }).catch(() => {});
     expect(sendNotification).not.toHaveBeenCalled();
   });
 
   it("does not fire sendNotification twice for the same thread ID", async () => {
-    (commands.listNotifications as any).mockResolvedValue([mentionThread]);
+    (commands.listNotifications as any).mockResolvedValue({ status: "ok", data: [mentionThread] });
     const { rerender } = renderHook(() => useNotifications(), { wrapper: makeWrapper() });
     await waitFor(() => expect(sendNotification).toHaveBeenCalledTimes(1));
     rerender();

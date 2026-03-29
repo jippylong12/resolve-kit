@@ -63,9 +63,9 @@ export function TerminalPane({ tabId, projectPath, isActive }: TerminalPaneProps
       });
 
       // Wire PTY → terminal
-      pty.onData((data: string) => {
-        term.write(data);
-        appendChunk(data); // feed capture buffer
+      pty.onData((data: unknown) => {
+        term.write(data as string);
+        appendChunk(data as string); // feed capture buffer
       });
 
       pty.onExit(() => {

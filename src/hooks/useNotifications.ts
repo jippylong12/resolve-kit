@@ -6,6 +6,8 @@ import {
   sendNotification,
 } from "@tauri-apps/plugin-notification";
 import { commands } from "@/bindings";
+import type { NotificationThread } from "@/bindings";
+import { unwrapOr } from "@/lib/utils-result";
 import { useNotificationsStore } from "@/stores/notifications.store";
 
 export function useNotifications() {
@@ -13,9 +15,9 @@ export function useNotifications() {
   const permissionChecked = useRef(false);
   const setThreads = useNotificationsStore((s) => s.setThreads);
 
-  const { data: threads = [] } = useQuery({
+  const { data: threads = [] } = useQuery<NotificationThread[]>({
     queryKey: ["notifications"],
-    queryFn: () => commands.listNotifications(),
+    queryFn: async () => unwrapOr(await commands.listNotifications(), []),
     refetchInterval: 60_000,
     staleTime: 55_000,
   });

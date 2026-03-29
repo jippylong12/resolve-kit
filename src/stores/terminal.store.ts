@@ -24,7 +24,8 @@ function detectShellName(): string {
     const shellPath =
       (window as { process?: { env?: { SHELL?: string } } })?.process?.env
         ?.SHELL ?? "";
-    if (shellPath) return shellPath.split("/").at(-1) ?? "shell";
+    const parts = shellPath.split("/");
+    if (shellPath) return parts[parts.length - 1] ?? "shell";
   } catch {
     // ignore
   }
@@ -51,7 +52,7 @@ export const useTerminalStore = create<TerminalStore>((set, get) => ({
     const { tabs, activeTabId } = get();
     const remaining = tabs.filter((t) => t.id !== tabId);
     const newActive =
-      activeTabId === tabId ? (remaining.at(-1)?.id ?? null) : activeTabId;
+      activeTabId === tabId ? (remaining[remaining.length - 1]?.id ?? null) : activeTabId;
     set({ tabs: remaining, activeTabId: newActive });
   },
   setActiveTab: (tabId: string) => set({ activeTabId: tabId }),

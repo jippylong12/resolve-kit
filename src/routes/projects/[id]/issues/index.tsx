@@ -4,6 +4,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { commands } from "@/bindings";
+import type { IssueRow, LabelRow, MilestoneRow, IssueFilters as BindingIssueFilters } from "@/bindings";
+import { unwrapOr } from "@/lib/utils-result";
 import { useIssuesStore } from "@/stores/issues.store";
 import { useProjectsStore } from "@/stores/projects.store";
 import { IssueTable } from "@/components/issues/IssueTable";
@@ -22,11 +24,11 @@ export default function IssueListPage() {
   // Debounced keyword for SQL filter (300ms)
   const debouncedKeyword = useDebounce(filters.keyword ?? "", 300);
 
-  const effectiveFilters = { ...filters, keyword: debouncedKeyword || undefined };
+  const effectiveFilters = { ...filters, keyword: debouncedKeyword || null } as BindingIssueFilters;
 
   const { data: issues = [], isLoading } = useQuery({
     queryKey: ["issues", projectId, effectiveFilters],
-    queryFn: () => commands.listIssues(projectId!, effectiveFilters),
+    queryFn: async () => unwrapOr(await commands.listIssues(projectId!, effectiveFilters), []) as IssueRow[],
     enabled: !!projectId,
     staleTime: 60_000,
     refetchOnWindowFocus: false,
@@ -34,14 +36,14 @@ export default function IssueListPage() {
 
   const { data: labels = [] } = useQuery({
     queryKey: ["labels", projectId],
-    queryFn: () => commands.getLabels(projectId!),
+    queryFn: async () => unwrapOr(await commands.getLabels(projectId!), []) as LabelRow[],
     enabled: !!projectId,
     staleTime: 300_000,
   });
 
   const { data: milestones = [] } = useQuery({
     queryKey: ["milestones", projectId],
-    queryFn: () => commands.getMilestones(projectId!),
+    queryFn: async () => unwrapOr(await commands.getMilestones(projectId!), []) as MilestoneRow[],
     enabled: !!projectId,
     staleTime: 300_000,
   });

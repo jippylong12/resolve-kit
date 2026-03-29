@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Focus } from "lucide-react";
 import { commands } from "@/bindings";
+import { unwrap, unwrapOr } from "@/lib/utils-result";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { SessionHistoryPanel } from "@/components/sessions";
 import { useSessionStore } from "@/stores/session.store";
@@ -16,14 +17,14 @@ export default function IssueDetailPage() {
 
   const { data: issue, isLoading: issueLoading, error } = useQuery({
     queryKey: ["issue", projectId, number],
-    queryFn: () => commands.getIssue(projectId!, number),
+    queryFn: async () => unwrap(await commands.getIssue(projectId!, number)),
     enabled: !!projectId && !!number,
     staleTime: 60_000,
   });
 
   const { data: comments = [], isLoading: commentsLoading } = useQuery({
     queryKey: ["comments", projectId, number],
-    queryFn: () => commands.getComments(projectId!, number),
+    queryFn: async () => unwrapOr(await commands.getComments(projectId!, number), []),
     enabled: !!projectId && !!number,
     staleTime: 30_000,
   });
