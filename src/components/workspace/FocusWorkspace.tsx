@@ -160,17 +160,17 @@ export function FocusWorkspace({
     staleTime: 30_000,
   });
 
-  const { data: hasExistingSession } = useQuery({
-    queryKey: ["claude-session", projectId, issueNumber],
-    queryFn: async () => {
-      const id = unwrapOr(await commands.getClaudeSession(projectId, issueNumber), null);
-      return !!id;
-    },
-    staleTime: Infinity,
-  });
-
   const handleStartClaude = useCallback(async () => {
     if (!issue) return;
+
+    // Check if we've launched Claude for this specific issue before
+    let hasSession = false;
+    try {
+      const sessionId = unwrapOr(await commands.getClaudeSession(projectId, issueNumber), null);
+      hasSession = !!sessionId;
+    } catch {
+      // ignore
+    }
 
     const contextPrompt = buildContextPrompt(
       issueNumber,
@@ -180,23 +180,21 @@ export function FocusWorkspace({
       repoSlug,
     );
 
-    const resuming = hasExistingSession ?? false;
-    const cmd = buildClaudeCommand(issueNumber, contextPrompt, resuming);
+    const cmd = buildClaudeCommand(issueNumber, contextPrompt, hasSession);
 
-    if (resuming) {
+    if (hasSession) {
       toast.info(`Resuming Claude session for #${issueNumber}`);
     } else {
       // Mark that we've launched Claude for this issue
       try {
         unwrap(await commands.setClaudeSession(projectId, issueNumber, "launched"));
-        queryClient.invalidateQueries({ queryKey: ["claude-session", projectId, issueNumber] });
       } catch {
         // Non-fatal
       }
     }
 
     addTab(projectPath, { initialCommand: cmd, issueNumber });
-  }, [issue, comments, issueNumber, repoSlug, projectPath, projectId, addTab, hasExistingSession, queryClient]);
+  }, [issue, comments, issueNumber, repoSlug, projectPath, projectId, addTab]);
 
   return (
     <div className="flex flex-col h-full">
