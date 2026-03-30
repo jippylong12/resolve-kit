@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, GitBranch, GitPullRequest, ExternalLink, MessageSquare } from "lucide-react";
+import { ArrowLeft, GitBranch, GitPullRequest, ExternalLink, MessageSquare, Bot } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { openPath } from "@tauri-apps/plugin-opener";
@@ -12,9 +12,10 @@ interface ActionBarProps {
   repoSlug: string;
   projectPath: string;
   projectId?: string;
+  onStartClaude?: () => void;
 }
 
-export function ActionBar({ issueNumber, repoSlug, projectPath, projectId }: ActionBarProps) {
+export function ActionBar({ issueNumber, repoSlug, projectPath, projectId, onStartClaude }: ActionBarProps) {
   const navigate = useNavigate();
   const [editorCmd, setEditorCmd] = useState<string | null>(null);
   const [loadingBranch, setLoadingBranch] = useState(false);
@@ -75,6 +76,17 @@ export function ActionBar({ issueNumber, repoSlug, projectPath, projectId }: Act
         Back
       </Button>
       <div className="h-4 w-px bg-border mx-1" />
+      {onStartClaude && (
+        <Button
+          size="sm"
+          className="gap-1.5 text-sm bg-amber-500 hover:bg-amber-600 text-black font-semibold"
+          onClick={onStartClaude}
+          aria-label="Start Claude"
+        >
+          <Bot className="h-4 w-4" />
+          Start Claude
+        </Button>
+      )}
       <Button
         variant="outline"
         size="sm"

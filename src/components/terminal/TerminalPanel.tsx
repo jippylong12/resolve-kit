@@ -92,6 +92,7 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
             tabId={tab.id}
             projectPath={tab.projectPath}
             isActive={tab.id === activeTabId}
+            initialCommand={tab.initialCommand}
           />
         ))}
       </div>

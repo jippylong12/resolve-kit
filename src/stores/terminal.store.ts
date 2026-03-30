@@ -6,12 +6,16 @@ export interface TerminalTab {
   shellName: string;
   cwd: string;
   isAlive: boolean;
+  /** If set, spawn this command instead of a bare shell */
+  initialCommand?: string;
+  /** Issue number this tab is associated with */
+  issueNumber?: number;
 }
 
 interface TerminalStore {
   tabs: TerminalTab[];
   activeTabId: string | null;
-  addTab: (projectPath: string) => string;
+  addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => string;
   closeTab: (tabId: string) => void;
   setActiveTab: (tabId: string) => void;
   markTabDead: (tabId: string) => void;
@@ -35,7 +39,7 @@ function detectShellName(): string {
 export const useTerminalStore = create<TerminalStore>((set, get) => ({
   tabs: [],
   activeTabId: null,
-  addTab: (projectPath: string) => {
+  addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => {
     const id = crypto.randomUUID();
     const shellName = detectShellName();
     const tab: TerminalTab = {
@@ -44,6 +48,8 @@ export const useTerminalStore = create<TerminalStore>((set, get) => ({
       shellName,
       cwd: projectPath,
       isAlive: true,
+      initialCommand: opts?.initialCommand,
+      issueNumber: opts?.issueNumber,
     };
     set((s) => ({ tabs: [...s.tabs, tab], activeTabId: id }));
     return id;

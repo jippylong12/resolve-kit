@@ -12,9 +12,10 @@ interface TerminalPaneProps {
   tabId: string;
   projectPath: string;
   isActive: boolean;
+  initialCommand?: string;
 }
 
-export function TerminalPane({ tabId, projectPath, isActive }: TerminalPaneProps) {
+export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: TerminalPaneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal | null>(null);
   const markTabDead = useTerminalStore((s) => s.markTabDead);
@@ -77,6 +78,13 @@ export function TerminalPane({ tabId, projectPath, isActive }: TerminalPaneProps
       term.onData((data: string) => {
         pty?.write(data);
       });
+
+      // Run initial command if provided (e.g. launching claude with context)
+      if (initialCommand) {
+        setTimeout(() => {
+          pty?.write(initialCommand + "\n");
+        }, 500);
+      }
 
       term.onResize(({ cols, rows }: { cols: number; rows: number }) => {
         pty?.resize(cols, rows);
