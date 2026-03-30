@@ -12,23 +12,13 @@ export interface TerminalTab {
   issueNumber?: number;
 }
 
-export interface PanelRect {
-  top: number;
-  left: number;
-  width: number;
-  height: number;
-}
-
 interface TerminalStore {
   tabs: TerminalTab[];
   activeTabId: string | null;
-  /** Position of the terminal panel area in FocusWorkspace */
-  panelRect: PanelRect | null;
   addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => string;
   closeTab: (tabId: string) => void;
   setActiveTab: (tabId: string) => void;
   markTabDead: (tabId: string) => void;
-  setPanelRect: (rect: PanelRect | null) => void;
 }
 
 function detectShellName(): string {
@@ -49,7 +39,6 @@ function detectShellName(): string {
 export const useTerminalStore = create<TerminalStore>((set, get) => ({
   tabs: [],
   activeTabId: null,
-  panelRect: null,
   addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => {
     const id = crypto.randomUUID();
     const shellName = detectShellName();
@@ -77,5 +66,4 @@ export const useTerminalStore = create<TerminalStore>((set, get) => ({
     set((s) => ({
       tabs: s.tabs.map((t) => (t.id === tabId ? { ...t, isAlive: false } : t)),
     })),
-  setPanelRect: (rect: PanelRect | null) => set({ panelRect: rect }),
 }));

@@ -98,12 +98,19 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
 
     initPty();
 
-    // Debounced resize observer
+    // Resize observer — only fit when dimensions actually change
+    let lastWidth = container.clientWidth;
+    let lastHeight = container.clientHeight;
     resizeObserver = new ResizeObserver(() => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w === lastWidth && h === lastHeight) return;
+      lastWidth = w;
+      lastHeight = h;
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         fitAddon.fit();
-      }, 50);
+      }, 100);
     });
     resizeObserver.observe(container);
 
@@ -122,12 +129,10 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Re-fit when tab becomes active (fixes artifacts from display:none)
+  // Re-fit when switching to this tab
   useEffect(() => {
     if (isActive && fitAddonRef.current) {
-      requestAnimationFrame(() => {
-        fitAddonRef.current?.fit();
-      });
+      requestAnimationFrame(() => fitAddonRef.current?.fit());
     }
   }, [isActive]);
 

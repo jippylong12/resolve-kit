@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Panel, Group as PanelGroup } from "react-resizable-panels";
 import { toast } from "sonner";
@@ -7,7 +7,6 @@ import { unwrap, unwrapOr } from "@/lib/utils-result";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { TerminalPanel } from "@/components/terminal/TerminalPanel";
 import { useTerminalStore } from "@/stores/terminal.store";
-import type { PanelRect } from "@/stores/terminal.store";
 import { ActionBar } from "./ActionBar";
 import { ResizeHandle } from "./ResizeHandle";
 import type { CommentRow } from "@/bindings";
@@ -147,32 +146,7 @@ export function FocusWorkspace({
   repoSlug,
 }: FocusWorkspaceProps) {
   const addTab = useTerminalStore((s) => s.addTab);
-  const setPanelRect = useTerminalStore((s) => s.setPanelRect);
   const queryClient = useQueryClient();
-  const terminalSlotRef = useRef<HTMLDivElement>(null);
-
-  // Measure the terminal slot and report its position so TerminalLayer overlays it
-  useEffect(() => {
-    const el = terminalSlotRef.current;
-    if (!el) return;
-
-    function updateRect() {
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      setPanelRect({ top: r.top, left: r.left, width: r.width, height: r.height });
-    }
-
-    updateRect();
-    const observer = new ResizeObserver(updateRect);
-    observer.observe(el);
-    window.addEventListener("resize", updateRect);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateRect);
-      setPanelRect(null);
-    };
-  }, [setPanelRect]);
 
   const { data: issue } = useQuery({
     queryKey: ["issue", projectId, issueNumber],
@@ -252,11 +226,7 @@ export function FocusWorkspace({
         </Panel>
         <ResizeHandle />
         <Panel defaultSize={50} minSize={20} className="overflow-hidden">
-          <div className="flex flex-col h-full">
-            <TerminalPanel projectPath={projectPath} />
-            {/* TerminalLayer overlays this area with fixed positioning */}
-            <div ref={terminalSlotRef} className="flex-1 min-h-0" />
-          </div>
+          <TerminalPanel projectPath={projectPath} />
         </Panel>
       </PanelGroup>
     </div>

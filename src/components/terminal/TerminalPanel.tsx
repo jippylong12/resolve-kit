@@ -10,15 +10,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { useTerminalStore } from "@/stores/terminal.store";
 import { TerminalTab } from "./TerminalTab";
+import { TerminalPane } from "./TerminalPane";
 
 interface TerminalPanelProps {
   projectPath: string;
 }
 
-/**
- * Tab strip + controls only. Actual terminal panes are rendered by TerminalLayer
- * at the app root level so they survive route changes.
- */
 export function TerminalPanel({ projectPath }: TerminalPanelProps) {
   const tabs = useTerminalStore((s) => s.tabs);
   const activeTabId = useTerminalStore((s) => s.activeTabId);
@@ -50,11 +47,22 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
   }
 
   if (tabs.length === 0) {
-    return null;
+    return (
+      <div className="flex flex-col items-center justify-center h-full gap-4 text-muted-foreground">
+        <p className="text-sm">No terminal open</p>
+        <Button
+          variant="secondary"
+          size="sm"
+          onClick={() => addTab(projectPath)}
+        >
+          Open Terminal
+        </Button>
+      </div>
+    );
   }
 
   return (
-    <>
+    <div className="flex flex-col h-full">
       {/* Tab strip */}
       <div className="flex items-center gap-1 border-b border-border bg-card px-2 py-1 shrink-0">
         {tabs.map((tab) => (
@@ -74,6 +82,19 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
         >
           <Plus size={14} />
         </button>
+      </div>
+
+      {/* Terminal panes */}
+      <div className="flex-1 min-h-0 relative">
+        {tabs.map((tab) => (
+          <TerminalPane
+            key={tab.id}
+            tabId={tab.id}
+            projectPath={tab.projectPath}
+            isActive={tab.id === activeTabId}
+            initialCommand={tab.initialCommand}
+          />
+        ))}
       </div>
 
       {/* Close confirmation dialog */}
@@ -109,6 +130,6 @@ export function TerminalPanel({ projectPath }: TerminalPanelProps) {
           </DialogFooter>
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   );
 }
