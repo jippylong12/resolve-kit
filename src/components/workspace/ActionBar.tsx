@@ -16,7 +16,7 @@ interface ActionBarProps {
   onStartClaude?: () => void;
 }
 
-export function ActionBar({ issueNumber, projectPath, projectId, onStartClaude }: ActionBarProps) {
+export function ActionBar({ projectPath, projectId, onStartClaude }: ActionBarProps) {
   const navigate = useNavigate();
   const [editorCmd, setEditorCmd] = useState("code");
 

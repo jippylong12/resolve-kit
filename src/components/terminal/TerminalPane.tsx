@@ -38,19 +38,18 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
 
     // Wait for the container to have real dimensions before initializing
     function tryInit() {
-      if (isCleanedUp) return;
+      if (isCleanedUp || !container) return;
       if (container.clientWidth < 100 || container.clientHeight < 50) {
         requestAnimationFrame(tryInit);
         return;
       }
-      // Wait one more frame for the layout to fully settle
       requestAnimationFrame(() => {
         if (!isCleanedUp) init();
       });
     }
 
     function init() {
-      if (isCleanedUp) return;
+      if (isCleanedUp || !container) return;
 
       term = new Terminal({
         fontFamily: "JetBrains Mono, monospace",
@@ -66,7 +65,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
 
       term.loadAddon(fitAddon);
       term.loadAddon(webLinksAddon);
-      term.open(container);
+      term.open(container!);
       fitAddon.fit();
 
       termRef.current = term;
@@ -120,11 +119,12 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
       })();
 
       // Resize observer — only fit when dimensions actually change
-      let lastWidth = container.clientWidth;
-      let lastHeight = container.clientHeight;
+      const el = container!;
+      let lastWidth = el.clientWidth;
+      let lastHeight = el.clientHeight;
       resizeObserver = new ResizeObserver(() => {
-        const w = container.clientWidth;
-        const h = container.clientHeight;
+        const w = el.clientWidth;
+        const h = el.clientHeight;
         if (w === lastWidth && h === lastHeight) return;
         if (w < 50 || h < 50) return;
         lastWidth = w;
@@ -134,7 +134,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
           localFitAddon.fit();
         }, 100);
       });
-      resizeObserver.observe(container);
+      resizeObserver.observe(el);
     }
 
     tryInit();

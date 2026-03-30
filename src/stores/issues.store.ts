@@ -35,7 +35,7 @@ async function saveProjectPrefs(projectId: string, prefs: PerProjectPrefs) {
 
 async function getProjectPrefs(projectId: string): Promise<PerProjectPrefs | null> {
   const store = await load("settings.json");
-  return store.get<PerProjectPrefs>(`issuePrefs:${projectId}`);
+  return (await store.get<PerProjectPrefs>(`issuePrefs:${projectId}`)) ?? null;
 }
 
 export const useIssuesStore = create<IssuesState>((set, get) => ({

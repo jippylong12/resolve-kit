@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "resolvekit",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "identifier": "com.marcussalinas.resolvekit",
   "build": {
     "beforeDevCommand": "pnpm dev",
@@ -38,7 +38,7 @@
       "preload": ["sqlite:resolvekit.db"]
     },
     "updater": {
-      "pubkey": "TAURI_SIGNING_PUBLIC_KEY_PLACEHOLDER",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEE4NkJCMTg1M0M1NkY5MEEKUldRSytWWThoYkZycUViOEd1UEZwWnNIbzZ6cGY5VllHZXZaNEpqaXFXZ3VOTy9vem1IaEVsQVEK",
       "endpoints": [
         "https://github.com/marcussalinas/resolvekit/releases/latest/download/latest.json"
       ]
