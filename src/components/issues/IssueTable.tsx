@@ -147,10 +147,8 @@ export function IssueTable({ issues, projectId }: IssueTableProps) {
                 className={`flex items-center px-4 border-b border-border cursor-pointer transition-colors ${
                   isSelected ? "bg-amber-500/10 border-l-2 border-l-amber-500" : "hover:bg-muted"
                 }`}
-                onClick={() => {
-                  setSelectedIndex(virtualRow.index);
-                }}
-                onDoubleClick={() => navigate(`/projects/${projectId}/issues/${issue.number}`)}
+                onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}`)}
+                onMouseEnter={() => setSelectedIndex(virtualRow.index)}
               >
                 <div className={`${COL.number} text-xs text-muted-foreground`}>#{issue.number}</div>
                 <div className={COL.status}>

@@ -18,6 +18,7 @@ interface TerminalPaneProps {
 export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: TerminalPaneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const termRef = useRef<Terminal | null>(null);
+  const fitAddonRef = useRef<FitAddon | null>(null);
   const markTabDead = useTerminalStore((s) => s.markTabDead);
 
   useEffect(() => {
@@ -43,6 +44,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
     fitAddon.fit();
 
     termRef.current = term;
+    fitAddonRef.current = fitAddon;
 
     let pty: ReturnType<typeof spawn> | null = null;
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -66,7 +68,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
       // Wire PTY → terminal
       pty.onData((data: unknown) => {
         term.write(data as string);
-        appendChunk(data as string); // feed capture buffer
+        appendChunk(data as string);
       });
 
       pty.onExit(() => {
@@ -79,7 +81,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
         pty?.write(data);
       });
 
-      // Run initial command if provided (e.g. launching claude with context)
+      // Run initial command if provided
       if (initialCommand) {
         setTimeout(() => {
           pty?.write(initialCommand + "\n");
@@ -98,7 +100,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         fitAddon.fit();
-      }, 200);
+      }, 50);
     });
     resizeObserver.observe(container);
 
@@ -112,9 +114,19 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
       webLinksAddon.dispose();
       term.dispose();
       termRef.current = null;
+      fitAddonRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Re-fit when tab becomes active (fixes artifacts from display:none)
+  useEffect(() => {
+    if (isActive && fitAddonRef.current) {
+      requestAnimationFrame(() => {
+        fitAddonRef.current?.fit();
+      });
+    }
+  }, [isActive]);
 
   return (
     <div

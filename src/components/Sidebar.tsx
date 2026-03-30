@@ -29,7 +29,7 @@ export function Sidebar() {
       <Separator className="bg-accent" />
 
       {/* Primary nav */}
-      <nav className="flex flex-col gap-1 p-2 flex-1">
+      <nav className="flex flex-col gap-2 px-3 py-4 flex-1">
         <NavItem to="/projects" icon={FolderGit2} label="Projects" collapsed={sidebarCollapsed} />
         <NavItem to="/analytics" icon={BarChart2} label="Analytics" collapsed={sidebarCollapsed} />
         <div className="relative">
@@ -40,7 +40,7 @@ export function Sidebar() {
       </nav>
 
       {/* Bottom: Settings + collapse toggle */}
-      <div className="p-2 flex flex-col gap-1">
+      <div className="px-3 py-2 flex flex-col gap-2">
         <Separator className="bg-accent mb-1" />
         <NavItem to="/settings" icon={Settings} label="Settings" collapsed={sidebarCollapsed} />
         <ThemeToggle />

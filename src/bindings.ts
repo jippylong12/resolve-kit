@@ -165,6 +165,28 @@ async setIssueResolution(projectId: string, issueNumber: number, resolution: str
 }
 },
 /**
+ * Store the Claude session ID for an issue so it can be resumed later.
+ */
+async setClaudeSession(projectId: string, issueNumber: number, sessionId: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_claude_session", { projectId, issueNumber, sessionId }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Get the Claude session ID for an issue (if any).
+ */
+async getClaudeSession(projectId: string, issueNumber: number) : Promise<Result<string | null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_claude_session", { projectId, issueNumber }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Create a new work session for the given project + issue and return its ID.
  */
 async startSession(projectId: string, issueId: string) : Promise<Result<string, string>> {

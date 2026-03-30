@@ -431,3 +431,47 @@ pub async fn set_issue_resolution(
 
     Ok(())
 }
+
+/// Store the Claude session ID for an issue so it can be resumed later.
+#[tauri::command]
+#[specta::specta]
+pub async fn set_claude_session(
+    app: AppHandle,
+    project_id: String,
+    issue_number: i32,
+    session_id: String,
+) -> Result<(), String> {
+    let pool = get_pool(&app)?;
+
+    sqlx::query(
+        "UPDATE issues SET claude_session_id = ? WHERE project_id = ? AND number = ?",
+    )
+    .bind(&session_id)
+    .bind(&project_id)
+    .bind(issue_number)
+    .execute(&pool)
+    .await
+    .map(|_| ())
+    .map_err(|e| e.to_string())
+}
+
+/// Get the Claude session ID for an issue (if any).
+#[tauri::command]
+#[specta::specta]
+pub async fn get_claude_session(
+    app: AppHandle,
+    project_id: String,
+    issue_number: i32,
+) -> Result<Option<String>, String> {
+    let pool = get_pool(&app)?;
+
+    sqlx::query_scalar::<_, Option<String>>(
+        "SELECT claude_session_id FROM issues WHERE project_id = ? AND number = ?",
+    )
+    .bind(&project_id)
+    .bind(issue_number)
+    .fetch_optional(&pool)
+    .await
+    .map(|row| row.flatten())
+    .map_err(|e| e.to_string())
+}

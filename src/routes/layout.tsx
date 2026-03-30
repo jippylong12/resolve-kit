@@ -4,6 +4,7 @@ import { CliStatusBanner } from "../components/CliStatusBanner";
 import { useCliStatus } from "../hooks/useCliStatus";
 import { KeyboardShortcutOverlay } from "../components/KeyboardShortcutOverlay";
 import { useNotifications } from "@/hooks/useNotifications";
+import { TerminalLayer } from "@/components/terminal/TerminalLayer";
 
 export default function Layout() {
   useCliStatus(); // Runs CLI detection on every app launch
@@ -19,6 +20,7 @@ export default function Layout() {
         </main>
       </div>
       <KeyboardShortcutOverlay />
+      <TerminalLayer />
     </div>
   );
 }

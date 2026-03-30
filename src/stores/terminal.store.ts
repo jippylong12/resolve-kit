@@ -15,10 +15,13 @@ export interface TerminalTab {
 interface TerminalStore {
   tabs: TerminalTab[];
   activeTabId: string | null;
+  /** DOM element where the active terminal pane should render via portal */
+  portalTarget: HTMLElement | null;
   addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => string;
   closeTab: (tabId: string) => void;
   setActiveTab: (tabId: string) => void;
   markTabDead: (tabId: string) => void;
+  setPortalTarget: (el: HTMLElement | null) => void;
 }
 
 function detectShellName(): string {
@@ -39,6 +42,7 @@ function detectShellName(): string {
 export const useTerminalStore = create<TerminalStore>((set, get) => ({
   tabs: [],
   activeTabId: null,
+  portalTarget: null,
   addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => {
     const id = crypto.randomUUID();
     const shellName = detectShellName();
@@ -66,4 +70,5 @@ export const useTerminalStore = create<TerminalStore>((set, get) => ({
     set((s) => ({
       tabs: s.tabs.map((t) => (t.id === tabId ? { ...t, isAlive: false } : t)),
     })),
+  setPortalTarget: (el: HTMLElement | null) => set({ portalTarget: el }),
 }));

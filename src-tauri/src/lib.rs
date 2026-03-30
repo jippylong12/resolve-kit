@@ -6,7 +6,7 @@ use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
 pub mod commands;
 pub mod models;
 use commands::cli_detect::{detect_claude, detect_gh};
-use commands::issues::{get_comments, get_issue, get_labels, get_milestones, list_issues, post_comment, set_issue_resolution};
+use commands::issues::{get_claude_session, get_comments, get_issue, get_labels, get_milestones, list_issues, post_comment, set_claude_session, set_issue_resolution};
 use commands::projects::{add_project, add_project_from_folder, list_projects, remove_project, sync_issues, validate_repo};
 use commands::sessions::{
     append_session_chunk, end_session, generate_ai_summary,
@@ -55,6 +55,12 @@ pub fn run() {
             sql: include_str!("../migrations/005_issue_resolution.sql"),
             kind: MigrationKind::Up,
         },
+        Migration {
+            version: 6,
+            description: "claude_session",
+            sql: include_str!("../migrations/006_claude_session.sql"),
+            kind: MigrationKind::Up,
+        },
     ];
 
     // Generate TypeScript bindings in debug mode only
@@ -75,6 +81,8 @@ pub fn run() {
             get_milestones,
             post_comment,
             set_issue_resolution,
+            set_claude_session,
+            get_claude_session,
             start_session,
             append_session_chunk,
             end_session,

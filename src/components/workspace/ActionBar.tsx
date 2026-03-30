@@ -1,11 +1,8 @@
-import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { ArrowLeft, GitBranch, GitPullRequest, ExternalLink, MessageSquare, Bot } from "lucide-react";
+import { ArrowLeft, Bot, FolderOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
-import { openPath } from "@tauri-apps/plugin-opener";
-import { load } from "@tauri-apps/plugin-store";
-import { commands } from "@/bindings";
+import { revealItemInDir } from "@tauri-apps/plugin-opener";
 
 interface ActionBarProps {
   issueNumber: number;
@@ -15,48 +12,18 @@ interface ActionBarProps {
   onStartClaude?: () => void;
 }
 
-export function ActionBar({ issueNumber, repoSlug, projectPath, projectId, onStartClaude }: ActionBarProps) {
+export function ActionBar({ issueNumber, projectPath, projectId, onStartClaude }: ActionBarProps) {
   const navigate = useNavigate();
-  const [editorCmd, setEditorCmd] = useState<string | null>(null);
-  const [loadingBranch, setLoadingBranch] = useState(false);
-  const [loadingPr, setLoadingPr] = useState(false);
 
-  useEffect(() => {
-    load("settings.json").then(async (store) => {
-      const cmd = await store.get<string | null>("editorCommand");
-      setEditorCmd(cmd ?? null);
-    });
-  }, []);
-
-  async function handleCreateBranch() {
-    setLoadingBranch(true);
-    try {
-      const branch = await commands.createBranch(issueNumber, repoSlug);
-      toast.success(`Checked out branch: ${branch || "created"}`);
-    } catch (err) {
-      toast.error(`Branch creation failed: ${String(err)}`);
-    } finally {
-      setLoadingBranch(false);
+  async function handleOpenFolder() {
+    if (!projectPath) {
+      toast.error("No local path set for this project");
+      return;
     }
-  }
-
-  async function handleCreatePr() {
-    setLoadingPr(true);
     try {
-      const url = await commands.createPr(repoSlug);
-      toast.success(`PR created: ${url}`);
+      await revealItemInDir(projectPath);
     } catch (err) {
-      toast.error(`PR creation failed: ${String(err)}`);
-    } finally {
-      setLoadingPr(false);
-    }
-  }
-
-  async function handleOpenEditor() {
-    try {
-      await openPath(projectPath, editorCmd ?? undefined);
-    } catch (err) {
-      toast.error(`Failed to open editor: ${String(err)}`);
+      toast.error(`Failed to open folder: ${String(err)}`);
     }
   }
 
@@ -84,50 +51,18 @@ export function ActionBar({ issueNumber, repoSlug, projectPath, projectId, onSta
           aria-label="Start Claude"
         >
           <Bot className="h-4 w-4" />
-          Start Claude
+          Claude
         </Button>
       )}
       <Button
         variant="outline"
         size="sm"
         className="gap-1.5 text-sm"
-        onClick={handleCreateBranch}
-        disabled={loadingBranch}
-        aria-label="Create Branch"
+        onClick={handleOpenFolder}
+        aria-label="Open Folder"
       >
-        <GitBranch className="h-4 w-4" />
-        Create Branch
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-1.5 text-sm"
-        onClick={handleCreatePr}
-        disabled={loadingPr}
-        aria-label="Create PR"
-      >
-        <GitPullRequest className="h-4 w-4" />
-        Create PR
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-1.5 text-sm"
-        onClick={handleOpenEditor}
-        aria-label="Open in Editor"
-      >
-        <ExternalLink className="h-4 w-4" />
-        Open in Editor
-      </Button>
-      <Button
-        variant="outline"
-        size="sm"
-        className="gap-1.5 text-sm"
-        onClick={() => window.dispatchEvent(new CustomEvent("focus-comment-composer"))}
-        aria-label="Comment"
-      >
-        <MessageSquare className="h-4 w-4" />
-        Comment
+        <FolderOpen className="h-4 w-4" />
+        Open Folder
       </Button>
     </div>
   );
