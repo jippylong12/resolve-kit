@@ -35,7 +35,7 @@ export function ActionBar({ issueNumber, projectPath, projectId, onStartClaude }
         className="gap-1.5 text-muted-foreground hover:text-foreground mr-2"
         onClick={() =>
           projectId
-            ? navigate(`/projects/${projectId}/issues/${issueNumber}`)
+            ? navigate(`/projects/${projectId}/issues`)
             : navigate(-1)
         }
       >

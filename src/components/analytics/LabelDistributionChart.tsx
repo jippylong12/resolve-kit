@@ -35,7 +35,7 @@ export function LabelDistributionChart({ data }: LabelDistributionChartProps) {
         <Tooltip />
         <Bar dataKey="issue_count" name="Issues" radius={[0, 4, 4, 0]}>
           {data.map((entry, i) => (
-            <Cell key={i} fill={`#${entry.color}`} />
+            <Cell key={i} fill={entry.color.startsWith("#") ? entry.color : `#${entry.color}`} />
           ))}
         </Bar>
       </BarChart>

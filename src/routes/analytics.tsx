@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { commands } from "@/bindings";
-import type { VelocityPoint, LabelStat, TimeToCloseStat, PersonalStats } from "@/bindings";
+import type { VelocityPoint, LabelStat, TimeToCloseStat, PersonalStats, ResolutionStats } from "@/bindings";
 import { unwrap, unwrapOr } from "@/lib/utils-result";
 import type { ProjectRow } from "@/types/github";
 import { useAnalyticsStore } from "@/stores/analytics.store";
@@ -19,6 +19,8 @@ export default function AnalyticsPage() {
   const [labelDist, setLabelDist] = useState<LabelStat[]>([]);
   const [timeToClose, setTimeToClose] = useState<TimeToCloseStat | null>(null);
   const [personalStats, setPersonalStats] = useState<PersonalStats | null>(null);
+  const [resolutionStats, setResolutionStats] = useState<ResolutionStats | null>(null);
+  const [globalResolution, setGlobalResolution] = useState<ResolutionStats | null>(null);
 
   // Load projects
   useEffect(() => {
@@ -31,9 +33,10 @@ export default function AnalyticsPage() {
     }).catch(() => {});
   }, []);
 
-  // Load personal stats
+  // Load personal stats + global resolution stats
   useEffect(() => {
     commands.getPersonalStats().then((r) => setPersonalStats(unwrap(r))).catch(() => {});
+    commands.getResolutionStats("").then((r) => setGlobalResolution(unwrap(r))).catch(() => {});
   }, []);
 
   // Load per-project analytics when project or time range changes
@@ -43,13 +46,42 @@ export default function AnalyticsPage() {
     commands.getVelocity(selectedProjectId, days).then((r) => setVelocity(unwrapOr(r, []))).catch(() => {});
     commands.getLabelDistribution(selectedProjectId).then((r) => setLabelDist(unwrapOr(r, []))).catch(() => {});
     commands.getTimeToClose(selectedProjectId).then((r) => setTimeToClose(unwrap(r))).catch(() => {});
+    commands.getResolutionStats(selectedProjectId).then((r) => setResolutionStats(unwrap(r))).catch(() => {});
   }, [selectedProjectId, timeRange]);
 
   return (
     <div className="flex flex-col gap-6">
       <h1 className="text-xl font-semibold text-foreground">Analytics</h1>
 
-      {/* Personal stats cards row */}
+      {/* Global stats cards */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <StatCard
+          label="Total Issues"
+          value={globalResolution?.total_issues ?? "—"}
+        />
+        <StatCard
+          label="Open"
+          value={globalResolution?.open ?? "—"}
+        />
+        <StatCard
+          label="In Progress"
+          value={globalResolution?.in_progress ?? "—"}
+        />
+        <StatCard
+          label="Completed"
+          value={globalResolution?.complete ?? "—"}
+        />
+        <StatCard
+          label="Not Viable"
+          value={globalResolution?.not_viable ?? "—"}
+        />
+        <StatCard
+          label="PRs Created"
+          value={globalResolution?.prs_created ?? "—"}
+        />
+      </div>
+
+      {/* Personal performance */}
       <div className="grid grid-cols-3 gap-4">
         <StatCard
           label="Streak"
@@ -92,6 +124,18 @@ export default function AnalyticsPage() {
             )}
             <TimeRangeSelector value={timeRange} onChange={setTimeRange} />
           </div>
+
+          {/* Per-project resolution breakdown */}
+          {resolutionStats && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+              <StatCard label="Total" value={resolutionStats.total_issues} />
+              <StatCard label="Open" value={resolutionStats.open} />
+              <StatCard label="In Progress" value={resolutionStats.in_progress} />
+              <StatCard label="Completed" value={resolutionStats.complete} />
+              <StatCard label="Not Viable" value={resolutionStats.not_viable} />
+              <StatCard label="PRs Created" value={resolutionStats.prs_created} />
+            </div>
+          )}
 
           <div className="rounded-lg border border-border bg-card p-4">
             <h2 className="text-sm font-medium text-foreground mb-3">Issue Velocity</h2>

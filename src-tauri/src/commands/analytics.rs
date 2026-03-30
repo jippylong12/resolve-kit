@@ -37,6 +37,16 @@ pub struct PersonalStats {
     pub sessions_completed: i32,
 }
 
+#[derive(Debug, Serialize, Clone, specta::Type)]
+pub struct ResolutionStats {
+    pub total_issues: i32,
+    pub open: i32,
+    pub in_progress: i32,
+    pub complete: i32,
+    pub not_viable: i32,
+    pub prs_created: i32,
+}
+
 // ── Commands ───────────────────────────────────────────────────────────────
 
 /// ANAL-01: Issue velocity bucketed by ISO week.
@@ -247,6 +257,71 @@ pub async fn get_personal_stats(app: AppHandle) -> Result<PersonalStats, String>
         streak_days,
         issues_resolved,
         sessions_completed,
+    })
+}
+
+/// Resolution breakdown stats for a project (or all projects if project_id is empty).
+#[tauri::command]
+#[specta::specta]
+pub async fn get_resolution_stats(
+    app: AppHandle,
+    project_id: String,
+) -> Result<ResolutionStats, String> {
+    let pool = get_pool(&app)?;
+
+    let (where_clause, bind_val) = if project_id.is_empty() {
+        ("1=1".to_string(), None)
+    } else {
+        ("project_id = ?".to_string(), Some(project_id))
+    };
+
+    let sql = format!(
+        r#"
+        SELECT
+          COUNT(*) AS total_issues,
+          SUM(CASE WHEN resolution = 'pending' THEN 1 ELSE 0 END) AS open,
+          SUM(CASE WHEN resolution = 'in_progress' THEN 1 ELSE 0 END) AS in_progress,
+          SUM(CASE WHEN resolution = 'complete' THEN 1 ELSE 0 END) AS complete,
+          SUM(CASE WHEN resolution = 'not_viable' THEN 1 ELSE 0 END) AS not_viable
+        FROM issues
+        WHERE {}
+        "#,
+        where_clause
+    );
+
+    let mut q = sqlx::query(&sql);
+    if let Some(ref id) = bind_val {
+        q = q.bind(id);
+    }
+
+    let row = q.fetch_one(&pool).await.map_err(|e| e.to_string())?;
+
+    // Count PRs: branches matching issue-N pattern that have PRs
+    // For now, count issues with claude_session_id + complete resolution as proxy
+    let pr_sql = format!(
+        r#"
+        SELECT COUNT(*) AS cnt
+        FROM issues
+        WHERE resolution = 'complete' AND claude_session_id IS NOT NULL AND {}
+        "#,
+        if bind_val.is_some() { "project_id = ?" } else { "1=1" }
+    );
+
+    let mut pq = sqlx::query(&pr_sql);
+    if let Some(ref id) = bind_val {
+        pq = pq.bind(id);
+    }
+
+    let pr_row = pq.fetch_one(&pool).await.map_err(|e| e.to_string())?;
+
+    use sqlx::Row;
+    Ok(ResolutionStats {
+        total_issues: row.try_get("total_issues").unwrap_or(0),
+        open: row.try_get("open").unwrap_or(0),
+        in_progress: row.try_get("in_progress").unwrap_or(0),
+        complete: row.try_get("complete").unwrap_or(0),
+        not_viable: row.try_get("not_viable").unwrap_or(0),
+        prs_created: pr_row.try_get("cnt").unwrap_or(0),
     })
 }
 

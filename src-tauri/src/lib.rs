@@ -15,7 +15,7 @@ use commands::sessions::{
 };
 use commands::notifications::list_notifications;
 use commands::workspace::{create_branch, create_pr};
-use commands::analytics::{get_velocity, get_time_to_close, get_label_distribution, get_personal_stats};
+use commands::analytics::{get_velocity, get_time_to_close, get_label_distribution, get_personal_stats, get_resolution_stats};
 
 pub fn run() {
     let _ = fix_path_env::fix(); // MUST be first line — fixes macOS/Windows GUI PATH
@@ -98,6 +98,7 @@ pub fn run() {
             get_time_to_close,
             get_label_distribution,
             get_personal_stats,
+            get_resolution_stats,
         ]);
 
     #[cfg(debug_assertions)]
