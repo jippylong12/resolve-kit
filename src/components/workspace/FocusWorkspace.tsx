@@ -121,27 +121,21 @@ If approved, post it.
 }
 
 /**
- * Build the claude CLI command. If a previous session exists, resume it.
- * Otherwise start fresh with the full context prompt.
+ * Build the claude CLI command.
+ * - First time: start with system prompt + --name for tagging
+ * - Resume: use --resume with the name tag to find the most recent matching session
  */
 function buildClaudeCommand(
   issueNumber: number,
   contextPrompt: string,
-  sessionId: string | null,
-  isResume: boolean,
+  hasExistingSession: boolean,
 ): string {
+  if (hasExistingSession) {
+    return `claude --resume 'issue-${issueNumber}'`;
+  }
+
   const escaped = contextPrompt.replace(/'/g, "'\\''");
-
-  if (isResume && sessionId) {
-    return `claude --resume '${sessionId}' --name 'issue-${issueNumber}'`;
-  }
-
-  // New session with a known session-id so we can resume later
-  let cmd = `claude --append-system-prompt '${escaped}' --name 'issue-${issueNumber}'`;
-  if (sessionId) {
-    cmd += ` --session-id '${sessionId}'`;
-  }
-  return cmd;
+  return `claude --append-system-prompt '${escaped}' --name 'issue-${issueNumber}'`;
 }
 
 export function FocusWorkspace({
@@ -176,9 +170,12 @@ export function FocusWorkspace({
     staleTime: 30_000,
   });
 
-  const { data: claudeSessionId } = useQuery({
+  const { data: hasExistingSession } = useQuery({
     queryKey: ["claude-session", projectId, issueNumber],
-    queryFn: async () => unwrapOr(await commands.getClaudeSession(projectId, issueNumber), null),
+    queryFn: async () => {
+      const id = unwrapOr(await commands.getClaudeSession(projectId, issueNumber), null);
+      return !!id;
+    },
     staleTime: Infinity,
   });
 
@@ -193,25 +190,23 @@ export function FocusWorkspace({
       repoSlug,
     );
 
-    let sessionId = claudeSessionId ?? null;
+    const resuming = hasExistingSession ?? false;
+    const cmd = buildClaudeCommand(issueNumber, contextPrompt, resuming);
 
-    if (sessionId) {
-      // Resume existing session
+    if (resuming) {
       toast.info(`Resuming Claude session for #${issueNumber}`);
     } else {
-      // Generate a new session ID and persist it
-      sessionId = crypto.randomUUID();
+      // Mark that we've launched Claude for this issue
       try {
-        unwrap(await commands.setClaudeSession(projectId, issueNumber, sessionId));
+        unwrap(await commands.setClaudeSession(projectId, issueNumber, "launched"));
         queryClient.invalidateQueries({ queryKey: ["claude-session", projectId, issueNumber] });
       } catch {
-        // Non-fatal — session just won't be resumable
+        // Non-fatal
       }
     }
 
-    const cmd = buildClaudeCommand(issueNumber, contextPrompt, sessionId, !!claudeSessionId);
     addTab(projectPath, { initialCommand: cmd, issueNumber });
-  }, [issue, comments, issueNumber, repoSlug, projectPath, projectId, addTab, claudeSessionId, queryClient]);
+  }, [issue, comments, issueNumber, repoSlug, projectPath, projectId, addTab, hasExistingSession, queryClient]);
 
   return (
     <div className="flex flex-col h-full">

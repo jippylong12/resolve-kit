@@ -4,6 +4,7 @@ import { FitAddon } from "@xterm/addon-fit";
 import { WebLinksAddon } from "@xterm/addon-web-links";
 import { spawn } from "tauri-pty";
 import { platform } from "@tauri-apps/plugin-os";
+import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTerminalStore } from "@/stores/terminal.store";
 import { appendChunk } from "@/stores/session.store";
 import "@xterm/xterm/css/xterm.css";
@@ -36,7 +37,9 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
     });
 
     const fitAddon = new FitAddon();
-    const webLinksAddon = new WebLinksAddon();
+    const webLinksAddon = new WebLinksAddon((_event, uri) => {
+      openUrl(uri).catch(console.error);
+    });
 
     term.loadAddon(fitAddon);
     term.loadAddon(webLinksAddon);
