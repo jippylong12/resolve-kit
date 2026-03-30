@@ -10,10 +10,14 @@ export default function FocusPage() {
   const project = projects.find((p) => p.id === projectId);
   const projectPath = project?.local_path ?? "";
 
-  // Derive repoSlug from project's github_url (e.g. "https://github.com/owner/repo" -> "owner/repo")
+  // For forks: repoSlug = fork (for branches/PRs), upstreamSlug = parent (for issues/comments)
   const repoSlug = project?.github_url
     ? project.github_url.replace("https://github.com/", "")
     : "";
+  const upstreamSlug = project?.upstream_url
+    ? project.upstream_url.replace("https://github.com/", "")
+    : "";
+  const isFork = project?.is_fork ?? false;
 
   if (!projectId || !number) return null;
 
@@ -25,6 +29,8 @@ export default function FocusPage() {
         projectId={projectId}
         projectPath={projectPath}
         repoSlug={repoSlug}
+        upstreamSlug={upstreamSlug}
+        isFork={isFork}
       />
     </div>
   );

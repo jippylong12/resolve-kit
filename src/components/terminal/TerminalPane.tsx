@@ -39,12 +39,14 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
     // Wait for the container to have real dimensions before initializing
     function tryInit() {
       if (isCleanedUp) return;
-      if (container.clientWidth < 50 || container.clientHeight < 50) {
-        // Panel hasn't laid out yet — retry
+      if (container.clientWidth < 100 || container.clientHeight < 50) {
         requestAnimationFrame(tryInit);
         return;
       }
-      init();
+      // Wait one more frame for the layout to fully settle
+      requestAnimationFrame(() => {
+        if (!isCleanedUp) init();
+      });
     }
 
     function init() {
@@ -110,6 +112,11 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
         localTerm.onResize(({ cols, rows }: { cols: number; rows: number }) => {
           pty?.resize(cols, rows);
         });
+
+        // Re-fit after layout fully settles (panel animation, split resize)
+        setTimeout(() => {
+          if (!isCleanedUp) localFitAddon.fit();
+        }, 300);
       })();
 
       // Resize observer — only fit when dimensions actually change

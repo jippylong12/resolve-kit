@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Panel, Group as PanelGroup } from "react-resizable-panels";
 import { toast } from "sonner";
@@ -17,6 +17,9 @@ interface FocusWorkspaceProps {
   projectId: string;
   projectPath: string;
   repoSlug: string;
+  /** For forks: the upstream owner/repo where issues and comments live */
+  upstreamSlug?: string;
+  isFork?: boolean;
 }
 
 /**
@@ -28,11 +31,19 @@ function buildContextPrompt(
   body: string | null,
   comments: CommentRow[],
   repoSlug: string,
+  upstreamSlug?: string,
+  isFork?: boolean,
 ): string {
+  // For forks: issues/comments go to upstream, PRs go to fork with upstream as base
+  const issueRepo = isFork && upstreamSlug ? upstreamSlug : repoSlug;
+  const prRepo = repoSlug;
   let context = "";
 
   // --- Issue context ---
-  context += `# GitHub Issue #${issueNumber} — ${repoSlug}\n\n`;
+  context += `# GitHub Issue #${issueNumber} — ${issueRepo}\n\n`;
+  if (isFork && upstreamSlug) {
+    context += `> **Fork context:** This is a fork. Your fork is \`${prRepo}\`. The upstream repo (where issues and comments live) is \`${upstreamSlug}\`. PRs should be created from your fork to upstream.\n\n`;
+  }
   context += `## Title\n${title}\n\n`;
   if (body) {
     context += `## Description\n${body}\n\n`;
@@ -68,7 +79,7 @@ Analyze the issue. Is this feasible to resolve? Give a clear verdict — YES or 
 - Explain clearly why not.
 - Draft a polite GitHub comment explaining why this can't be addressed (or needs more info, or is out of scope).
 - Show the draft to the user. Ask: "Should I post this comment? Any changes?"
-- If approved, post it using \`gh issue comment ${issueNumber} --repo ${repoSlug} --body '<comment>'\`.
+- If approved, post it using \`gh issue comment ${issueNumber} --repo ${issueRepo} --body '<comment>'\`.
 - Then stop — the issue is done.
 
 **If feasible:**
@@ -102,7 +113,7 @@ Then wait — let the user test and report back.
 Once the user confirms the fix works:
 - Ask: "Anything specific you want included in the PR description?"
 - Draft the PR title and description. Show it to the user for approval.
-- Once approved, create the PR using \`gh pr create --repo ${repoSlug} --head issue-${issueNumber}\`.
+- Once approved, create the PR using \`gh pr create --repo ${issueRepo} --head ${isFork ? `${prRepo.split('/')[0]}:` : ''}issue-${issueNumber}\`.
 
 ## Phase 9: Issue Comment
 Draft a comment for the GitHub issue thread summarizing what was done and linking the PR.
@@ -144,9 +155,21 @@ export function FocusWorkspace({
   projectId,
   projectPath,
   repoSlug,
+  upstreamSlug,
+  isFork,
 }: FocusWorkspaceProps) {
   const addTab = useTerminalStore((s) => s.addTab);
+  const clearTabs = useTerminalStore((s) => s.clearTabs);
+  const tabs = useTerminalStore((s) => s.tabs);
   const queryClient = useQueryClient();
+
+  // Clear terminals from previous issue when switching issues
+  useEffect(() => {
+    const hasWrongIssueTabs = tabs.some((t) => t.issueNumber !== undefined && t.issueNumber !== issueNumber);
+    if (hasWrongIssueTabs) {
+      clearTabs();
+    }
+  }, [issueNumber, clearTabs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { data: issue } = useQuery({
     queryKey: ["issue", projectId, issueNumber],
@@ -178,6 +201,8 @@ export function FocusWorkspace({
       issue.body,
       comments,
       repoSlug,
+      upstreamSlug,
+      isFork,
     );
 
     const cmd = buildClaudeCommand(issueNumber, contextPrompt, hasSession);
@@ -194,7 +219,18 @@ export function FocusWorkspace({
     }
 
     addTab(projectPath, { initialCommand: cmd, issueNumber });
-  }, [issue, comments, issueNumber, repoSlug, projectPath, projectId, addTab]);
+  }, [issue, comments, issueNumber, repoSlug, upstreamSlug, isFork, projectPath, projectId, addTab]);
+
+  // Auto-launch Claude when Focus opens and no tabs exist for this issue
+  const autoLaunched = useRef(false);
+  useEffect(() => {
+    if (autoLaunched.current) return;
+    if (!issue) return;
+    const hasTabsForIssue = tabs.some((t) => t.issueNumber === issueNumber);
+    if (hasTabsForIssue) return;
+    autoLaunched.current = true;
+    handleStartClaude();
+  }, [issue, tabs, issueNumber, handleStartClaude]);
 
   return (
     <div className="flex flex-col h-full">

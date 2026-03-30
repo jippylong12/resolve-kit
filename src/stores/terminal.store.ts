@@ -17,6 +17,7 @@ interface TerminalStore {
   activeTabId: string | null;
   addTab: (projectPath: string, opts?: { initialCommand?: string; issueNumber?: number }) => string;
   closeTab: (tabId: string) => void;
+  clearTabs: () => void;
   setActiveTab: (tabId: string) => void;
   markTabDead: (tabId: string) => void;
 }
@@ -61,6 +62,7 @@ export const useTerminalStore = create<TerminalStore>((set, get) => ({
       activeTabId === tabId ? (remaining[remaining.length - 1]?.id ?? null) : activeTabId;
     set({ tabs: remaining, activeTabId: newActive });
   },
+  clearTabs: () => set({ tabs: [], activeTabId: null }),
   setActiveTab: (tabId: string) => set({ activeTabId: tabId }),
   markTabDead: (tabId: string) =>
     set((s) => ({
