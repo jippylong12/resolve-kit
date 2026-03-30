@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Panel, Group as PanelGroup } from "react-resizable-panels";
 import { toast } from "sonner";
@@ -10,6 +10,12 @@ import { useTerminalStore } from "@/stores/terminal.store";
 import { ActionBar } from "./ActionBar";
 import { ResizeHandle } from "./ResizeHandle";
 import type { CommentRow } from "@/bindings";
+import {
+  loadGlobalClaudeSettings,
+  loadProjectClaudeSettings,
+  resolveClaudePrompt,
+  type ClaudePromptSettings,
+} from "@/lib/claude-settings";
 
 interface FocusWorkspaceProps {
   issueId: string;
@@ -23,9 +29,9 @@ interface FocusWorkspaceProps {
 }
 
 /**
- * Build the Claude system prompt with issue context and the full workflow.
+ * Build the built-in Claude system prompt with issue context and the full workflow.
  */
-function buildContextPrompt(
+function buildBuiltInPrompt(
   issueNumber: number,
   title: string,
   body: string | null,
@@ -135,17 +141,22 @@ If approved, post it.
  * Build the claude CLI command.
  * - First time: start with system prompt + --name for tagging
  * - Resume: use --resume with the name tag to find the most recent matching session
+ * - If finalPrompt is empty, launch Claude with no system prompt override
  */
 function buildClaudeCommand(
   issueNumber: number,
-  contextPrompt: string,
+  finalPrompt: string,
   hasExistingSession: boolean,
 ): string {
   if (hasExistingSession) {
     return `claude --resume 'issue-${issueNumber}'`;
   }
 
-  const escaped = contextPrompt.replace(/'/g, "'\\''");
+  if (!finalPrompt.trim()) {
+    return `claude --name 'issue-${issueNumber}'`;
+  }
+
+  const escaped = finalPrompt.replace(/'/g, "'\\''");
   return `claude --append-system-prompt '${escaped}' --name 'issue-${issueNumber}'`;
 }
 
@@ -195,7 +206,13 @@ export function FocusWorkspace({
       // ignore
     }
 
-    const contextPrompt = buildContextPrompt(
+    // Load custom prompt settings (global + project)
+    const [globalSettings, projectSettings] = await Promise.all([
+      loadGlobalClaudeSettings(),
+      loadProjectClaudeSettings(projectId),
+    ]);
+
+    const builtInPrompt = buildBuiltInPrompt(
       issueNumber,
       issue.title,
       issue.body,
@@ -205,7 +222,8 @@ export function FocusWorkspace({
       isFork,
     );
 
-    const cmd = buildClaudeCommand(issueNumber, contextPrompt, hasSession);
+    const finalPrompt = resolveClaudePrompt(builtInPrompt, globalSettings, projectSettings);
+    const cmd = buildClaudeCommand(issueNumber, finalPrompt, hasSession);
 
     if (hasSession) {
       toast.info(`Resuming Claude session for #${issueNumber}`);

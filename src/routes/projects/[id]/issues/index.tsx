@@ -1,7 +1,7 @@
 import { useEffect, useRef, useMemo, useCallback, useState } from "react";
 import { useParams, useNavigate } from "react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, RefreshCw, Eye, EyeOff } from "lucide-react";
+import { ArrowLeft, RefreshCw, Eye, EyeOff, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { listen } from "@tauri-apps/api/event";
 import { toast } from "sonner";
@@ -136,6 +136,15 @@ export default function IssueListPage() {
             <ArrowLeft className="h-4 w-4" />
           </Button>
           <h1 className="text-xl font-semibold">Issues</h1>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="h-8 w-8 text-muted-foreground hover:text-foreground"
+            onClick={() => navigate(`/projects/${projectId}/settings`)}
+            aria-label="Project settings"
+          >
+            <Settings className="h-4 w-4" />
+          </Button>
         </div>
         <div className="flex items-center gap-3">
           {resolvedCount > 0 && (

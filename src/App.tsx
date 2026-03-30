@@ -6,6 +6,7 @@ import ProjectsPage from "./routes/projects";
 import IssueListPage from "./routes/projects/[id]/issues/index";
 import IssueDetailPage from "./routes/projects/[id]/issues/[number]";
 import FocusPage from "./routes/projects/[id]/issues/[number]/focus";
+import ProjectSettingsPage from "./routes/projects/[id]/settings";
 import AnalyticsPage from "./routes/analytics";
 import NotificationsPage from "./routes/notifications";
 import SettingsPage from "./routes/settings";
@@ -27,6 +28,7 @@ const router = createHashRouter([
       { path: "projects/:projectId/issues", element: <IssueListPage /> },
       { path: "projects/:projectId/issues/:issueNumber", element: <IssueDetailPage /> },
       { path: "projects/:projectId/issues/:issueNumber/focus", element: <FocusPage /> },
+      { path: "projects/:projectId/settings", element: <ProjectSettingsPage /> },
       { path: "analytics", element: <AnalyticsPage /> },
       { path: "notifications", element: <NotificationsPage /> },
       { path: "settings", element: <SettingsPage /> },
