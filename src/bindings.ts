@@ -302,6 +302,18 @@ async createPr(repoSlug: string) : Promise<Result<string, string>> {
 }
 },
 /**
+ * Open a project folder in the configured editor.
+ * editor_cmd: CLI command like "code", "cursor", "zed"
+ */
+async openInEditor(editorCmd: string, folderPath: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("open_in_editor", { editorCmd, folderPath }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * NOTF-01/02: Poll GitHub /notifications for unread threads.
  * Calls: gh api /notifications -f all=false -f per_page=50
  * Filters nothing — frontend filters for mention/review_requested.
@@ -361,6 +373,17 @@ async getLabelDistribution(projectId: string) : Promise<Result<LabelStat[], stri
 async getPersonalStats() : Promise<Result<PersonalStats, string>> {
     try {
     return { status: "ok", data: await TAURI_INVOKE("get_personal_stats") };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
+ * Resolution breakdown stats for a project (or all projects if project_id is empty).
+ */
+async getResolutionStats(projectId: string) : Promise<Result<ResolutionStats, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("get_resolution_stats", { projectId }) };
 } catch (e) {
     if(e instanceof Error) throw e;
     else return { status: "error", error: e  as any };
@@ -444,6 +467,7 @@ export type ProjectRow = { id: string; github_url: string; name: string; owner: 
  * Returned from validate_repo and stored in projects table.
  */
 export type RepoInfo = { name: string; owner: string; description: string | null; url: string; open_issue_count: number; pr_count: number; is_fork: boolean; upstream_url: string | null }
+export type ResolutionStats = { total_issues: number; open: number; in_progress: number; complete: number; not_viable: number; prs_created: number }
 export type SessionRow = { id: string; project_id: string; issue_id: string; started_at: number; ended_at: number | null; duration_secs: number | null; command_count: number; files_changed: string | null; branches_created: string | null; extracted_commands: string | null; heuristic_summary: string | null; ai_summary: string | null }
 /**
  * Clone mode chosen by user when adding a project.

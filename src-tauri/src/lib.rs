@@ -14,7 +14,7 @@ use commands::sessions::{
     search_sessions, start_session,
 };
 use commands::notifications::list_notifications;
-use commands::workspace::{create_branch, create_pr};
+use commands::workspace::{create_branch, create_pr, open_in_editor};
 use commands::analytics::{get_velocity, get_time_to_close, get_label_distribution, get_personal_stats, get_resolution_stats};
 
 pub fn run() {
@@ -93,6 +93,7 @@ pub fn run() {
             generate_ai_summary,
             create_branch,
             create_pr,
+            open_in_editor,
             list_notifications,
             get_velocity,
             get_time_to_close,

@@ -1,48 +1,38 @@
 import { useTerminalStore } from "@/stores/terminal.store";
 import { TerminalPane } from "./TerminalPane";
-import { createPortal } from "react-dom";
 
 /**
  * Renders all terminal panes at the app root level so they survive route changes.
- * When a FocusWorkspace mounts, it registers a portal target element.
- * Active panes render into that target; inactive ones stay hidden.
+ * Uses fixed positioning to overlay the FocusWorkspace terminal panel area.
+ * Position is set by FocusWorkspace via the terminal store's `panelRect`.
  */
 export function TerminalLayer() {
   const tabs = useTerminalStore((s) => s.tabs);
   const activeTabId = useTerminalStore((s) => s.activeTabId);
-  const portalTarget = useTerminalStore((s) => s.portalTarget);
+  const panelRect = useTerminalStore((s) => s.panelRect);
 
-  if (tabs.length === 0) return null;
-
-  // If a portal target is set (FocusWorkspace is mounted), render there
-  // Otherwise render hidden (terminals stay alive but invisible)
-  const container = portalTarget ?? null;
+  if (tabs.length === 0 || !panelRect) return null;
 
   return (
-    <>
-      {tabs.map((tab) => {
-        const isActive = tab.id === activeTabId;
-        const pane = (
-          <TerminalPane
-            key={tab.id}
-            tabId={tab.id}
-            projectPath={tab.projectPath}
-            isActive={isActive}
-            initialCommand={tab.initialCommand}
-          />
-        );
-
-        if (container && isActive) {
-          return createPortal(pane, container);
-        }
-
-        // Render hidden — keeps PTY alive
-        return (
-          <div key={tab.id} style={{ position: "absolute", left: -9999, width: 0, height: 0, overflow: "hidden" }}>
-            {pane}
-          </div>
-        );
-      })}
-    </>
+    <div
+      style={{
+        position: "fixed",
+        top: panelRect.top,
+        left: panelRect.left,
+        width: panelRect.width,
+        height: panelRect.height,
+        zIndex: 10,
+      }}
+    >
+      {tabs.map((tab) => (
+        <TerminalPane
+          key={tab.id}
+          tabId={tab.id}
+          projectPath={tab.projectPath}
+          isActive={tab.id === activeTabId}
+          initialCommand={tab.initialCommand}
+        />
+      ))}
+    </div>
   );
 }

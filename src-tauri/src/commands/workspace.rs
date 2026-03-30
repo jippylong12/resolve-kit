@@ -1,5 +1,31 @@
 use tauri::AppHandle;
 use tauri_plugin_shell::ShellExt;
+use log::info;
+
+/// Open a project folder in the configured editor.
+/// editor_cmd: CLI command like "code", "cursor", "zed"
+#[tauri::command]
+#[specta::specta]
+pub async fn open_in_editor(
+    app: AppHandle,
+    editor_cmd: String,
+    folder_path: String,
+) -> Result<(), String> {
+    info!("[open_in_editor] Opening {} with {}", folder_path, editor_cmd);
+    let output = app
+        .shell()
+        .command(&editor_cmd)
+        .args([&folder_path])
+        .output()
+        .await
+        .map_err(|e| format!("Failed to launch {}: {}", editor_cmd, e))?;
+
+    if !output.status.success() {
+        let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+        return Err(format!("{} failed: {}", editor_cmd, stderr.trim()));
+    }
+    Ok(())
+}
 
 /// WORK-04: Create a branch linked to the issue via `gh issue develop`.
 /// Calls: gh issue develop {issue_number} --repo {repo_slug} --checkout
