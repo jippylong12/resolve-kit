@@ -14,11 +14,18 @@ import { TerminalPane } from "./TerminalPane";
 
 interface TerminalPanelProps {
   projectPath: string;
+  /** When set, only show tabs for this issue (Focus mode). Omit to show all. */
+  issueNumber?: number;
 }
 
-export function TerminalPanel({ projectPath }: TerminalPanelProps) {
-  const tabs = useTerminalStore((s) => s.tabs);
+export function TerminalPanel({ projectPath, issueNumber }: TerminalPanelProps) {
+  const allTabs = useTerminalStore((s) => s.tabs);
   const activeTabId = useTerminalStore((s) => s.activeTabId);
+
+  // Filter tabs by issue when in Focus mode
+  const tabs = issueNumber != null
+    ? allTabs.filter((t) => t.issueNumber === issueNumber || t.issueNumber === undefined)
+    : allTabs;
   const addTab = useTerminalStore((s) => s.addTab);
   const closeTab = useTerminalStore((s) => s.closeTab);
   const setActiveTab = useTerminalStore((s) => s.setActiveTab);

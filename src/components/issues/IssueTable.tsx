@@ -75,7 +75,7 @@ export function IssueTable({ issues, projectId }: IssueTableProps) {
           setSelectedIndex((i) => Math.max(i - 1, 0));
           break;
         case "Enter":
-          if (selected) navigate(`/projects/${projectId}/issues/${selected.number}`);
+          if (selected) navigate(`/projects/${projectId}/issues/${selected.number}/focus`);
           break;
         case "c":
           if (selected) setResolution(selected, "complete");
@@ -147,7 +147,7 @@ export function IssueTable({ issues, projectId }: IssueTableProps) {
                 className={`flex items-center px-4 border-b border-border cursor-pointer transition-colors ${
                   isSelected ? "bg-amber-500/10 border-l-2 border-l-amber-500" : "hover:bg-muted"
                 }`}
-                onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}`)}
+                onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}/focus`)}
                 onMouseEnter={() => setSelectedIndex(virtualRow.index)}
               >
                 <div className={`${COL.number} text-xs text-muted-foreground`}>#{issue.number}</div>

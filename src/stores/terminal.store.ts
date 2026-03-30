@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { killPty } from "@/lib/pty-registry";
 
 export interface TerminalTab {
   id: string;
@@ -23,8 +24,6 @@ interface TerminalStore {
 }
 
 function detectShellName(): string {
-  // In browser/Tauri WebView, process.env is undefined — default to "shell"
-  // Actual shell resolution happens at PTY spawn time via platform detection
   try {
     const shellPath =
       (window as { process?: { env?: { SHELL?: string } } })?.process?.env
@@ -56,13 +55,20 @@ export const useTerminalStore = create<TerminalStore>((set, get) => ({
     return id;
   },
   closeTab: (tabId: string) => {
+    killPty(tabId);
     const { tabs, activeTabId } = get();
     const remaining = tabs.filter((t) => t.id !== tabId);
     const newActive =
       activeTabId === tabId ? (remaining[remaining.length - 1]?.id ?? null) : activeTabId;
     set({ tabs: remaining, activeTabId: newActive });
   },
-  clearTabs: () => set({ tabs: [], activeTabId: null }),
+  clearTabs: () => {
+    const { tabs } = get();
+    for (const tab of tabs) {
+      killPty(tab.id);
+    }
+    set({ tabs: [], activeTabId: null });
+  },
   setActiveTab: (tabId: string) => set({ activeTabId: tabId }),
   markTabDead: (tabId: string) =>
     set((s) => ({

@@ -2,11 +2,15 @@ import { useEffect, useRef } from "react";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { WebLinksAddon } from "@xterm/addon-web-links";
-import { spawn } from "tauri-pty";
-import { platform } from "@tauri-apps/plugin-os";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useTerminalStore } from "@/stores/terminal.store";
-import { appendChunk } from "@/stores/session.store";
+import {
+  createPty,
+  attachPty,
+  detachPty,
+  hasPty,
+  sendInitialCommand,
+} from "@/lib/pty-registry";
 import "@xterm/xterm/css/xterm.css";
 
 interface TerminalPaneProps {
@@ -29,14 +33,12 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
     if (!container) return;
 
     let isCleanedUp = false;
-    let pty: ReturnType<typeof spawn> | null = null;
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     let resizeObserver: ResizeObserver | null = null;
     let term: Terminal | null = null;
     let fitAddon: FitAddon | null = null;
     let webLinksAddon: WebLinksAddon | null = null;
 
-    // Wait for the container to have real dimensions before initializing
     function tryInit() {
       if (isCleanedUp || !container) return;
       if (container.clientWidth < 100 || container.clientHeight < 50) {
@@ -48,7 +50,7 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
       });
     }
 
-    function init() {
+    async function init() {
       if (isCleanedUp || !container) return;
 
       term = new Terminal({
@@ -65,61 +67,71 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
 
       term.loadAddon(fitAddon);
       term.loadAddon(webLinksAddon);
-      term.open(container!);
+      term.open(container);
       fitAddon.fit();
 
       termRef.current = term;
       fitAddonRef.current = fitAddon;
 
-      // Spawn PTY with correct dimensions
       const localTerm = term;
       const localFitAddon = fitAddon;
 
-      (async () => {
-        const os = await platform();
-        const shell = os === "windows" ? "powershell.exe" : "/bin/zsh";
+      // Check if PTY already exists (re-attach after navigation)
+      const existingPty = hasPty(tabId);
 
+      if (!existingPty) {
+        // First time — create a new PTY
         if (isCleanedUp) return;
+        await createPty(tabId, projectPath, localTerm.cols, localTerm.rows);
+      }
 
-        pty = spawn(shell, [], {
-          cwd: projectPath,
-          cols: localTerm.cols,
-          rows: localTerm.rows,
-          env: { TERM: "xterm-256color" },
-        });
+      if (isCleanedUp) return;
 
-        pty.onData((data: unknown) => {
-          localTerm.write(data as string);
-          appendChunk(data as string);
-        });
-
-        pty.onExit(() => {
+      // Attach to the PTY (new or existing)
+      const handle = attachPty(
+        tabId,
+        (data: string) => localTerm.write(data),
+        () => {
           localTerm.write("\r\n[Process exited]\r\n");
           markTabDead(tabId);
-        });
+        },
+      );
 
-        localTerm.onData((data: string) => {
-          pty?.write(data);
-        });
+      if (!handle) return;
 
-        if (initialCommand) {
-          setTimeout(() => {
-            pty?.write(initialCommand + "\n");
-          }, 500);
-        }
+      // Replay buffered output from when terminal was detached
+      if (handle.buffer) {
+        localTerm.write(handle.buffer);
+      }
 
-        localTerm.onResize(({ cols, rows }: { cols: number; rows: number }) => {
-          pty?.resize(cols, rows);
-        });
+      // If PTY already exited while detached, show that
+      if (handle.dead) {
+        localTerm.write("\r\n[Process exited]\r\n");
+        markTabDead(tabId);
+      }
 
-        // Re-fit after layout fully settles (panel animation, split resize)
-        setTimeout(() => {
-          if (!isCleanedUp) localFitAddon.fit();
-        }, 300);
-      })();
+      // Forward terminal input to PTY
+      localTerm.onData((data: string) => {
+        handle.write(data);
+      });
 
-      // Resize observer — only fit when dimensions actually change
-      const el = container!;
+      // Forward resize events
+      localTerm.onResize(({ cols, rows }: { cols: number; rows: number }) => {
+        handle.resize(cols, rows);
+      });
+
+      // Send initial command (only fires once per PTY, no-op on re-attach)
+      if (initialCommand) {
+        sendInitialCommand(tabId, initialCommand);
+      }
+
+      // Re-fit after layout settles
+      setTimeout(() => {
+        if (!isCleanedUp) localFitAddon.fit();
+      }, 300);
+
+      // Resize observer
+      const el = container;
       let lastWidth = el.clientWidth;
       let lastHeight = el.clientHeight;
       resizeObserver = new ResizeObserver(() => {
@@ -143,7 +155,9 @@ export function TerminalPane({ tabId, projectPath, isActive, initialCommand }: T
       isCleanedUp = true;
       if (resizeTimer) clearTimeout(resizeTimer);
       resizeObserver?.disconnect();
-      if (pty) pty.kill();
+      // Detach from PTY — DON'T kill it. It keeps running in background.
+      detachPty(tabId);
+      // Dispose xterm.js UI only
       if (fitAddon) fitAddon.dispose();
       if (webLinksAddon) webLinksAddon.dispose();
       if (term) term.dispose();

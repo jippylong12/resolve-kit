@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Panel, Group as PanelGroup } from "react-resizable-panels";
 import { toast } from "sonner";
@@ -170,17 +170,7 @@ export function FocusWorkspace({
   isFork,
 }: FocusWorkspaceProps) {
   const addTab = useTerminalStore((s) => s.addTab);
-  const clearTabs = useTerminalStore((s) => s.clearTabs);
-  const tabs = useTerminalStore((s) => s.tabs);
   const queryClient = useQueryClient();
-
-  // Clear terminals from previous issue when switching issues
-  useEffect(() => {
-    const hasWrongIssueTabs = tabs.some((t) => t.issueNumber !== undefined && t.issueNumber !== issueNumber);
-    if (hasWrongIssueTabs) {
-      clearTabs();
-    }
-  }, [issueNumber, clearTabs]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const { data: issue } = useQuery({
     queryKey: ["issue", projectId, issueNumber],
@@ -239,16 +229,7 @@ export function FocusWorkspace({
     addTab(projectPath, { initialCommand: cmd, issueNumber });
   }, [issue, comments, issueNumber, repoSlug, upstreamSlug, isFork, projectPath, projectId, addTab]);
 
-  // Auto-launch Claude when Focus opens and no tabs exist for this issue
-  const autoLaunched = useRef(false);
-  useEffect(() => {
-    if (autoLaunched.current) return;
-    if (!issue) return;
-    const hasTabsForIssue = tabs.some((t) => t.issueNumber === issueNumber);
-    if (hasTabsForIssue) return;
-    autoLaunched.current = true;
-    handleStartClaude();
-  }, [issue, tabs, issueNumber, handleStartClaude]);
+  // No auto-launch — user clicks Claude or opens a terminal when ready
 
   return (
     <div className="flex flex-col h-full">
@@ -278,7 +259,7 @@ export function FocusWorkspace({
         </Panel>
         <ResizeHandle />
         <Panel defaultSize={50} minSize={20} className="overflow-hidden">
-          <TerminalPanel projectPath={projectPath} />
+          <TerminalPanel projectPath={projectPath} issueNumber={issueNumber} />
         </Panel>
       </PanelGroup>
     </div>

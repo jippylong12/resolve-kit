@@ -35,7 +35,7 @@ function KanbanCard({ issue, projectId }: { issue: IssueRow; projectId: string }
       {...attributes}
       {...listeners}
       className="bg-card border border-border rounded-md p-2 cursor-pointer hover:border-amber-500/30 transition-colors"
-      onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}`)}
+      onClick={() => navigate(`/projects/${projectId}/issues/${issue.number}/focus`)}
     >
       <p className="text-sm font-semibold mb-1 line-clamp-2">{issue.title}</p>
       <div className="flex items-center justify-between">

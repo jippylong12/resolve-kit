@@ -20,14 +20,17 @@ ResolveKit eliminates steps 2-5. Every issue gets a dedicated workspace with Cla
 
 - **Project import** — Add repos by URL or local folder. Forks auto-detected; issues sync from upstream.
 - **Issue triage** — Browse issues with keyboard shortcuts. Mark as Open, In Progress, Complete, or Not Viable.
-- **Focus mode** — Split view: issue detail on the left, Claude terminal on the right. Claude launches automatically with full issue context.
+- **Focus mode** — Split view: issue detail on the left, terminal panel on the right. Click an issue to jump straight in. Launch Claude or open a plain terminal when you're ready.
+- **Custom Claude prompts** — Add your own system prompt globally or per-project. Prepended to the built-in workflow, or toggle override to replace it entirely.
 - **Structured workflow** — Claude follows a defined flow: feasibility analysis, implementation, code review (security + cleanup), test plan, PR creation, GitHub commenting. You approve each step.
+- **Persistent terminals** — Terminals survive navigation. Switch between issues without losing your Claude session. Output is buffered and replayed when you return.
 - **Session resume** — Claude sessions are named per-issue. Come back later and the conversation picks up where you left off via `--resume`.
 - **Fork-aware** — PRs go to your fork, issues and comments go to upstream. Claude knows the difference.
 - **Resolution tracking** — Internal status per issue (separate from GitHub state). Completed and not-viable issues hide from the list but count in analytics.
 - **Analytics** — Per-project and global stats: resolution breakdown, issue velocity, label distribution, time-to-close.
 - **Keyboard-driven** — `j/k` navigate, `c` complete, `x` not viable, `i` in progress, `o` open, `Enter` to open an issue.
 - **Per-project preferences** — Sort order and view mode persist per project.
+- **Voice support (macOS)** — Microphone permission declared so voice input works with Claude in embedded terminals.
 
 ## Quick Start
 
@@ -72,11 +75,13 @@ Browse the issue list sorted oldest-first by default. Use keyboard shortcuts to 
 
 ### 3. Focus on an issue
 
-Click an issue and hit **Focus**. Claude launches in an embedded terminal with:
+Click an issue to enter Focus mode — a split view with the issue detail and a terminal panel. Click the **Claude** button to launch Claude with:
 
 - The full issue body and comment history
 - A 9-phase workflow prompt (branch setup, feasibility, guidance, implementation, code review, test plan, PR, comment, completion)
 - Fork-aware `gh` commands (issues/comments to upstream, PRs from your fork)
+
+Or open a plain terminal to work manually. Terminals persist when you navigate away.
 
 ### 4. Work through the phases
 
@@ -113,9 +118,16 @@ Mark the issue as Complete or Not Viable. Check Analytics for resolution stats, 
 
 Go to **Settings** in the sidebar:
 
+**General tab:**
 - **Editor command** — CLI command to open projects (e.g. `code`, `cursor`, `zed`). Used by the Editor button in Focus mode.
 - **Claude summaries** — Toggle AI-powered session summaries.
 - **CLI status** — Shows whether `gh` and `claude` are detected.
+
+**Claude tab:**
+- **Custom system prompt** — Extra instructions prepended to every Claude session.
+- **Override built-in prompt** — Replace the built-in workflow entirely with your own prompt.
+
+Per-project prompt settings are available via the gear icon on the issue list header.
 
 ## Keyboard Shortcuts
 

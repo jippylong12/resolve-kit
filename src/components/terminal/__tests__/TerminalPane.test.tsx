@@ -1,7 +1,38 @@
 import { render, act } from "@testing-library/react";
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 
-vi.mock("tauri-pty");
+// JSDOM doesn't support canvas (xterm.js needs it) or real element dimensions.
+// Patch at prototype level so tryInit's dimension check passes.
+const origClientWidth = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientWidth");
+const origClientHeight = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "clientHeight");
+
+beforeEach(() => {
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", { value: 800, configurable: true });
+  Object.defineProperty(HTMLElement.prototype, "clientHeight", { value: 400, configurable: true });
+  // Make requestAnimationFrame synchronous
+  vi.spyOn(globalThis, "requestAnimationFrame").mockImplementation((cb) => { cb(0); return 0; });
+});
+afterEach(() => {
+  if (origClientWidth) Object.defineProperty(HTMLElement.prototype, "clientWidth", origClientWidth);
+  if (origClientHeight) Object.defineProperty(HTMLElement.prototype, "clientHeight", origClientHeight);
+  vi.restoreAllMocks();
+});
+
+// Mock pty-registry
+const mockCreatePty = vi.fn().mockResolvedValue(undefined);
+const mockAttachPty = vi.fn();
+const mockDetachPty = vi.fn();
+const mockHasPty = vi.fn().mockReturnValue(false);
+const mockSendInitialCommand = vi.fn();
+
+vi.mock("../../../lib/pty-registry", () => ({
+  createPty: (...args: unknown[]) => mockCreatePty(...args),
+  attachPty: (...args: unknown[]) => mockAttachPty(...args),
+  detachPty: (...args: unknown[]) => mockDetachPty(...args),
+  hasPty: (...args: unknown[]) => mockHasPty(...args),
+  sendInitialCommand: (...args: unknown[]) => mockSendInitialCommand(...args),
+}));
+
 vi.mock("@xterm/xterm");
 vi.mock("@xterm/addon-fit", () => ({
   FitAddon: vi.fn(function (this: unknown) {
@@ -13,13 +44,12 @@ vi.mock("@xterm/addon-web-links", () => ({
     return { dispose: vi.fn() };
   }),
 }));
-vi.mock("@tauri-apps/plugin-os", () => ({
-  platform: vi.fn().mockResolvedValue("macos"),
+vi.mock("@tauri-apps/plugin-opener", () => ({
+  openUrl: vi.fn(),
 }));
 vi.mock("@xterm/xterm/css/xterm.css", () => ({}));
 
 const mockMarkTabDead = vi.fn();
-
 vi.mock("../../../stores/terminal.store", () => ({
   useTerminalStore: vi.fn(
     (selector: (s: { markTabDead: typeof mockMarkTabDead }) => unknown) =>
@@ -27,13 +57,11 @@ vi.mock("../../../stores/terminal.store", () => ({
   ),
 }));
 
-import { spawn } from "tauri-pty";
 import { Terminal } from "@xterm/xterm";
 import { FitAddon } from "@xterm/addon-fit";
 import { WebLinksAddon } from "@xterm/addon-web-links";
 import { TerminalPane } from "../TerminalPane";
 
-// Build a fresh mockTerminal for each test
 function makeMockTerminal() {
   return {
     cols: 80,
@@ -48,31 +76,33 @@ function makeMockTerminal() {
   };
 }
 
-function makeMockPty() {
-  return {
-    pid: 1234,
-    process: "zsh",
-    onData: vi.fn(),
-    onExit: vi.fn(),
-    write: vi.fn(),
-    resize: vi.fn(),
-    kill: vi.fn(),
-  };
+/** Flush all pending microtasks and timers */
+async function flushAsync() {
+  for (let i = 0; i < 5; i++) {
+    await Promise.resolve();
+  }
 }
 
 describe("TerminalPane", () => {
   let mockTerminal: ReturnType<typeof makeMockTerminal>;
-  let mockPty: ReturnType<typeof makeMockPty>;
+  const mockWrite = vi.fn();
+  const mockResize = vi.fn();
 
   beforeEach(() => {
     vi.clearAllMocks();
     mockTerminal = makeMockTerminal();
-    mockPty = makeMockPty();
+    mockHasPty.mockReturnValue(false);
 
     (Terminal as unknown as ReturnType<typeof vi.fn>).mockImplementation(function (this: unknown) {
       return mockTerminal;
     });
-    (spawn as ReturnType<typeof vi.fn>).mockReturnValue(mockPty);
+
+    mockAttachPty.mockReturnValue({
+      buffer: "",
+      dead: false,
+      write: mockWrite,
+      resize: mockResize,
+    });
   });
 
   it("renders a container div", () => {
@@ -82,88 +112,83 @@ describe("TerminalPane", () => {
     expect(container.querySelector("div")).toBeTruthy();
   });
 
-  it("calls spawn with TERM=xterm-256color in env", async () => {
+  it("creates a new PTY via registry when none exists", async () => {
+    mockHasPty.mockReturnValue(false);
+
     await act(async () => {
       render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
+        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />,
       );
+      await flushAsync();
     });
-    expect(spawn).toHaveBeenCalledWith(
-      expect.any(String),
-      expect.any(Array),
-      expect.objectContaining({
-        env: expect.objectContaining({ TERM: "xterm-256color" }),
-      })
-    );
+
+    expect(mockCreatePty).toHaveBeenCalledWith("tab-1", "/projects/foo", 80, 24);
   });
 
-  it("opens terminal in container and loads addons", async () => {
+  it("skips createPty when PTY already exists in registry", async () => {
+    mockHasPty.mockReturnValue(true);
+
     await act(async () => {
       render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
+        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />,
       );
+      await flushAsync();
     });
-    expect(mockTerminal.open).toHaveBeenCalled();
-    expect(mockTerminal.loadAddon).toHaveBeenCalledTimes(2);
+
+    expect(mockCreatePty).not.toHaveBeenCalled();
+    expect(mockAttachPty).toHaveBeenCalledWith("tab-1", expect.any(Function), expect.any(Function));
   });
 
-  it("calls fitAddon.fit() on mount", async () => {
-    let fitAddonInstance: { fit: ReturnType<typeof vi.fn>; dispose: ReturnType<typeof vi.fn> } | null = null;
-    (FitAddon as ReturnType<typeof vi.fn>).mockImplementation(function (this: unknown) {
-      fitAddonInstance = { fit: vi.fn(), dispose: vi.fn() };
-      return fitAddonInstance;
+  it("replays buffer from registry on re-attach", async () => {
+    mockHasPty.mockReturnValue(true);
+    mockAttachPty.mockReturnValue({
+      buffer: "previous output\r\n",
+      dead: false,
+      write: mockWrite,
+      resize: mockResize,
     });
 
     await act(async () => {
       render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
+        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />,
       );
+      await flushAsync();
     });
-    expect((fitAddonInstance as { fit: ReturnType<typeof vi.fn> } | null)?.fit).toHaveBeenCalled();
+
+    expect(mockTerminal.write).toHaveBeenCalledWith("previous output\r\n");
   });
 
-  it("wires pty.onData to terminal.write", async () => {
+  it("shows [Process exited] when re-attaching to dead PTY", async () => {
+    mockHasPty.mockReturnValue(true);
+    mockAttachPty.mockReturnValue({
+      buffer: "some output",
+      dead: true,
+      write: mockWrite,
+      resize: mockResize,
+    });
+
     await act(async () => {
       render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
+        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />,
       );
+      await flushAsync();
     });
-    expect(mockPty.onData).toHaveBeenCalled();
-  });
 
-  it("wires pty.onExit to call markTabDead", async () => {
-    await act(async () => {
-      render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
-      );
-    });
-    expect(mockPty.onExit).toHaveBeenCalled();
-
-    // Simulate exit callback
-    const exitCb = (mockPty.onExit as ReturnType<typeof vi.fn>).mock.calls[0][0] as () => void;
-    exitCb();
     expect(mockMarkTabDead).toHaveBeenCalledWith("tab-1");
   });
 
-  it("wires terminal.onData to pty.write", async () => {
+  it("sends initial command via registry (once only)", async () => {
     await act(async () => {
       render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
+        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} initialCommand="claude --name test" />,
       );
+      await flushAsync();
     });
-    expect(mockTerminal.onData).toHaveBeenCalled();
+
+    expect(mockSendInitialCommand).toHaveBeenCalledWith("tab-1", "claude --name test");
   });
 
-  it("wires terminal.onResize to pty.resize", async () => {
-    await act(async () => {
-      render(
-        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
-      );
-    });
-    expect(mockTerminal.onResize).toHaveBeenCalled();
-  });
-
-  it("cleanup calls pty.kill, addon.dispose, terminal.dispose in order", async () => {
+  it("cleanup calls detachPty (not kill) and disposes xterm UI", async () => {
     let fitAddonInstance: { fit: ReturnType<typeof vi.fn>; dispose: ReturnType<typeof vi.fn> } | null = null;
     let webLinksAddonInstance: { dispose: ReturnType<typeof vi.fn> } | null = null;
 
@@ -176,34 +201,25 @@ describe("TerminalPane", () => {
       return webLinksAddonInstance;
     });
 
-    const callOrder: string[] = [];
-    mockPty.kill.mockImplementation(() => callOrder.push("kill"));
-
-    const { unmount } = render(
-      <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />
-    );
-
-    // Wait for async spawn
+    let unmount: () => void;
     await act(async () => {
-      await Promise.resolve();
+      const result = render(
+        <TerminalPane tabId="tab-1" projectPath="/projects/foo" isActive={true} />,
+      );
+      unmount = result.unmount;
+      await flushAsync();
     });
-
-    fitAddonInstance!.dispose.mockImplementation(() => callOrder.push("fitAddon.dispose"));
-    webLinksAddonInstance!.dispose.mockImplementation(() =>
-      callOrder.push("webLinksAddon.dispose")
-    );
-    mockTerminal.dispose.mockImplementation(() => callOrder.push("terminal.dispose"));
 
     act(() => {
-      unmount();
+      unmount!();
     });
 
-    expect(callOrder).toEqual([
-      "kill",
-      "fitAddon.dispose",
-      "webLinksAddon.dispose",
-      "terminal.dispose",
-    ]);
+    expect(mockDetachPty).toHaveBeenCalledWith("tab-1");
+    expect(fitAddonInstance).not.toBeNull();
+    expect(fitAddonInstance!.dispose).toHaveBeenCalled();
+    expect(webLinksAddonInstance).not.toBeNull();
+    expect(webLinksAddonInstance!.dispose).toHaveBeenCalled();
+    expect(mockTerminal.dispose).toHaveBeenCalled();
   });
 
   it("hides container when isActive is false", () => {

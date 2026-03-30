@@ -1,6 +1,7 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
+import { killAllPtys } from "./lib/pty-registry";
 import "./styles/app.css";
 
 // Apply theme before React renders to prevent FOUC
@@ -15,6 +16,9 @@ async function applyTheme() {
     document.documentElement.classList.add("dark");
   }
 }
+
+// Kill all PTY processes when the app window closes
+window.addEventListener("beforeunload", killAllPtys);
 
 async function init() {
   await applyTheme();
