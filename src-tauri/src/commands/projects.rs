@@ -1,7 +1,8 @@
 use crate::models::{ProjectRow, RepoInfo, SyncMode};
+use log::{debug, error, info, warn};
 use serde_json::Value;
 use sqlx::sqlite::SqlitePool;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_shell::ShellExt;
 use uuid::Uuid;
 
@@ -18,6 +19,7 @@ fn get_pool(app: &AppHandle) -> Result<SqlitePool, String> {
 #[tauri::command]
 #[specta::specta]
 pub async fn validate_repo(app: AppHandle, url: String) -> Result<RepoInfo, String> {
+    info!("[validate_repo] Validating repo: {}", url);
     let output = app
         .shell()
         .command("gh")
@@ -26,7 +28,7 @@ pub async fn validate_repo(app: AppHandle, url: String) -> Result<RepoInfo, Stri
             "view",
             &url,
             "--json",
-            "name,owner,description,url,openPullRequests,openIssues",
+            "name,owner,description,url,pullRequests,issues,isFork,parent",
         ])
         .output()
         .await
@@ -34,11 +36,33 @@ pub async fn validate_repo(app: AppHandle, url: String) -> Result<RepoInfo, Stri
 
     if !output.status.success() {
         let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+        error!("[validate_repo] gh repo view failed: {}", stderr.trim());
         return Err(format!("Could not validate repo: {}", stderr.trim()));
     }
 
     let raw: Value =
-        serde_json::from_slice(&output.stdout).map_err(|e| e.to_string())?;
+        serde_json::from_slice(&output.stdout).map_err(|e| {
+            error!("[validate_repo] JSON parse error: {}", e);
+            e.to_string()
+        })?;
+
+    debug!("[validate_repo] gh response: {}", raw);
+
+    let is_fork = raw["isFork"].as_bool().unwrap_or(false);
+    let upstream_url = if is_fork {
+        let parent_owner = raw["parent"]["owner"]["login"].as_str();
+        let parent_name = raw["parent"]["name"].as_str();
+        match (parent_owner, parent_name) {
+            (Some(o), Some(n)) => Some(format!("https://github.com/{}/{}", o, n)),
+            _ => None,
+        }
+    } else {
+        None
+    };
+
+    if is_fork {
+        info!("[validate_repo] Repo is a fork. Upstream: {:?}", upstream_url);
+    }
 
     Ok(RepoInfo {
         name: raw["name"].as_str().unwrap_or_default().to_string(),
@@ -51,10 +75,12 @@ pub async fn validate_repo(app: AppHandle, url: String) -> Result<RepoInfo, Stri
             .filter(|s| !s.is_empty())
             .map(String::from),
         url: raw["url"].as_str().unwrap_or_default().to_string(),
-        open_issue_count: raw["openIssues"]["totalCount"].as_i64().unwrap_or(0) as i32,
-        pr_count: raw["openPullRequests"]["totalCount"]
+        open_issue_count: raw["issues"]["totalCount"].as_i64().unwrap_or(0) as i32,
+        pr_count: raw["pullRequests"]["totalCount"]
             .as_i64()
             .unwrap_or(0) as i32,
+        is_fork,
+        upstream_url,
     })
 }
 
@@ -72,6 +98,8 @@ pub async fn add_project(
     let id = Uuid::new_v4().to_string();
     let now = chrono::Utc::now().timestamp() as i32;
 
+    info!("[add_project] Adding project: {}/{} mode={:?}", repo_info.owner, repo_info.name, mode);
+
     let mode_str = match mode {
         SyncMode::Watch => "watch",
         SyncMode::Clone => "clone",
@@ -79,8 +107,8 @@ pub async fn add_project(
     };
 
     sqlx::query(
-        "INSERT INTO projects (id, github_url, name, owner, description, mode, open_issue_count, pr_count, created_at, updated_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?9)",
+        "INSERT INTO projects (id, github_url, name, owner, description, mode, open_issue_count, pr_count, is_fork, upstream_url, created_at, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?11)",
     )
     .bind(&id)
     .bind(&repo_info.url)
@@ -90,17 +118,25 @@ pub async fn add_project(
     .bind(mode_str)
     .bind(repo_info.open_issue_count)
     .bind(repo_info.pr_count)
+    .bind(repo_info.is_fork)
+    .bind(&repo_info.upstream_url)
     .bind(now)
     .execute(&pool)
     .await
     .map_err(|e| e.to_string())?;
 
-    // Trigger background sync — non-blocking
+    info!("[add_project] Project inserted with id={}", id);
+
+    // Trigger background sync — use upstream URL for forks
     let app_handle = app.clone();
     let project_id = id.clone();
-    let project_url = repo_info.url.clone();
+    let sync_url = repo_info.upstream_url.clone().unwrap_or(repo_info.url.clone());
     tauri::async_runtime::spawn(async move {
-        let _ = do_sync_issues(&app_handle, &project_id, &project_url).await;
+        info!("[add_project] Starting background sync for {} (sync_url={})", project_id, sync_url);
+        match do_sync_issues(&app_handle, &project_id, &sync_url).await {
+            Ok(()) => info!("[add_project] Background sync completed for {}", project_id),
+            Err(e) => error!("[add_project] Background sync failed for {}: {}", project_id, e),
+        }
     });
 
     Ok(id)
@@ -114,6 +150,8 @@ pub async fn add_project_from_folder(
     app: AppHandle,
     folder_path: String,
 ) -> Result<String, String> {
+    info!("[add_project_from_folder] Adding from folder: {}", folder_path);
+
     // Read git remote origin URL from the folder
     let output = app
         .shell()
@@ -128,6 +166,7 @@ pub async fn add_project_from_folder(
     }
 
     let remote_url = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    info!("[add_project_from_folder] Remote URL: {}", remote_url);
 
     // Extract owner/repo from the remote URL (handles HTTPS and SSH)
     let github_slug = remote_url
@@ -141,36 +180,49 @@ pub async fn add_project_from_folder(
 
     // Validate via gh CLI
     let gh_url = format!("https://github.com/{}", github_slug);
+    info!("[add_project_from_folder] Validating slug={} url={}", github_slug, gh_url);
     let repo_info = validate_repo(app.clone(), gh_url).await?;
+    info!("[add_project_from_folder] Validated: {}/{} is_fork={} upstream={:?}",
+        repo_info.owner, repo_info.name, repo_info.is_fork, repo_info.upstream_url);
 
-    // Add with clone mode (already cloned locally) and set local_path
+    // Use fork_clone mode if it's a fork, otherwise clone
+    let mode = if repo_info.is_fork { "fork_clone" } else { "clone" };
+
+    // Add project with local_path set
     let pool = get_pool(&app)?;
     let id = Uuid::new_v4().to_string();
     let now = chrono::Utc::now().timestamp() as i32;
 
     sqlx::query(
-        "INSERT INTO projects (id, github_url, name, owner, description, mode, local_path, open_issue_count, pr_count, created_at, updated_at)
-         VALUES (?1, ?2, ?3, ?4, ?5, 'clone', ?6, ?7, ?8, ?9, ?9)",
+        "INSERT INTO projects (id, github_url, name, owner, description, mode, local_path, open_issue_count, pr_count, is_fork, upstream_url, created_at, updated_at)
+         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?12)",
     )
     .bind(&id)
     .bind(&repo_info.url)
     .bind(&repo_info.name)
     .bind(&repo_info.owner)
     .bind(repo_info.description.as_deref().unwrap_or(""))
+    .bind(mode)
     .bind(&folder_path)
     .bind(repo_info.open_issue_count)
     .bind(repo_info.pr_count)
+    .bind(repo_info.is_fork)
+    .bind(&repo_info.upstream_url)
     .bind(now)
     .execute(&pool)
     .await
     .map_err(|e| e.to_string())?;
 
-    // Trigger background sync
+    // Trigger background sync — use upstream URL for forks
     let app_handle = app.clone();
     let project_id = id.clone();
-    let project_url = repo_info.url.clone();
+    let sync_url = repo_info.upstream_url.clone().unwrap_or(repo_info.url.clone());
+    info!("[add_project_from_folder] Syncing issues from: {}", sync_url);
     tauri::async_runtime::spawn(async move {
-        let _ = do_sync_issues(&app_handle, &project_id, &project_url).await;
+        match do_sync_issues(&app_handle, &project_id, &sync_url).await {
+            Ok(()) => info!("[add_project_from_folder] Sync completed for {}", project_id),
+            Err(e) => error!("[add_project_from_folder] Sync failed for {}: {}", project_id, e),
+        }
     });
 
     Ok(id)
@@ -180,6 +232,7 @@ pub async fn add_project_from_folder(
 #[tauri::command]
 #[specta::specta]
 pub async fn remove_project(app: AppHandle, project_id: String) -> Result<(), String> {
+    info!("[remove_project] Removing project_id={}", project_id);
     let pool = get_pool(&app)?;
     sqlx::query("DELETE FROM projects WHERE id = ?1")
         .bind(&project_id)
@@ -196,7 +249,7 @@ pub async fn list_projects(app: AppHandle) -> Result<Vec<ProjectRow>, String> {
     let pool = get_pool(&app)?;
     sqlx::query_as::<_, ProjectRow>(
         "SELECT id, github_url, name, owner, description, mode, local_path,
-                open_issue_count, pr_count, last_activity, synced_at, created_at
+                open_issue_count, pr_count, is_fork, upstream_url, last_activity, synced_at, created_at
          FROM projects ORDER BY created_at DESC",
     )
     .fetch_all(&pool)
@@ -208,18 +261,26 @@ pub async fn list_projects(app: AppHandle) -> Result<Vec<ProjectRow>, String> {
 #[tauri::command]
 #[specta::specta]
 pub async fn sync_issues(app: AppHandle, project_id: String) -> Result<(), String> {
+    info!("[sync_issues] Manual sync triggered for project_id={}", project_id);
     let pool = get_pool(&app)?;
 
-    let url: Option<String> = sqlx::query_scalar(
-        "SELECT github_url FROM projects WHERE id = ?1",
+    // Fetch both github_url and upstream_url — use upstream if available (fork)
+    let row: Option<(String, Option<String>)> = sqlx::query_as(
+        "SELECT github_url, upstream_url FROM projects WHERE id = ?1",
     )
     .bind(&project_id)
     .fetch_optional(&pool)
     .await
     .map_err(|e| e.to_string())?;
 
-    let url = url.ok_or("Project not found")?;
-    do_sync_issues(&app, &project_id, &url).await
+    let (github_url, upstream_url) = row.ok_or_else(|| {
+        error!("[sync_issues] Project not found: {}", project_id);
+        "Project not found".to_string()
+    })?;
+
+    let sync_url = upstream_url.unwrap_or(github_url);
+    info!("[sync_issues] Syncing from URL: {}", sync_url);
+    do_sync_issues(&app, &project_id, &sync_url).await
 }
 
 /// Internal: fetch all open issues via octocrab GraphQL and upsert to SQLite.
@@ -231,11 +292,14 @@ async fn do_sync_issues(
 ) -> Result<(), String> {
     // Parse owner/repo from URL
     // Expected format: https://github.com/owner/repo
+    info!("[do_sync_issues] Starting sync for project_id={} repo_url={}", project_id, repo_url);
+
     let parts: Vec<&str> = repo_url
         .trim_end_matches('/')
         .rsplitn(3, '/')
         .collect();
     if parts.len() < 2 {
+        error!("[do_sync_issues] Cannot parse owner/repo from URL: {}", repo_url);
         return Err(format!(
             "Cannot parse owner/repo from URL: {}",
             repo_url
@@ -243,6 +307,7 @@ async fn do_sync_issues(
     }
     let repo_name = parts[0];
     let owner = parts[1];
+    info!("[do_sync_issues] Parsed owner={} repo={}", owner, repo_name);
 
     // Get auth token via gh CLI
     let token_output = app
@@ -256,10 +321,12 @@ async fn do_sync_issues(
         .trim()
         .to_string();
     if token.is_empty() {
+        error!("[do_sync_issues] gh auth token is empty");
         return Err(
             "gh auth token returned empty — run `gh auth login`".to_string(),
         );
     }
+    debug!("[do_sync_issues] Got auth token (len={})", token.len());
 
     // Build octocrab client
     let octo = octocrab::OctocrabBuilder::new()
@@ -286,6 +353,7 @@ async fn do_sync_issues(
                   id
                   number
                   title
+                  body
                   state
                   url
                   author {{ login }}
@@ -308,14 +376,32 @@ async fn do_sync_issues(
         "#
         );
 
+        debug!("[do_sync_issues] Fetching issues page (cursor={:?})", cursor);
+
         let response: Value = octo
             .graphql(&serde_json::json!({ "query": query }))
             .await
-            .map_err(|e| e.to_string())?;
+            .map_err(|e| {
+                error!("[do_sync_issues] GraphQL request failed: {}", e);
+                e.to_string()
+            })?;
+
+        // Check for GraphQL errors
+        if let Some(errors) = response["errors"].as_array() {
+            let msg = errors.iter()
+                .filter_map(|e| e["message"].as_str())
+                .collect::<Vec<_>>()
+                .join("; ");
+            error!("[do_sync_issues] GraphQL errors: {}", msg);
+            return Err(format!("GraphQL error: {}", msg));
+        }
 
         let issues_conn = &response["data"]["repository"]["issues"];
         if let Some(nodes) = issues_conn["nodes"].as_array() {
+            debug!("[do_sync_issues] Got {} issues in this page", nodes.len());
             all_issues.extend(nodes.clone());
+        } else {
+            warn!("[do_sync_issues] No 'nodes' in response — data shape: {}", response);
         }
 
         let has_next = issues_conn["pageInfo"]["hasNextPage"]
@@ -328,6 +414,8 @@ async fn do_sync_issues(
             .as_str()
             .map(String::from);
     }
+
+    info!("[do_sync_issues] Fetched {} total issues for {}/{}", all_issues.len(), owner, repo_name);
 
     let pool = get_pool(app)?;
 
@@ -343,6 +431,7 @@ async fn do_sync_issues(
         let issue_id = issue["id"].as_str().unwrap_or_default();
         let number = issue["number"].as_i64().unwrap_or_default() as i32;
         let title = issue["title"].as_str().unwrap_or_default();
+        let body = issue["body"].as_str().filter(|s| !s.is_empty());
         let state = issue["state"].as_str().unwrap_or("OPEN");
         let url = issue["url"].as_str().unwrap_or_default();
         let author = issue["author"]["login"].as_str().unwrap_or_default();
@@ -378,16 +467,17 @@ async fn do_sync_issues(
 
         // Upsert issue
         let _ = sqlx::query(
-            "INSERT INTO issues (id, project_id, number, title, state, url, author_login, created_at, updated_at, closed_at, comment_count, milestone_id)
-             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12)
+            "INSERT INTO issues (id, project_id, number, title, body, state, url, author_login, created_at, updated_at, closed_at, comment_count, milestone_id)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13)
              ON CONFLICT(project_id, number) DO UPDATE SET
-               title=excluded.title, state=excluded.state, updated_at=excluded.updated_at,
+               title=excluded.title, body=excluded.body, state=excluded.state, updated_at=excluded.updated_at,
                closed_at=excluded.closed_at, comment_count=excluded.comment_count, milestone_id=excluded.milestone_id",
         )
         .bind(issue_id)
         .bind(project_id)
         .bind(number)
         .bind(title)
+        .bind(body)
         .bind(state)
         .bind(url)
         .bind(author)
@@ -442,6 +532,8 @@ async fn do_sync_issues(
         }
     }
 
+    info!("[do_sync_issues] Upserted {} issues to SQLite", all_issues.len());
+
     // Update project sync metadata
     let now = chrono::Utc::now().timestamp() as i32;
     let last_activity: i32 = all_issues
@@ -456,15 +548,30 @@ async fn do_sync_issues(
         .max()
         .unwrap_or(now);
 
+    // Count issues excluding internally resolved ones (complete/not_viable)
+    let active_count: i32 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM issues WHERE project_id = ?1 AND resolution NOT IN ('complete', 'not_viable')",
+    )
+    .bind(project_id)
+    .fetch_one(&pool)
+    .await
+    .unwrap_or(0);
+
     sqlx::query(
         "UPDATE projects SET open_issue_count = ?1, synced_at = ?2, last_activity = ?3 WHERE id = ?4",
     )
-    .bind(all_issues.len() as i32)
+    .bind(active_count)
     .bind(now)
     .bind(last_activity)
     .bind(project_id)
     .execute(&pool)
     .await
-    .map(|_| ())
-    .map_err(|e| e.to_string())
+    .map(|_| {
+        info!("[do_sync_issues] Sync complete for project_id={}", project_id);
+        let _ = app.emit("sync-complete", project_id);
+    })
+    .map_err(|e| {
+        error!("[do_sync_issues] Failed to update project metadata: {}", e);
+        e.to_string()
+    })
 }

@@ -88,7 +88,8 @@ pub async fn list_issues(
             GROUP_CONCAT(DISTINCT l.name) AS label_names,
             GROUP_CONCAT(DISTINCT l.color) AS label_colors,
             GROUP_CONCAT(DISTINCT ia.login) AS assignee_logins,
-            GROUP_CONCAT(DISTINCT ia.avatar_url) AS assignee_avatars
+            GROUP_CONCAT(DISTINCT ia.avatar_url) AS assignee_avatars,
+            i.resolution
         FROM issues i
         LEFT JOIN milestones m ON i.milestone_id = m.id
         LEFT JOIN issue_labels il ON il.issue_id = i.id
@@ -151,7 +152,8 @@ pub async fn get_issue(
             GROUP_CONCAT(DISTINCT l.name) AS label_names,
             GROUP_CONCAT(DISTINCT l.color) AS label_colors,
             GROUP_CONCAT(DISTINCT ia.login) AS assignee_logins,
-            GROUP_CONCAT(DISTINCT ia.avatar_url) AS assignee_avatars
+            GROUP_CONCAT(DISTINCT ia.avatar_url) AS assignee_avatars,
+            i.resolution
         FROM issues i
         LEFT JOIN milestones m ON i.milestone_id = m.id
         LEFT JOIN issue_labels il ON il.issue_id = i.id
@@ -239,17 +241,19 @@ pub async fn get_comments(
     }
 
     // No cache — fetch from GitHub via gh CLI
-    let github_url: Option<String> =
-        sqlx::query_scalar("SELECT github_url FROM projects WHERE id = ?")
+    // Use upstream_url for forks (issues live on the parent repo)
+    let row: Option<(String, Option<String>)> =
+        sqlx::query_as("SELECT github_url, upstream_url FROM projects WHERE id = ?")
             .bind(&project_id)
             .fetch_optional(&pool)
             .await
             .map_err(|e| e.to_string())?;
 
-    let github_url = github_url.unwrap_or_default();
+    let (github_url, upstream_url) = row.unwrap_or_default();
+    let effective_url = upstream_url.unwrap_or(github_url);
 
     // Parse owner/repo from URL like https://github.com/owner/repo
-    let parts: Vec<&str> = github_url.trim_end_matches('/').rsplitn(3, '/').collect();
+    let parts: Vec<&str> = effective_url.trim_end_matches('/').rsplitn(3, '/').collect();
     let repo_name = parts.first().copied().unwrap_or("");
     let owner = parts.get(1).copied().unwrap_or("");
 
@@ -329,9 +333,9 @@ pub async fn post_comment(
 ) -> Result<(), String> {
     let pool = get_pool(&app)?;
 
-    // Get issue id and project URL in one query
-    let row: Option<(String, String)> = sqlx::query_as(
-        "SELECT i.id, p.github_url FROM issues i JOIN projects p ON i.project_id = p.id WHERE i.project_id = ? AND i.number = ?",
+    // Get issue id and project URL — use upstream_url for forks
+    let row: Option<(String, String, Option<String>)> = sqlx::query_as(
+        "SELECT i.id, p.github_url, p.upstream_url FROM issues i JOIN projects p ON i.project_id = p.id WHERE i.project_id = ? AND i.number = ?",
     )
     .bind(&project_id)
     .bind(issue_number)
@@ -339,10 +343,11 @@ pub async fn post_comment(
     .await
     .map_err(|e| e.to_string())?;
 
-    let (issue_id, github_url) = row.ok_or("Issue not found")?;
+    let (issue_id, github_url, upstream_url) = row.ok_or("Issue not found")?;
+    let effective_url = upstream_url.unwrap_or(github_url);
 
     // Parse owner/repo from URL
-    let parts: Vec<&str> = github_url.trim_end_matches('/').rsplitn(3, '/').collect();
+    let parts: Vec<&str> = effective_url.trim_end_matches('/').rsplitn(3, '/').collect();
     let repo_name = parts.first().copied().unwrap_or("");
     let owner = parts.get(1).copied().unwrap_or("");
     let repo_ref = format!("{}/{}", owner, repo_name);
@@ -374,6 +379,55 @@ pub async fn post_comment(
         .execute(&pool)
         .await
         .map_err(|e| e.to_string())?;
+
+    Ok(())
+}
+
+/// Update the internal resolution status of an issue.
+/// Valid values: "pending", "in_progress", "complete", "not_viable"
+#[tauri::command]
+#[specta::specta]
+pub async fn set_issue_resolution(
+    app: AppHandle,
+    project_id: String,
+    issue_number: i32,
+    resolution: String,
+) -> Result<(), String> {
+    let pool = get_pool(&app)?;
+
+    let valid = ["pending", "in_progress", "complete", "not_viable"];
+    if !valid.contains(&resolution.as_str()) {
+        return Err(format!("Invalid resolution: {}", resolution));
+    }
+
+    let rows = sqlx::query(
+        "UPDATE issues SET resolution = ? WHERE project_id = ? AND number = ?",
+    )
+    .bind(&resolution)
+    .bind(&project_id)
+    .bind(issue_number)
+    .execute(&pool)
+    .await
+    .map_err(|e| e.to_string())?;
+
+    if rows.rows_affected() == 0 {
+        return Err(format!("Issue #{} not found", issue_number));
+    }
+
+    // Update the project's active issue count
+    let active_count: i32 = sqlx::query_scalar(
+        "SELECT COUNT(*) FROM issues WHERE project_id = ? AND resolution NOT IN ('complete', 'not_viable')",
+    )
+    .bind(&project_id)
+    .fetch_one(&pool)
+    .await
+    .unwrap_or(0);
+
+    let _ = sqlx::query("UPDATE projects SET open_issue_count = ? WHERE id = ?")
+        .bind(active_count)
+        .bind(&project_id)
+        .execute(&pool)
+        .await;
 
     Ok(())
 }

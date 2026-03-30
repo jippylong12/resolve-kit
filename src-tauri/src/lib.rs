@@ -6,7 +6,7 @@ use tauri_plugin_sql::{Builder as SqlBuilder, Migration, MigrationKind};
 pub mod commands;
 pub mod models;
 use commands::cli_detect::{detect_claude, detect_gh};
-use commands::issues::{get_comments, get_issue, get_labels, get_milestones, list_issues, post_comment};
+use commands::issues::{get_comments, get_issue, get_labels, get_milestones, list_issues, post_comment, set_issue_resolution};
 use commands::projects::{add_project, add_project_from_folder, list_projects, remove_project, sync_issues, validate_repo};
 use commands::sessions::{
     append_session_chunk, end_session, generate_ai_summary,
@@ -19,6 +19,10 @@ use commands::analytics::{get_velocity, get_time_to_close, get_label_distributio
 
 pub fn run() {
     let _ = fix_path_env::fix(); // MUST be first line — fixes macOS/Windows GUI PATH
+
+    env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info"))
+        .format_timestamp_millis()
+        .init();
 
     let migrations = vec![
         Migration {
@@ -37,6 +41,18 @@ pub fn run() {
             version: 3,
             description: "session_logging",
             sql: include_str!("../migrations/003_session_logging.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 4,
+            description: "fork_tracking",
+            sql: include_str!("../migrations/004_fork_tracking.sql"),
+            kind: MigrationKind::Up,
+        },
+        Migration {
+            version: 5,
+            description: "issue_resolution",
+            sql: include_str!("../migrations/005_issue_resolution.sql"),
             kind: MigrationKind::Up,
         },
     ];
@@ -58,6 +74,7 @@ pub fn run() {
             get_labels,
             get_milestones,
             post_comment,
+            set_issue_resolution,
             start_session,
             append_session_chunk,
             end_session,

@@ -20,6 +20,8 @@ pub struct RepoInfo {
     pub url: String,
     pub open_issue_count: i32,
     pub pr_count: i32,
+    pub is_fork: bool,
+    pub upstream_url: Option<String>,
 }
 
 /// Full project row returned by list_projects.
@@ -34,6 +36,8 @@ pub struct ProjectRow {
     pub local_path: Option<String>,
     pub open_issue_count: i32,
     pub pr_count: i32,
+    pub is_fork: bool,
+    pub upstream_url: Option<String>,
     pub last_activity: Option<i32>,
     pub synced_at: Option<i32>,
     pub created_at: i32,
@@ -76,6 +80,8 @@ pub struct IssueRow {
     pub assignee_logins: Option<String>,
     /// Comma-separated assignee avatar URLs
     pub assignee_avatars: Option<String>,
+    /// Internal resolution status: pending, in_progress, complete, not_viable
+    pub resolution: String,
 }
 
 /// Full issue detail including body (not in IssueRow to keep list queries fast).
@@ -99,6 +105,8 @@ pub struct IssueDetail {
     pub label_colors: Option<String>,
     pub assignee_logins: Option<String>,
     pub assignee_avatars: Option<String>,
+    /// Internal resolution status: pending, in_progress, complete, not_viable
+    pub resolution: String,
 }
 
 /// A single cached comment.
