@@ -11,6 +11,8 @@ export interface RepoInfo {
   url: string;
   open_issue_count: number;
   pr_count: number;
+  is_fork: boolean;
+  upstream_url: string | null;
 }
 
 export interface ProjectRow {
@@ -23,6 +25,8 @@ export interface ProjectRow {
   local_path: string | null;
   open_issue_count: number;
   pr_count: number;
+  is_fork: boolean;
+  upstream_url: string | null;
   last_activity: number | null;   // Unix epoch
   synced_at: number | null;       // Unix epoch
   created_at: number;             // Unix epoch
@@ -60,6 +64,7 @@ export interface IssueRow {
   label_colors: string | null;     // e.g. "#d73a4a,#0075ca"
   assignee_logins: string | null;  // e.g. "alice,bob"
   assignee_avatars: string | null; // e.g. "https://...,https://..."
+  resolution: string;             // "pending" | "in_progress" | "complete" | "not_viable"
 }
 
 export interface IssueDetail {
@@ -81,6 +86,7 @@ export interface IssueDetail {
   label_colors: string | null;
   assignee_logins: string | null;
   assignee_avatars: string | null;
+  resolution: string;             // "pending" | "in_progress" | "complete" | "not_viable"
 }
 
 export interface CommentRow {

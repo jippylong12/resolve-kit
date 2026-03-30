@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { listen } from "@tauri-apps/api/event";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";
 import { commands } from "@/bindings";
@@ -22,6 +23,14 @@ export default function ProjectsPage() {
   useEffect(() => {
     if (data) setProjects(data);
   }, [data, setProjects]);
+
+  // Re-fetch projects when background sync completes
+  useEffect(() => {
+    const unlisten = listen("sync-complete", () => {
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+    });
+    return () => { unlisten.then((fn) => fn()); };
+  }, [queryClient]);
 
   // Keyboard shortcut: N key opens Add Project modal
   useEffect(() => {

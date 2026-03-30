@@ -153,6 +153,18 @@ async postComment(projectId: string, issueNumber: number, body: string) : Promis
 }
 },
 /**
+ * Update the internal resolution status of an issue.
+ * Valid values: "pending", "in_progress", "complete", "not_viable"
+ */
+async setIssueResolution(projectId: string, issueNumber: number, resolution: string) : Promise<Result<null, string>> {
+    try {
+    return { status: "ok", data: await TAURI_INVOKE("set_issue_resolution", { projectId, issueNumber, resolution }) };
+} catch (e) {
+    if(e instanceof Error) throw e;
+    else return { status: "error", error: e  as any };
+}
+},
+/**
  * Create a new work session for the given project + issue and return its ID.
  */
 async startSession(projectId: string, issueId: string) : Promise<Result<string, string>> {
@@ -352,7 +364,11 @@ export type CommentRow = { id: string; issue_id: string; author_login: string | 
 /**
  * Full issue detail including body (not in IssueRow to keep list queries fast).
  */
-export type IssueDetail = { id: string; project_id: string; number: number; title: string; body: string | null; state: string; url: string; author_login: string | null; created_at: number; updated_at: number; closed_at: number | null; comment_count: number; milestone_title: string | null; milestone_due_on: number | null; label_names: string | null; label_colors: string | null; assignee_logins: string | null; assignee_avatars: string | null }
+export type IssueDetail = { id: string; project_id: string; number: number; title: string; body: string | null; state: string; url: string; author_login: string | null; created_at: number; updated_at: number; closed_at: number | null; comment_count: number; milestone_title: string | null; milestone_due_on: number | null; label_names: string | null; label_colors: string | null; assignee_logins: string | null; assignee_avatars: string | null; 
+/**
+ * Internal resolution status: pending, in_progress, complete, not_viable
+ */
+resolution: string }
 /**
  * Filter + sort parameters for list_issues query.
  * All fields optional — omit to apply no filter on that dimension.
@@ -378,7 +394,11 @@ assignee_logins: string | null;
 /**
  * Comma-separated assignee avatar URLs
  */
-assignee_avatars: string | null }
+assignee_avatars: string | null; 
+/**
+ * Internal resolution status: pending, in_progress, complete, not_viable
+ */
+resolution: string }
 /**
  * A label (for filter dropdowns).
  */
@@ -397,11 +417,11 @@ export type PersonalStats = { streak_days: number; issues_resolved: number; sess
 /**
  * Full project row returned by list_projects.
  */
-export type ProjectRow = { id: string; github_url: string; name: string; owner: string; description: string | null; mode: string; local_path: string | null; open_issue_count: number; pr_count: number; last_activity: number | null; synced_at: number | null; created_at: number }
+export type ProjectRow = { id: string; github_url: string; name: string; owner: string; description: string | null; mode: string; local_path: string | null; open_issue_count: number; pr_count: number; is_fork: boolean; upstream_url: string | null; last_activity: number | null; synced_at: number | null; created_at: number }
 /**
  * Returned from validate_repo and stored in projects table.
  */
-export type RepoInfo = { name: string; owner: string; description: string | null; url: string; open_issue_count: number; pr_count: number }
+export type RepoInfo = { name: string; owner: string; description: string | null; url: string; open_issue_count: number; pr_count: number; is_fork: boolean; upstream_url: string | null }
 export type SessionRow = { id: string; project_id: string; issue_id: string; started_at: number; ended_at: number | null; duration_secs: number | null; command_count: number; files_changed: string | null; branches_created: string | null; extracted_commands: string | null; heuristic_summary: string | null; ai_summary: string | null }
 /**
  * Clone mode chosen by user when adding a project.

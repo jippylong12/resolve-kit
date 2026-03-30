@@ -110,14 +110,14 @@ export function IssueFilterBar({
       {/* Label filter */}
       {labels.length > 0 && (
         <Select
-          value={filters.label ?? ""}
-          onValueChange={(v) => setFilters({ label: v || undefined })}
+          value={filters.label ?? "__all__"}
+          onValueChange={(v) => setFilters({ label: v === "__all__" ? undefined : v })}
         >
           <SelectTrigger className="h-8 w-32">
             <SelectValue placeholder="Label" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All labels</SelectItem>
+            <SelectItem value="__all__">All labels</SelectItem>
             {labels.map((l) => (
               <SelectItem key={l.id} value={l.name}>
                 <span
@@ -134,14 +134,14 @@ export function IssueFilterBar({
       {/* Assignee filter */}
       {assignees.length > 0 && (
         <Select
-          value={filters.assignee ?? ""}
-          onValueChange={(v) => setFilters({ assignee: v || undefined })}
+          value={filters.assignee ?? "__all__"}
+          onValueChange={(v) => setFilters({ assignee: v === "__all__" ? undefined : v })}
         >
           <SelectTrigger className="h-8 w-36">
             <SelectValue placeholder="Assignee" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All assignees</SelectItem>
+            <SelectItem value="__all__">All assignees</SelectItem>
             {assignees.map((login) => (
               <SelectItem key={login} value={login}>@{login}</SelectItem>
             ))}
@@ -152,14 +152,14 @@ export function IssueFilterBar({
       {/* Milestone filter */}
       {milestones.length > 0 && (
         <Select
-          value={filters.milestone ?? ""}
-          onValueChange={(v) => setFilters({ milestone: v || undefined })}
+          value={filters.milestone ?? "__all__"}
+          onValueChange={(v) => setFilters({ milestone: v === "__all__" ? undefined : v })}
         >
           <SelectTrigger className="h-8 w-36">
             <SelectValue placeholder="Milestone" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All milestones</SelectItem>
+            <SelectItem value="__all__">All milestones</SelectItem>
             {milestones.map((m) => (
               <SelectItem key={m.id} value={m.title}>{m.title}</SelectItem>
             ))}

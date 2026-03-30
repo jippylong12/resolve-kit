@@ -9,14 +9,15 @@ import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle
 } from "@/components/ui/alert-dialog";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
-import { MoreHorizontal, RefreshCw, AlertCircle } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { MoreHorizontal, RefreshCw, AlertCircle, GitFork } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { commands } from "@/bindings";
 import { useProjectsStore } from "@/stores/projects.store";
 import type { ProjectRow } from "@/types/github";
 import { relativeTime } from "@/types/github";
+import { unwrap } from "@/lib/utils-result";
 
 interface ProjectCardProps {
   project: ProjectRow;
@@ -40,7 +41,7 @@ export function ProjectCard({ project, onRemove }: ProjectCardProps) {
     e.stopPropagation();
     setSyncing(project.id, true);
     try {
-      await commands.syncIssues(project.id);
+      unwrap(await commands.syncIssues(project.id));
     } catch (_err) {
       toast.error("Sync failed — retry");
     } finally {
@@ -61,6 +62,7 @@ export function ProjectCard({ project, onRemove }: ProjectCardProps) {
 
   return (
     <>
+      <TooltipProvider>
       <Card
         className="cursor-pointer border border-border bg-card hover:border-amber-500/50 transition-colors duration-150 min-h-[160px] relative"
         onClick={() => navigate(`/projects/${project.id}/issues`)}
@@ -71,6 +73,14 @@ export function ProjectCard({ project, onRemove }: ProjectCardProps) {
               <span className="text-base font-semibold truncate">
                 {project.owner}/{project.name}
               </span>
+              {project.is_fork && (
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <GitFork className="h-4 w-4 text-muted-foreground shrink-0" />
+                  </TooltipTrigger>
+                  <TooltipContent>Fork — syncing issues from upstream</TooltipContent>
+                </Tooltip>
+              )}
               {isStale && (
                 <Tooltip>
                   <TooltipTrigger asChild>
@@ -121,6 +131,7 @@ export function ProjectCard({ project, onRemove }: ProjectCardProps) {
           <Progress value={progressValue} className="h-1.5 [&>[data-slot=progress-indicator]]:bg-amber-500" />
         </CardContent>
       </Card>
+      </TooltipProvider>
 
       <AlertDialog open={showRemoveDialog} onOpenChange={setShowRemoveDialog}>
         <AlertDialogContent>
