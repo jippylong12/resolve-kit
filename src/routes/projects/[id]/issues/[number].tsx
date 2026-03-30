@@ -1,13 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams, useNavigate } from "react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Focus } from "lucide-react";
+import { toast } from "sonner";
 import { commands } from "@/bindings";
 import { unwrap, unwrapOr } from "@/lib/utils-result";
 import { IssueDetail } from "@/components/issues/IssueDetail";
 import { SessionHistoryPanel } from "@/components/sessions";
-import { useSessionStore } from "@/stores/session.store";
 import { useProjectsStore } from "@/stores/projects.store";
 
 export default function IssueDetailPage() {
@@ -34,37 +34,38 @@ export default function IssueDetailPage() {
     ? issue.url.replace(/\/issues\/\d+$/, "").replace("https://github.com/", "")
     : "";
 
-  // Project path for session git diff
+  // Project path for Focus mode navigation
   const projectPath = useProjectsStore((s) => s.projects.find((p) => p.id === projectId)?.local_path ?? "");
+  const queryClient = useQueryClient();
 
-  // Session state
-  const { isSessionActive, startTime, startSession, endSession } = useSessionStore();
-  const [elapsed, setElapsed] = useState(0);
+  const setResolution = useCallback(async (resolution: string) => {
+    if (!projectId || !number) return;
+    try {
+      unwrap(await commands.setIssueResolution(projectId, number, resolution));
+      queryClient.invalidateQueries({ queryKey: ["issue", projectId, number] });
+      queryClient.invalidateQueries({ queryKey: ["issues", projectId] });
+      queryClient.invalidateQueries({ queryKey: ["projects"] });
+      const labels: Record<string, string> = { complete: "Complete", not_viable: "Not Viable", pending: "Open", in_progress: "In Progress" };
+      toast.success(`Marked as ${labels[resolution] ?? resolution}`);
+    } catch (err) {
+      toast.error(`Failed: ${err instanceof Error ? err.message : err}`);
+    }
+  }, [projectId, number, queryClient]);
 
+  // Keyboard shortcuts: c=complete, x=not viable, o=open, i=in progress
   useEffect(() => {
-    if (!startTime) return;
-    const interval = setInterval(() => {
-      setElapsed(Math.floor((Date.now() - startTime) / 1000));
-    }, 1000);
-    return () => clearInterval(interval);
-  }, [startTime]);
-
-  function formatElapsed(secs: number) {
-    const m = Math.floor(secs / 60);
-    const s = secs % 60;
-    return `${m}m ${s.toString().padStart(2, "0")}s`;
-  }
-
-  // SESS-01 / SESS-03: auto-start a session when the issue loads, end it on unmount.
-  // Focus mode (Phase 5) will own this trigger; for now, issue detail page is the trigger.
-  useEffect(() => {
-    if (!issue?.id || !issue?.project_id || isSessionActive) return;
-    startSession(issue.id, issue.project_id).catch(console.error);
-    return () => {
-      endSession(projectPath).catch(console.error);
+    const handler = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      switch (e.key) {
+        case "c": setResolution("complete"); break;
+        case "x": setResolution("not_viable"); break;
+        case "o": setResolution("pending"); break;
+        case "i": setResolution("in_progress"); break;
+      }
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [issue?.id, issue?.project_id]);
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [setResolution]);
 
   // Tab state
   const [activeTab, setActiveTab] = useState<"detail" | "sessions">("detail");
@@ -110,23 +111,6 @@ export default function IssueDetailPage() {
           >
             Sessions
           </button>
-          {/* Active session indicator */}
-          {isSessionActive && (
-            <div className="ml-auto flex items-center gap-3">
-              <span className="text-xs text-amber-500 font-mono">{formatElapsed(elapsed)}</span>
-              <Button
-                variant="outline"
-                size="sm"
-                className="text-xs border-amber-500/40 text-amber-500 hover:bg-amber-500/10"
-                onClick={async () => {
-                  if (!issue?.project_id) return;
-                  await endSession(projectPath).catch(console.error);
-                }}
-              >
-                End Session
-              </Button>
-            </div>
-          )}
         </div>
       )}
 
