@@ -172,6 +172,34 @@ export function FocusWorkspace({
   const addTab = useTerminalStore((s) => s.addTab);
   const queryClient = useQueryClient();
 
+  // Resolution shortcuts (c/x/i/o) — active when terminal doesn't have focus
+  const setResolution = useCallback(async (resolution: string) => {
+    try {
+      unwrap(await commands.setIssueResolution(projectId, issueNumber, resolution));
+      queryClient.invalidateQueries({ queryKey: ["issue", projectId, issueNumber] });
+      queryClient.invalidateQueries({ queryKey: ["issues", projectId] });
+      const labels: Record<string, string> = { complete: "Complete", not_viable: "Not Viable", pending: "Open", in_progress: "In Progress" };
+      toast.success(`Marked as ${labels[resolution] ?? resolution}`);
+    } catch (err) {
+      toast.error(`Failed: ${err instanceof Error ? err.message : err}`);
+    }
+  }, [projectId, issueNumber, queryClient]);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement).tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      switch (e.key) {
+        case "c": setResolution("complete"); break;
+        case "x": setResolution("not_viable"); break;
+        case "o": setResolution("pending"); break;
+        case "i": setResolution("in_progress"); break;
+      }
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [setResolution]);
+
   const { data: issue } = useQuery({
     queryKey: ["issue", projectId, issueNumber],
     queryFn: async () => unwrap(await commands.getIssue(projectId, issueNumber)),

@@ -129,12 +129,21 @@ export function parseAssignees(row: IssueRow | IssueDetail): Array<{ login: stri
   return logins.map((login, i) => ({ login, avatar: avatars[i] ?? "" }));
 }
 
-// Utility: epoch to relative time string e.g. "2h ago", "3d ago"
-export function relativeTime(epoch: number): string {
+// Utility: single-unit relative time string e.g. "2h ago", "1w ago", "1y ago"
+function relativeLabel(epoch: number): string {
   const diff = Date.now() / 1000 - epoch;
   if (diff < 60) return "just now";
   if (diff < 3600) return `${Math.floor(diff / 60)}m ago`;
   if (diff < 86400) return `${Math.floor(diff / 3600)}h ago`;
-  if (diff < 2592000) return `${Math.floor(diff / 86400)}d ago`;
-  return `${Math.floor(diff / 2592000)}mo ago`;
+  if (diff < 604800) return `${Math.floor(diff / 86400)}d ago`;   // < 7 days
+  if (diff < 2592000) return `${Math.floor(diff / 604800)}w ago`; // < 30 days
+  if (diff < 31536000) return `${Math.floor(diff / 2592000)}mo ago`; // < 365 days
+  return `${Math.floor(diff / 31536000)}y ago`;
+}
+
+// Utility: epoch to "Mar 15, 2024 (1y ago)" format
+export function relativeTime(epoch: number): string {
+  const date = new Date(epoch * 1000);
+  const formatted = date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  return `${formatted} (${relativeLabel(epoch)})`;
 }
